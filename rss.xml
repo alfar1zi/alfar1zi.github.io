@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0"><channel>
+  <title>Alfarizi projects</title>
+  <link>https://alfar1zi.github.io</link>
+  <description>Systems engineering and client projects by Alfarizi.</description>
+    <item>
+      <title>Site Monitoring: See which field links are healthy before the field calls.</title>
+      <link>https://alfar1zi.github.io/work/link-monitor</link>
+      <guid>https://alfar1zi.github.io/work/link-monitor</guid>
+      <description>Remote mine sites run on a mix of microwave and wireless links. When one degrades, the first anyone hears about it is a phone call from the field, long after the outage started.</description>
+    </item>
+    <item>
+      <title>Solar Monitoring: One clear view of every solar site, device and alarm.</title>
+      <link>https://alfar1zi.github.io/work/energy-nms</link>
+      <guid>https://alfar1zi.github.io/work/energy-nms</guid>
+      <description>A distributed solar estate is only as healthy as its weakest inverter. Without per-device telemetry, a failing string looks exactly like a cloudy afternoon.</description>
+    </item>
+    <item>
+      <title>Car Rentals: A quiet, premium landing page for a car rental brand.</title>
+      <link>https://alfar1zi.github.io/work/aurum-concept</link>
+      <guid>https://alfar1zi.github.io/work/aurum-concept</guid>
+      <description>A concept piece: how restrained a luxury rental site can be before it stops feeling expensive, and how far type and motion alone can carry it without stock-photo gloss.</description>
+    </item>
+    <item>
+      <title>Design Extractor: Turn any website into an offline brief an agent can build from.</title>
+      <link>https://alfar1zi.github.io/work/design-extractor</link>
+      <guid>https://alfar1zi.github.io/work/design-extractor</guid>
+      <description>An agent asked to rebuild a page works from a screenshot and a guess. It cannot see the real spacing, the design tokens, the motion, or what the network was doing, so the result drifts.</description>
+    </item>
+    <item>
+      <title>Honcho PI: Give your coding agent a memory that survives every session.</title>
+      <link>https://alfar1zi.github.io/work/honcho-pi</link>
+      <guid>https://alfar1zi.github.io/work/honcho-pi</guid>
+      <description>A coding agent forgets everything between sessions. The same mistake gets corrected twice, and a decision made last week is invisible today. Hosted memory adds a server, an API key and an embedding bill to fix it.</description>
+    </item>
+    <item>
+      <title>GH Bootcamp: A one-page academy site built together across three branches.</title>
+      <link>https://alfar1zi.github.io/work/gh-bootcamp</link>
+      <guid>https://alfar1zi.github.io/work/gh-bootcamp</guid>
+      <description>The final assignment of the Komandro Git and GitHub bootcamp: four people had to ship one page together, which is a Git problem before it is a design problem.</description>
+    </item>
+    <item>
+      <title>Ecluna: A Planet X search that reports its own detection limit, with proof.</title>
+      <link>https://alfar1zi.github.io/work/ecluna</link>
+      <guid>https://alfar1zi.github.io/work/ecluna</guid>
+      <description>Most searches for a distant object show a pretty sky image. This one asks the harder question: at what brightness does the data stop being able to answer, and can anyone reproduce that number?</description>
+    </item>
+    <item>
+      <title>AdsTweaker: One product brief, three ready-to-use ad assets.</title>
+      <link>https://alfar1zi.github.io/work/adstweaker</link>
+      <guid>https://alfar1zi.github.io/work/adstweaker</guid>
+      <description>A generative-content challenge asked for an AI tool that could make something worth sharing. The idea was sound; the delivery was not, and that became the lesson.</description>
+    </item>
+    <item>
+      <title>Aman Merantau: A clear first answer for people moving abroad.</title>
+      <link>https://alfar1zi.github.io/work/amanmerantau</link>
+      <guid>https://alfar1zi.github.io/work/amanmerantau</guid>
+      <description>A competition brief around migration support. The prototype answered questions in plain language, but stopped at a chat box instead of becoming a tool someone could actually use.</description>
+    </item>
+    <item>
+      <title>Peduli Bersama: Ask for help without publishing your name or address.</title>
+      <link>https://alfar1zi.github.io/work/peduli-bersama</link>
+      <guid>https://alfar1zi.github.io/work/peduli-bersama</guid>
+      <description>Asking for food help in a neighbourhood group makes the asker&#39;s name, unit and note public talk. A resident may want help without publishing their address to everyone.</description>
+    </item>
+</channel></rss>

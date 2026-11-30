@@ -1,0 +1,33 @@
+# Alfarizi
+
+> Systems engineer building sensor networks, robotics, agent tooling and websites for clients.
+
+Alfarizi is a systems engineer across hardware, sensor networks, robotics and ML.
+He builds monitoring dashboards, agent tooling and quiet websites, and takes on client website work.
+Contact: alfarizi.works@gmail.com. GitHub: https://github.com/alfar1zi.
+
+## Projects
+
+- [Site Monitoring](https://alfar1zi.github.io/work/link-monitor): See which field links are healthy before the field calls.
+- [Solar Monitoring](https://alfar1zi.github.io/work/energy-nms): One clear view of every solar site, device and alarm.
+- [Car Rentals](https://alfar1zi.github.io/work/aurum-concept): A quiet, premium landing page for a car rental brand.
+- [Design Extractor](https://alfar1zi.github.io/work/design-extractor): Turn any website into an offline brief an agent can build from.
+- [Honcho PI](https://alfar1zi.github.io/work/honcho-pi): Give your coding agent a memory that survives every session.
+- [Ecluna](https://alfar1zi.github.io/work/ecluna): A Planet X search that reports its own detection limit, with proof.
+- [AdsTweaker](https://alfar1zi.github.io/work/adstweaker): One product brief, three ready-to-use ad assets.
+- [Aman Merantau](https://alfar1zi.github.io/work/amanmerantau): A clear first answer for people moving abroad.
+- [Peduli Bersama](https://alfar1zi.github.io/work/peduli-bersama): Ask for help without publishing your name or address.
+- [GH Bootcamp](https://alfar1zi.github.io/work/gh-bootcamp): A one-page academy site built together across three branches.
+
+## Project details
+
+- [Site Monitoring](https://alfar1zi.github.io/work/link-monitor): See which field links are healthy before the field calls.. Remote mine sites run on a mix of microwave and wireless links. When one degrades, the first anyone hears about it is a phone call from the field, long after the outage started.
+- [Solar Monitoring](https://alfar1zi.github.io/work/energy-nms): One clear view of every solar site, device and alarm.. A distributed solar estate is only as healthy as its weakest inverter. Without per-device telemetry, a failing string looks exactly like a cloudy afternoon.
+- [Car Rentals](https://alfar1zi.github.io/work/aurum-concept): A quiet, premium landing page for a car rental brand.. A concept piece: how restrained a luxury rental site can be before it stops feeling expensive, and how far type and motion alone can carry it without stock-photo gloss.
+- [Design Extractor](https://alfar1zi.github.io/work/design-extractor): Turn any website into an offline brief an agent can build from.. An agent asked to rebuild a page works from a screenshot and a guess. It cannot see the real spacing, the design tokens, the motion, or what the network was doing, so the result drifts.
+- [Honcho PI](https://alfar1zi.github.io/work/honcho-pi): Give your coding agent a memory that survives every session.. A coding agent forgets everything between sessions. The same mistake gets corrected twice, and a decision made last week is invisible today. Hosted memory adds a server, an API key and an embedding bill to fix it.
+- [GH Bootcamp](https://alfar1zi.github.io/work/gh-bootcamp): A one-page academy site built together across three branches.. The final assignment of the Komandro Git and GitHub bootcamp: four people had to ship one page together, which is a Git problem before it is a design problem.
+- [Ecluna](https://alfar1zi.github.io/work/ecluna): A Planet X search that reports its own detection limit, with proof.. Most searches for a distant object show a pretty sky image. This one asks the harder question: at what brightness does the data stop being able to answer, and can anyone reproduce that number?
+- [AdsTweaker](https://alfar1zi.github.io/work/adstweaker): One product brief, three ready-to-use ad assets.. A generative-content challenge asked for an AI tool that could make something worth sharing. The idea was sound; the delivery was not, and that became the lesson.
+- [Aman Merantau](https://alfar1zi.github.io/work/amanmerantau): A clear first answer for people moving abroad.. A competition brief around migration support. The prototype answered questions in plain language, but stopped at a chat box instead of becoming a tool someone could actually use.
+- [Peduli Bersama](https://alfar1zi.github.io/work/peduli-bersama): Ask for help without publishing your name or address.. Asking for food help in a neighbourhood group makes the asker's name, unit and note public talk. A resident may want help without publishing their address to everyone.

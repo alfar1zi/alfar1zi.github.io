@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Solar Monitoring: Solar Monitoring: One clear view of every solar site, device and alarm.</title>
+<meta name="description" content="Solar Monitoring: One clear view of every solar site, device and alarm." />
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+<link rel="canonical" href="https://alfar1zi.github.io/work/energy-nms" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="Alfarizi" />
+<meta property="og:title" content="Solar Monitoring: Solar Monitoring: One clear view of every solar site, device and alarm." />
+<meta property="og:description" content="Solar Monitoring: One clear view of every solar site, device and alarm." />
+<meta property="og:url" content="https://alfar1zi.github.io/work/energy-nms" />
+<meta property="og:image" content="https://alfar1zi.github.io/assets/work/energy-nms-hero.webp" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Solar Monitoring: Solar Monitoring: One clear view of every solar site, device and alarm." />
+<meta name="twitter:description" content="Solar Monitoring: One clear view of every solar site, device and alarm." />
+<meta name="twitter:image" content="https://alfar1zi.github.io/assets/work/energy-nms-hero.webp" />
+<meta name="theme-color" content="#101010" />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📓</text></svg>" />
+<link rel="alternate" type="application/rss+xml" href="/rss.xml" title="Alfarizi projects" />
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"CreativeWork","name":"Solar Monitoring","headline":"Solar Monitoring: One clear view of every solar site, device and alarm.","description":"A distributed solar estate is only as healthy as its weakest inverter. Without per-device telemetry, a failing string looks exactly like a cloudy afternoon.","dateCreated":"2026","url":"https://alfar1zi.github.io/work/energy-nms","image":"https://alfar1zi.github.io/assets/work/energy-nms-hero.webp","author":{"@type":"Person","name":"Alfarizi","url":"https://alfar1zi.github.io"},"keywords":"TypeScript, React, Vite, fixture mode"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://alfar1zi.github.io"},{"@type":"ListItem","position":2,"name":"Projects","item":"https://alfar1zi.github.io/#projects"},{"@type":"ListItem","position":3,"name":"Solar Monitoring","item":"https://alfar1zi.github.io/work/energy-nms"}]}]</script>
+<style>
+
+@font-face {
+  font-family: "Inter";
+  src: url("/assets/fonts/InterVariable-s.p.2hmruded7m9td.woff2") format("woff2");
+  font-display: swap; font-weight: 400 700; font-style: normal;
+}
+@font-face {
+  font-family: "Heldane";
+  src: url("/assets/fonts/heldane_text_regular-s.p.16hlhiysl73sk.woff2") format("woff2");
+  font-display: swap; font-weight: 400; font-style: normal;
+}
+@font-face {
+  font-family: "Libre Baskerville";
+  src: url("/assets/fonts/LibreBaskerville_Italic-s.p.3ywvbli0m6-oi.woff2") format("woff2");
+  font-display: swap; font-weight: 400; font-style: italic;
+}
+@font-face {
+  font-family: "Google Sans";
+  src: url("/assets/fonts/GoogleSans-latin.woff2") format("woff2");
+  font-display: swap; font-weight: 100 900; font-style: normal;
+}
+@font-face {
+  font-family: "Berkeley Mono";
+  src: url("/assets/fonts/BerkeleyMono_Regular-s.p.1iebewghis4j9.woff2") format("woff2");
+  font-display: swap; font-weight: 400; font-style: normal;
+}
+:root {
+  color-scheme: dark;
+  --bg: #101010;        /* gray-background */
+  --fg: #eee;          /* gray-1200 */
+  --fg-2: #b5b5b5;     /* gray-1100 */
+  --muted: #7b7b7b;    /* gray-1000 */
+  --muted-2: #8c8c8c;  /* filter labels, 5.66:1 on --bg */
+  --deco: #3a3a3a;     /* gray-600 */
+  --thumb-bg: #0b0b0b; /* preview-bg */
+  --ring: 0 0 0 1px #ffffff14;  /* shadow-custom */
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  position: relative;
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  font-feature-settings: "ss03";
+  font-size: 18px;
+  background-color: var(--bg);
+  color: var(--fg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+main {
+  position: relative;
+  z-index: 1;
+  max-width: 692px;           /* 644px content + 24px gutters */
+  margin: 0 auto;
+  padding: 192px 24px 64px;   /* jakub: content starts at y=192 */
+  font-size: 18px;            /* jakub body: 18px */
+  line-height: 1.625;         /* 29.25px */
+}
+a { color: inherit; text-decoration: none; }
+a:focus-visible { outline: 2px solid var(--fg); outline-offset: 3px; border-radius: 4px; }
+
+.back {
+  display: inline-block;
+  margin-bottom: 24px;
+  color: var(--fg-2);
+  font-size: 15px;
+}
+.back:hover { color: var(--fg); }
+
+/* Header: Alfar / Software Engineer  (mb-4 gap-x-2 font-medium) */
+header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 8px;
+  font-weight: 500;
+  font-size: 24px;
+  line-height: 33px;
+  letter-spacing: -.6px;
+  margin-bottom: 4px;
+}
+header h1 { font-weight: 500; color: var(--fg); font-size: inherit; }
+header .sep { color: var(--deco); }
+header p { color: var(--fg-2); font-weight: 450; }
+.intro { font-size: 24px; line-height: 33px; letter-spacing: -.6px; }
+.intro + .intro { margin-top: 0; }
+
+/* Intro */
+.intro {
+  color: var(--fg-2);
+  text-wrap: pretty;
+}
+.intro a {
+  font-weight: 450;
+  color: var(--fg);
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 3px;
+  white-space: nowrap;
+  transition: color .2s ease-out, text-decoration-color .2s ease-out;
+}
+.intro a:hover { text-decoration-color: var(--fg-2); }
+.intro .ico {
+  display: inline-block;
+  width: 16px; height: 16px;
+  margin-right: 4px;
+  vertical-align: -2px;
+  color: var(--fg-2);
+}
+.intro .ico svg { display: block; width: 100%; height: 100%; }
+.intro .ico { overflow: hidden; }
+.intro .ico-lg { width: 22px; height: 22px; vertical-align: -4px; }
+.intro + .intro { margin-top: 1.25em; }
+
+/* Ask dialog (agent panel) */
+dialog.ask {
+  margin: auto;
+  width: min(560px, calc(100vw - 32px));
+  border: 1px solid var(--deco);
+  border-radius: 16px;
+  background: var(--bg);
+  color: var(--fg);
+  padding: 20px;
+  box-shadow: 0 24px 64px rgba(0,0,0,.5);
+}
+dialog.ask::backdrop { background: rgba(0,0,0,.6); }
+.ask-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+.ask-head h3 { font-size: inherit; font-weight: 500; }
+.ask-head button {
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  cursor: pointer;
+  padding: 4px;
+}
+.ask-head button:hover { color: var(--fg); }
+.ask-log {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-height: 120px;
+  max-height: 320px;
+  overflow-y: auto;
+  color: var(--fg-2);
+  font-size: 15px;
+}
+.ask-log .you { color: var(--fg); font-weight: 450; }
+.ask-form {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+.ask-form input {
+  flex: 1;
+  border: 1px solid var(--deco);
+  border-radius: 8px;
+  background: var(--thumb-bg);
+  color: var(--fg);
+  font: inherit;
+  font-size: 15px;
+  padding: 8px 12px;
+}
+.ask-form input:focus { outline: 2px solid var(--fg); outline-offset: 1px; }
+.ask-form input::placeholder { color: var(--muted); }
+
+/* Sections: mt-16, sm:mt-32, gap-3 */
+section {
+  margin-top: 96px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+section h2 { font-weight: 450; color: var(--fg); font-size: 18px; line-height: 29.25px; }
+section ul { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+
+/* Projects: text-only category switcher. Radios, so exactly one category is
+   always shown and the first one is the default. No JavaScript. */
+.proj-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 20px;
+  color: var(--muted-2);
+}
+.proj-filter label { cursor: pointer; }
+.proj-filter input {
+  position: absolute;
+  width: 1px; height: 1px;
+  margin: -1px; padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.proj-filter label span {
+  display: inline-block;
+  padding-block: 2px;
+  transition: color .2s ease-out;
+}
+.proj-filter label:hover span { color: var(--fg-2); }
+.proj-filter input:checked + span { color: var(--fg); font-weight: 450; }
+.proj-filter input:focus-visible + span { outline: 2px solid var(--fg); outline-offset: 1px; }
+@supports not (selector(:has(*))) {
+  .proj-filter { display: none; }
+}
+
+/* Rows: -mx-2 flex items-center rounded-2xl p-2 */
+.row, .row-static {
+  display: flex;
+  align-items: center;
+  margin-inline: -8px;
+  padding: 8px;
+  border-radius: 16px;
+}
+.row-inner {
+  display: flex;
+  align-items: flex-start;   /* items-start, thumb top-aligned */
+  gap: 16px;                 /* gap-4 */
+  min-width: 0;
+}
+.row-text { display: flex; flex-direction: column; gap: 4px; min-width: 0; text-wrap: pretty; }
+.row-title { font-family: "Google Sans", "Inter", sans-serif; font-weight: 500; color: var(--fg); }
+.row-sub { color: var(--fg-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* Chevron: w-0 scale-75 opacity-0 → group-hover slide in */
+.chev-wrap {
+  display: inline-flex;
+  width: 0;
+  align-items: center;
+  vertical-align: -0.2em;
+  color: var(--muted);
+  opacity: 0;
+  transform: translateX(-2px) scale(.75);
+  transition: opacity .2s ease-out, transform .2s ease-out;
+}
+.chev { width: 18px; height: 18px; margin-left: 2px; }
+.row:hover .chev-wrap, .row:focus-visible .chev-wrap {
+  opacity: 1;
+  transform: translateX(0) scale(1);
+}
+.row-static { cursor: default; }
+
+/* Thumbnail: frame p-[3px] + inner h-12 w-10 (48×40) */
+.thumb-wrap {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.thumb-frame {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  background: var(--bg);
+  padding: 3px;
+  box-shadow: var(--ring);
+}
+.thumb {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 48px;
+  flex-shrink: 0;
+  overflow: hidden;
+  border-radius: 5px;
+  background: var(--thumb-bg);
+  box-shadow: var(--ring);
+  color: var(--fg);
+}
+.thumb svg { width: 24px; height: 24px; }
+
+/* Skeleton bars (writing rows) */
+.skel {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 4px;
+  width: 100%;
+  height: 100%;
+  padding: 4px;
+}
+.skel-bar { display: block; height: 3px; border-radius: 9999px; background: #252525; }
+.skel-bar.w1 { width: 12px; margin-top: 2px; }
+.skel-bar.w2 { width: 20px; margin-top: 4px; }
+.skel-bar.w3 { width: 16px; }
+
+/* Links */
+.links-list { display: flex; flex-direction: column; gap: 4px; }
+.links-list a { color: var(--fg-2); transition: color .2s ease-out; align-self: flex-start; }
+.links-list a:hover { color: var(--fg); text-decoration: underline; text-underline-offset: 3px; }
+.links-list .k { color: var(--muted); margin-right: 8px; }
+em, .serif { font-family: "Libre Baskerville", Georgia, serif; font-style: italic; }
+.mono { font-family: "Berkeley Mono", ui-monospace, monospace; }
+
+/* Footer: copyright left, handwritten signature right (jakub.kr pattern) */
+.sign {
+  margin-top: 64px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  color: var(--muted);
+}
+.sign-copy { font-size: 15px; }
+.sign-mark {
+  width: 150px;
+  height: auto;
+  aspect-ratio: 679 / 368;
+  flex-shrink: 0;
+  display: block;
+  color: var(--muted);
+  overflow: visible;
+}
+
+@media (min-width: 640px) {
+  main { padding: 192px 24px; }
+  section { margin-top: 75px; }
+  .sign { margin-top: 128px; }
+}
+
+/* Detail content: shared type scale so the three patterns are comparable. */
+.d-page { color: var(--fg-2); margin-top: 28px; font-family: "Google Sans", "Inter", sans-serif; }
+.d-page h1 { font-size: 24px; font-weight: 500; color: var(--fg); letter-spacing: -.01em; line-height: 1.35; }
+.d-meta { margin-top: 8px; font-size: 15px; color: var(--muted-2); }
+.d-dot { margin-inline: 8px; color: var(--deco); }
+.d-stats {
+  display: flex; flex-wrap: wrap; gap: 32px;
+  list-style: none; margin-top: 20px; padding: 0;
+}
+.d-stats li { display: flex; flex-direction: column; }
+.d-stats strong { font-size: 22px; font-weight: 500; color: var(--fg); font-variant-numeric: tabular-nums; }
+.d-stats span { font-size: 14px; color: var(--muted-2); }
+.d-shot { margin-top: 32px; }
+.d-shot-link { display: block; }
+.d-shot img {
+  display: block; width: 100%; height: auto; max-width: 100%;
+  border-radius: 10px; background: var(--thumb-bg);
+  box-shadow: var(--ring);
+}
+.d-shot figcaption { margin-top: 10px; font-size: 15px; color: var(--muted-2); }
+.d-shot-open { color: var(--fg-2); text-decoration: underline; text-decoration-color: var(--deco); text-underline-offset: 3px; margin-left: 4px; }
+.d-shot-open:hover { color: var(--fg); text-decoration-color: var(--fg-2); }
+/* a phone screenshot shown at full column width would be a pixel-doubled blur */
+.d-shot-narrow img { width: auto; max-width: min(100%, 300px); }
+.d-shot-device { display: block; width: 220px; max-width: 100%; }
+.d-device-shell {
+  display: block; position: relative; background: #1c1d20; border-radius: 34px;
+  padding: 7px; border: 1px solid rgba(255,255,255,.16);
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.08);
+}
+.d-device-screen { display: block; border-radius: 28px; overflow: hidden; background: #0d0d0f; }
+.d-device-screen img { display: block; width: 100%; height: auto; border-radius: 28px; box-shadow: none; }
+.d-device-island { position: absolute; top: 13px; left: 50%; transform: translateX(-50%); width: 58px; height: 15px; border-radius: 999px; background: #050505; z-index: 2; pointer-events: none; }
+.d-shot-device .d-shot-open { margin-left: 0; }
+.d-block { margin-top: 40px; }
+.d-block h2 {
+  font-size: 17px; font-weight: 500; color: var(--fg); margin-bottom: 8px;
+}
+
+.d-proof { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px; }
+.d-proof li { display: flex; gap: 12px; align-items: flex-start; }
+.d-proof li::before { content: ""; flex: 0 0 6px; width: 6px; height: 6px; margin-top: 8px; border-radius: 50%; background: var(--fg); }
+.d-proof div { display: flex; flex-direction: column; gap: 3px; min-width: 0; flex: 1; }
+.d-proof strong { display: block; font-weight: 500; color: var(--fg); font-size: 16px; line-height: 1.45; }
+.d-proof span { display: block; font-size: 15px; color: var(--muted-2); line-height: 1.55; overflow-wrap: break-word; }
+.d-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 9px; }
+.d-list li { display: flex; gap: 12px; align-items: flex-start; line-height: 1.55; }
+.d-list li::before { content: ""; flex: 0 0 6px; width: 6px; height: 6px; margin-top: 9px; border-radius: 50%; background: var(--muted); }
+.d-list li > span { min-width: 0; overflow-wrap: break-word; }
+.d-actions { display: flex; flex-wrap: wrap; gap: 20px; margin-top: 40px; }
+.d-action {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-weight: 450; color: var(--fg);
+  text-decoration: underline; text-decoration-color: var(--deco);
+  text-underline-offset: 3px;
+}
+.d-action:hover { text-decoration-color: var(--fg-2); }
+.d-action-quiet { color: var(--fg-2); }
+.d-arrow { font-size: 13px; color: var(--muted-2); }
+
+.d-page { padding-bottom: 24px; }
+
+/* Next project: the detail page is a dead end without it. */
+.d-next {
+  margin-top: 56px;
+  padding-top: 20px;
+  border-top: 1px solid var(--deco);
+  font-size: 16px;
+}
+.d-next a { color: var(--fg-2); text-decoration: underline; text-decoration-color: var(--deco); text-underline-offset: 3px; }
+.d-next a:hover { color: var(--fg); text-decoration-color: var(--fg-2); }
+
+
+</style>
+</head>
+<body>
+<main>
+  <a class="back" href="/#projects">← All projects</a>
+  
+  <article class="d-page">
+    <h1>Solar Monitoring: One clear view of every solar site, device and alarm.</h1>
+    <p class="d-meta"><span>2026</span><span class="d-dot">·</span><span>2 min read</span><span class="d-dot">·</span><span>TypeScript, React, Vite, fixture mode</span></p>
+    <ul class="d-stats"><li><strong>208.32 W</strong><span>PV output at capture (demo data)</span></li><li><strong>12,500 kWh</strong><span>accumulated energy (demo data)</span></li><li><strong>3-phase</strong><span>per-phase readings</span></li></ul>
+    
+      <figure class="d-shot">
+        <a class="d-shot-link" href="/assets/work/energy-nms-hero.webp" target="_blank" rel="noopener noreferrer" title="Open full size">
+          <span class="d-shot-media">
+            <img src="/assets/work/energy-nms-hero.webp" alt="energy-nms solar site dashboard with fleet status, alarms and PV output" loading="eager" decoding="async" />
+          </span>
+        </a>
+        <figcaption>Site overview: fleet status, alarms, live PV output, accumulated energy. <a class="d-shot-open" href="/assets/work/energy-nms-hero.webp" target="_blank" rel="noopener noreferrer">Open full size</a></figcaption>
+      </figure>
+    <section class="d-block">
+      <h2>The problem</h2>
+      <p>A distributed solar estate is only as healthy as its weakest inverter. Without per-device telemetry, a failing string looks exactly like a cloudy afternoon.</p>
+    </section>
+    <section class="d-block">
+      <h2>What it does</h2>
+      <ul class="d-list"><li><span>Ingests per-device telemetry and derives site-level generation, so a drop is attributed to a device rather than to the weather.</span></li><li><span>Shows live PV output and accumulated energy next to three-phase readings, so an imbalance is visible without opening a second tool.</span></li><li><span>Ranks devices by health and surfaces alarms with the reading that triggered them.</span></li><li><span>Runs on a fixture data mode, so the whole interface can be demonstrated without a live plant behind it.</span></li></ul>
+    </section>
+    <section class="d-block">
+      <h2>Role</h2>
+      <p>Interface and data model: telemetry ingest, device health, alarm surface</p>
+    </section>
+    <section class="d-block">
+      <h2>How it holds up</h2>
+      <ul class="d-proof"><li><div><strong>Every panel has data behind it</strong><span>The fixture mode generates a rolling 24h series anchored to now, so a demo opened at 09:00 shows the morning bell curve rather than an empty chart.</span></div></li><li><div><strong>Missing telemetry is visible, not hidden</strong><span>A device with no recent sample reports NO DATA explicitly instead of showing a zero that reads as a real measurement.</span></div></li><li><div><strong>Static deploy, no backend needed</strong><span>Built as a static bundle for the demo, so the interface can be reviewed without standing up a plant.</span></div></li></ul>
+    </section>
+    
+      <figure class="d-shot">
+        <a class="d-shot-link" href="/assets/work/energy-nms-panel.webp" target="_blank" rel="noopener noreferrer" title="Open full size">
+          <span class="d-shot-media">
+            <img src="/assets/work/energy-nms-panel.webp" alt="energy-nms device health panels" loading="lazy" decoding="async" />
+          </span>
+        </a>
+        <figcaption>Device health and per-phase readings below the fold. <a class="d-shot-open" href="/assets/work/energy-nms-panel.webp" target="_blank" rel="noopener noreferrer">Open full size</a></figcaption>
+      </figure>
+      <figure class="d-shot d-shot-narrow">
+        <a class="d-shot-link" href="/assets/work/energy-nms-mobile.webp" target="_blank" rel="noopener noreferrer" title="Open full size">
+          <span class="d-shot-media d-shot-device d-shot-device-phone">
+            <span class="d-device-shell"><span class="d-device-island"></span><span class="d-device-screen"><img src="/assets/work/energy-nms-mobile.webp" alt="energy-nms on a phone" loading="lazy" decoding="async" /></span></span>
+          </span>
+        </a>
+        <figcaption>Same telemetry, single column, on a phone. <a class="d-shot-open" href="/assets/work/energy-nms-mobile.webp" target="_blank" rel="noopener noreferrer">Open full size</a></figcaption>
+      </figure>
+    <div class="d-actions"><a class="d-action" href="https://demo.telnusa.103-175-219-115.sslip.io" target="_blank" rel="noopener noreferrer">Open the live site<span class="d-arrow" aria-hidden="true">↗</span></a></div>
+  </article>
+  <nav class="d-next"><a href="/work/aurum-concept">Next: Car Rentals →</a></nav>
+</main><script>sessionStorage.setItem("porto:returning", "1");</script></body>
+</html>
