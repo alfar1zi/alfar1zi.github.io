@@ -39,11 +39,6 @@
   font-display: swap; font-weight: 400; font-style: italic;
 }
 @font-face {
-  font-family: "Google Sans";
-  src: url("/assets/fonts/GoogleSans-latin.woff2") format("woff2");
-  font-display: swap; font-weight: 100 900; font-style: normal;
-}
-@font-face {
   font-family: "Berkeley Mono";
   src: url("/assets/fonts/BerkeleyMono_Regular-s.p.1iebewghis4j9.woff2") format("woff2");
   font-display: swap; font-weight: 400; font-style: normal;
@@ -248,7 +243,7 @@ section ul { list-style: none; display: flex; flex-direction: column; gap: 8px; 
   min-width: 0;
 }
 .row-text { display: flex; flex-direction: column; gap: 4px; min-width: 0; text-wrap: pretty; }
-.row-title { font-family: "Google Sans", "Inter", sans-serif; font-weight: 500; color: var(--fg); }
+.row-title { font-family: "Inter", system-ui, sans-serif; font-weight: 450; color: var(--fg); }
 .row-sub { color: var(--fg-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
 /* Chevron: w-0 scale-75 opacity-0 → group-hover slide in */
@@ -352,7 +347,7 @@ em, .serif { font-family: "Libre Baskerville", Georgia, serif; font-style: itali
 }
 
 /* Detail content: shared type scale so the three patterns are comparable. */
-.d-page { color: var(--fg-2); margin-top: 28px; font-family: "Google Sans", "Inter", sans-serif; }
+.d-page { color: var(--fg-2); margin-top: 28px; font-family: "Inter", system-ui, sans-serif; }
 .d-page h1 { font-size: 24px; font-weight: 500; color: var(--fg); letter-spacing: -.01em; line-height: 1.35; }
 .d-meta { margin-top: 8px; font-size: 15px; color: var(--muted-2); }
 .d-dot { margin-inline: 8px; color: var(--deco); }
