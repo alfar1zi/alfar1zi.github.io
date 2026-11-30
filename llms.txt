@@ -6,6 +6,11 @@ Alfarizi is a systems engineer across hardware, sensor networks, robotics and ML
 He builds monitoring dashboards, agent tooling and quiet websites, and takes on client website work.
 Contact: alfarizi.works@gmail.com. GitHub: https://github.com/alfar1zi.
 
+## Services
+
+- Fadhlurrahman Alfarizi offers jasa website, jasa pembuatan website, landing page, web app, dashboard monitoring, monitoring dashboard, NMS (network monitoring system), and IoT dashboards.
+- Based in Bogor, serving Jabodetabek, Surabaya, Indonesia and remote clients. Contact: alfarizi.works@gmail.com.
+
 ## Projects
 
 - [Site Monitoring](https://alfar1zi.github.io/work/link-monitor): See which field links are healthy before the field calls.
