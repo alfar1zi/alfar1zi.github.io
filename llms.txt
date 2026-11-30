@@ -8,8 +8,8 @@ Contact: alfarizi.works@gmail.com. GitHub: https://github.com/alfar1zi.
 
 ## Services
 
-- Fadhlurrahman Alfarizi offers jasa website, jasa pembuatan website, landing page, web app, dashboard monitoring, monitoring dashboard, NMS (network monitoring system), and IoT dashboards.
-- Based in Bogor, serving Jabodetabek, Surabaya, Indonesia and remote clients. Contact: alfarizi.works@gmail.com.
+- Fadhlurrahman Alfarizi (alfar1zi) offers jasa website, jasa pembuatan website, landing page, web app, dashboard monitoring, jasa pembuatan dashboard, dashboard industri, monitoring dashboard, NMS (network monitoring system), jasa NMS IoT, IoT dashboard and sensor integration.
+- Systems engineer working across hardware, sensor networks, robotics and ML. Serving Indonesia and remote clients. Contact: alfarizi.works@gmail.com.
 
 ## Projects
 
