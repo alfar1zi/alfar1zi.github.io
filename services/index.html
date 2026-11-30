@@ -346,104 +346,47 @@ em, .serif { font-family: "Libre Baskerville", Georgia, serif; font-style: itali
   .sign { margin-top: 128px; }
 }
 
-/* Detail content: shared type scale so the three patterns are comparable. */
-.d-page { color: var(--fg-2); margin-top: 28px; font-family: "Inter", system-ui, sans-serif; }
-.d-page h1 { font-size: 24px; font-weight: 500; color: var(--fg); letter-spacing: -.01em; line-height: 1.35; }
-.d-meta { margin-top: 8px; font-size: 15px; color: var(--muted-2); }
-.d-dot { margin-inline: 8px; color: var(--deco); }
-.d-stats {
-  display: flex; flex-wrap: wrap; gap: 32px;
-  list-style: none; margin-top: 20px; padding: 0;
-}
-.d-stats li { display: flex; flex-direction: column; }
-.d-stats strong { font-size: 22px; font-weight: 500; color: var(--fg); font-variant-numeric: tabular-nums; }
-.d-stats span { font-size: 14px; color: var(--muted-2); }
-.d-shot { margin-top: 32px; }
-.d-shot-link { display: block; }
-.d-shot img {
-  display: block; width: 100%; height: auto; max-width: 100%;
-  border-radius: 10px; background: var(--thumb-bg);
-  box-shadow: var(--ring);
-}
-.d-shot figcaption { margin-top: 10px; font-size: 15px; color: var(--muted-2); }
-.d-shot-open { color: var(--fg-2); text-decoration: underline; text-decoration-color: var(--deco); text-underline-offset: 3px; margin-left: 4px; }
-.d-shot-open:hover { color: var(--fg); text-decoration-color: var(--fg-2); }
-/* a phone screenshot shown at full column width would be a pixel-doubled blur */
-.d-shot-narrow img { width: auto; max-width: min(100%, 300px); }
-.d-shot-device { display: block; width: 220px; max-width: 100%; }
-.d-device-shell {
-  display: block; position: relative; background: #1c1d20; border-radius: 34px;
-  padding: 7px; border: 1px solid rgba(255,255,255,.16);
-  box-shadow: inset 0 0 0 1px rgba(255,255,255,.08);
-}
-.d-device-screen { display: block; border-radius: 28px; overflow: hidden; background: #0d0d0f; }
-.d-device-screen img { display: block; width: 100%; height: auto; border-radius: 28px; box-shadow: none; }
-.d-device-island { position: absolute; top: 13px; left: 50%; transform: translateX(-50%); width: 58px; height: 15px; border-radius: 999px; background: #050505; z-index: 2; pointer-events: none; }
-.d-shot-device .d-shot-open { margin-left: 0; }
-.d-block { margin-top: 40px; }
-.d-block h2 {
-  font-size: 17px; font-weight: 500; color: var(--fg); margin-bottom: 8px;
-}
-
-.d-proof { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px; }
-.d-proof li { display: flex; gap: 12px; align-items: flex-start; }
-.d-proof li::before { content: ""; flex: 0 0 6px; width: 6px; height: 6px; margin-top: 8px; border-radius: 50%; background: var(--fg); }
-.d-proof div { display: flex; flex-direction: column; gap: 3px; min-width: 0; flex: 1; }
-.d-proof strong { display: block; font-weight: 500; color: var(--fg); font-size: 16px; line-height: 1.45; }
-.d-proof span { display: block; font-size: 15px; color: var(--muted-2); line-height: 1.55; overflow-wrap: break-word; }
-.d-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 9px; }
-.d-list li { display: flex; gap: 12px; align-items: flex-start; line-height: 1.55; }
-.d-list li::before { content: ""; flex: 0 0 6px; width: 6px; height: 6px; margin-top: 9px; border-radius: 50%; background: var(--muted); }
-.d-list li > span { min-width: 0; overflow-wrap: break-word; }
-.d-actions { display: flex; flex-wrap: wrap; gap: 20px; margin-top: 40px; }
-.d-action {
-  display: inline-flex; align-items: center; gap: 6px;
-  font-weight: 450; color: var(--fg);
-  text-decoration: underline; text-decoration-color: var(--deco);
-  text-underline-offset: 3px;
-}
-.d-action:hover { text-decoration-color: var(--fg-2); }
-.d-action-quiet { color: var(--fg-2); }
-.d-arrow { font-size: 13px; color: var(--muted-2); }
-
-.d-page { padding-bottom: 24px; }
-
-/* Next project: the detail page is a dead end without it. */
-.d-next {
-  margin-top: 56px;
-  padding-top: 20px;
-  border-top: 1px solid var(--deco);
-  font-size: 16px;
-}
-.d-next a { color: var(--fg-2); text-decoration: underline; text-decoration-color: var(--deco); text-underline-offset: 3px; }
-.d-next a:hover { color: var(--fg); text-decoration-color: var(--fg-2); }
-
-
 </style>
 </head>
 <body>
 <main>
   <a class="back" href="/">← Back</a>
-  <article class="d-page">
-    <h1>Jasa website, dashboard monitoring, dan sistem NMS</h1>
-    <p class="d-tagline">Saya membangun website dan dashboard yang bisa dipakai, bukan sekadar tampilan.</p>
-    <section class="d-block">
-      <h2>Layanan</h2>
-      <ul class="d-list">
-        <li><span>Jasa pembuatan website dan landing page untuk UMKM, startup, dan bisnis lokal.</span></li>
-        <li><span>Dashboard monitoring untuk telemetri, sensor, perangkat, dan operasi lapangan.</span></li>
-        <li><span>NMS atau network monitoring system dengan data historis, alarm, dan laporan SLA.</span></li>
-        <li><span>IoT dashboard dan integrasi sensor untuk kebutuhan industri dan riset.</span></li>
-      </ul>
-    </section>
-    <section class="d-block">
-      <h2>Kenapa saya</h2>
-      <p>Saya adalah systems engineer yang bekerja di hardware, sensor networks, robotics, dan ML. Saya membangun monitoring dashboard, agent tooling, dan website. Klien mendapatkan sistem yang jelas alur datanya, bukan hanya tampilan.</p>
-    </section>
-    <section class="d-block">
-      <h2>Kontak</h2>
-      <p>Email: <a href="mailto:alfarizi.works@gmail.com">alfarizi.works@gmail.com</a>. GitHub: <a href="https://github.com/alfar1zi">github.com/alfar1zi</a>.</p>
-    </section>
-  </article>
+  <header>
+    <h1>Jasa Website</h1>
+    <span class="sep" aria-hidden="true">/</span>
+    <p>Dashboard Monitoring & NMS</p>
+  </header>
+
+  <p class="intro">
+    Saya membangun website dan dashboard yang bisa dipakai, bukan sekadar tampilan.
+  </p>
+  <p class="intro">
+    Layanan: jasa pembuatan website dan landing page, dashboard monitoring untuk
+    telemetri dan sensor, NMS dengan data historis dan laporan SLA, serta IoT
+    dashboard untuk kebutuhan industri dan riset.
+  </p>
+  <p class="intro">
+    Saya adalah systems engineer di hardware, sensor networks, robotics dan ML.
+    Berbasis di Bogor, melayani Jabodetabek, Surabaya dan remote. Email
+    <a href="mailto:alfarizi.works@gmail.com">alfarizi.works@gmail.com</a>
+    atau <a href="https://github.com/alfar1zi">GitHub</a>.
+  </p>
+
+  <section id="services">
+    <h2>Services</h2>
+    <ul>
+      <li>Jasa pembuatan website dan landing page</li>
+      <li>Dashboard monitoring untuk telemetri, sensor dan perangkat</li>
+      <li>NMS dengan alarm, data historis dan laporan SLA</li>
+      <li>IoT dashboard dan integrasi sensor</li>
+    </ul>
+  </section>
+
+  <section id="work">
+    <h2>Related work</h2>
+    <ul>
+      <li><a href="/work/link-monitor">Site Monitoring</a> See which field links are healthy before the field calls.</li><li><a href="/work/energy-nms">Solar Monitoring</a> One clear view of every solar site, device and alarm.</li><li><a href="/work/aurum-concept">Car Rentals</a> A quiet, premium landing page for a car rental brand.</li>
+    </ul>
+  </section>
 </main></body>
 </html>
