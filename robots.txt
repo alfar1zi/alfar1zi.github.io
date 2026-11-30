@@ -1,5 +1,3 @@
 User-agent: *
 Allow: /
 Sitemap: https://alfar1zi.github.io/sitemap.xml
-
-# updated
