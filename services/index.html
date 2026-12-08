@@ -68,6 +68,29 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
+/* Colored ASCII tree, wide screens only. Purely ornamental: no pointer
+   events, no layout impact, fades out before it can reach the text. */
+.gutter-decor {
+  display: none;
+  position: absolute;
+  top: 0;
+  width: clamp(180px, 20vw, 330px);
+  height: min(84vh, 720px);
+  z-index: 0;
+  pointer-events: none;
+  user-select: none;
+  background-repeat: no-repeat;
+  background-position: top center;
+  background-size: contain;
+  -webkit-mask-image: linear-gradient(to bottom, #000 62%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 62%, transparent 100%);
+}
+.gutter-decor-left { left: 0; background-image: url("/assets/decor-tree.svg"); opacity: 0.5; }
+.gutter-decor-right { right: 0; background-image: url("/assets/decor-tree.svg"); opacity: 0.28; transform: scaleX(-1); }
+@media (min-width: 1280px) {
+  .gutter-decor { display: block; }
+}
+
 main {
   position: relative;
   z-index: 1;
@@ -350,6 +373,8 @@ em, .serif { font-family: "Libre Baskerville", Georgia, serif; font-style: itali
 </style>
 </head>
 <body>
+<div class="gutter-decor gutter-decor-left" aria-hidden="true"></div>
+<div class="gutter-decor gutter-decor-right" aria-hidden="true"></div>
 <main>
   <a class="back" href="/">← Back</a>
   <header>
@@ -386,7 +411,7 @@ em, .serif { font-family: "Libre Baskerville", Georgia, serif; font-style: itali
   <section id="work">
     <h2>Related work</h2>
     <ul>
-      <li><a href="/work/link-monitor">Site Monitoring</a> See which field links are healthy before the field calls.</li><li><a href="/work/energy-nms">Solar Monitoring</a> One clear view of every solar site, device and alarm.</li><li><a href="/work/aurum-concept">Car Rentals</a> A quiet, premium landing page for a car rental brand.</li>
+      <li><a href="/work/scada-3d">Site Topology</a> See which link is degrading before the field calls.</li><li><a href="/work/link-monitor">Site Monitoring</a> See which field links are healthy before the field calls.</li><li><a href="/work/energy-nms">Solar Monitoring</a> One clear view of every solar site, device and alarm.</li>
     </ul>
   </section>
 </main></body>

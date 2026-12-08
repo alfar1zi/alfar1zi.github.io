@@ -1,0 +1,41 @@
+ASSET LICENSES
+
+All 3D assets in this directory are released under CC0 1.0 Universal
+(public domain dedication): https://creativecommons.org/publicdomain/zero/1.0/
+No attribution is required. The credits below record provenance.
+All data displayed by the demo is synthetic. No client names appear in these assets.
+
+GRAB3D COZY INDUSTRIAL KIT
+Author: Grab3D (grab3d.com, Germany)
+Kit source: https://grab3d.com/kits/cozy-industrial/
+License: CC0 1.0 Universal. Per-model dedication: https://grab3d.com/dl/<slug>/LICENSE.txt
+
+local file                        bytes  model                                 source page
+transformer.glb                 1360824  Power Transformer (transformer-box)   https://grab3d.com/models/electronics/transformer-box/
+electrical-cabinet.glb          1775672  Electrical Cabinet                    https://grab3d.com/models/electronics/electrical-cabinet/
+control-panel.glb               1269056  Industrial Control Panel              https://grab3d.com/models/electronics/industrial-control-panel/
+pipe-segment.glb                 545784  Industrial Pipe Segment               https://grab3d.com/models/props/pipe-segment/
+pipe-elbow.glb                   601064  90 Degree Pipe Elbow                  https://grab3d.com/models/props/pipe-elbow/
+catwalk.glb                      866260  Industrial Catwalk Segment            https://grab3d.com/models/buildings/catwalk-segment/
+battery-rack.glb                1525288  Battery Storage Rack                  https://grab3d.com/models/electronics/battery-bank/
+
+INNERSCENE 3D PARTS LIBRARY
+Author: Innerscene (original models)
+License: CC0 1.0 Universal
+
+local file                        bytes  model                                 source page
+site-office.glb                  746396  20 ft Container Site Office           https://www.innerscene.com/tools/library/3d-parts/20-ft-container-site-office-ee6203fa
+genset-container.glb             305432  Diesel Genset in a 40 ft Container    https://www.innerscene.com/tools/library/3d-parts/diesel-genset-in-a-40-ft-container-51546cd6
+network-switch.glb               242644  Network Eight - Network Switch        https://www.innerscene.com/tools/library/3d-parts/network-eight-network-switch-36db103d
+
+network-switch.glb was copied from pama-nms/ui/public/models/network-switch.glb.
+
+POLY HAVEN
+Asset: Modular Industrial Pipes 01
+Author: Jorge Camacho
+Source: https://polyhaven.com/a/modular_industrial_pipes_01
+License: CC0 1.0 Universal
+Local path: modular_industrial_pipes_01/modular_industrial_pipes_01_1k.gltf
+Files: 1 glTF, 1 binary buffer, 6 JPEG textures. Per-file sizes are in MANIFEST.json.
+
+Total asset bytes: 14062358

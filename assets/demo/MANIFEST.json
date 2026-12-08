@@ -1,0 +1,221 @@
+{
+  "assets": [
+    {
+      "id": "transformer",
+      "name": "Power Transformer (transformer-box)",
+      "author": "Grab3D",
+      "license": "CC0-1.0",
+      "source": "https://grab3d.com/models/electronics/transformer-box/",
+      "download": "https://grab3d.com/dl/transformer-box/transformer-box.glb",
+      "format": "glb",
+      "local_path": "transformer.glb",
+      "bytes": 1360824,
+      "files": [
+        {
+          "path": "transformer.glb",
+          "bytes": 1360824
+        }
+      ]
+    },
+    {
+      "id": "electrical-cabinet",
+      "name": "Electrical Cabinet",
+      "author": "Grab3D",
+      "license": "CC0-1.0",
+      "source": "https://grab3d.com/models/electronics/electrical-cabinet/",
+      "download": "https://grab3d.com/dl/electrical-cabinet/electrical-cabinet.glb",
+      "format": "glb",
+      "local_path": "electrical-cabinet.glb",
+      "bytes": 1775672,
+      "files": [
+        {
+          "path": "electrical-cabinet.glb",
+          "bytes": 1775672
+        }
+      ]
+    },
+    {
+      "id": "control-panel",
+      "name": "Industrial Control Panel",
+      "author": "Grab3D",
+      "license": "CC0-1.0",
+      "source": "https://grab3d.com/models/electronics/industrial-control-panel/",
+      "download": "https://grab3d.com/dl/industrial-control-panel/industrial-control-panel.glb",
+      "format": "glb",
+      "local_path": "control-panel.glb",
+      "bytes": 1269056,
+      "files": [
+        {
+          "path": "control-panel.glb",
+          "bytes": 1269056
+        }
+      ]
+    },
+    {
+      "id": "pipe-segment",
+      "name": "Industrial Pipe Segment",
+      "author": "Grab3D",
+      "license": "CC0-1.0",
+      "source": "https://grab3d.com/models/props/pipe-segment/",
+      "download": "https://grab3d.com/dl/pipe-segment/pipe-segment.glb",
+      "format": "glb",
+      "local_path": "pipe-segment.glb",
+      "bytes": 545784,
+      "files": [
+        {
+          "path": "pipe-segment.glb",
+          "bytes": 545784
+        }
+      ]
+    },
+    {
+      "id": "pipe-elbow",
+      "name": "90 Degree Pipe Elbow",
+      "author": "Grab3D",
+      "license": "CC0-1.0",
+      "source": "https://grab3d.com/models/props/pipe-elbow/",
+      "download": "https://grab3d.com/dl/pipe-elbow/pipe-elbow.glb",
+      "format": "glb",
+      "local_path": "pipe-elbow.glb",
+      "bytes": 601064,
+      "files": [
+        {
+          "path": "pipe-elbow.glb",
+          "bytes": 601064
+        }
+      ]
+    },
+    {
+      "id": "catwalk",
+      "name": "Industrial Catwalk Segment",
+      "author": "Grab3D",
+      "license": "CC0-1.0",
+      "source": "https://grab3d.com/models/buildings/catwalk-segment/",
+      "download": "https://grab3d.com/dl/catwalk-segment/catwalk-segment.glb",
+      "format": "glb",
+      "local_path": "catwalk.glb",
+      "bytes": 866260,
+      "files": [
+        {
+          "path": "catwalk.glb",
+          "bytes": 866260
+        }
+      ]
+    },
+    {
+      "id": "battery-rack",
+      "name": "Battery Storage Rack",
+      "author": "Grab3D",
+      "license": "CC0-1.0",
+      "source": "https://grab3d.com/models/electronics/battery-bank/",
+      "download": "https://grab3d.com/dl/battery-bank/battery-bank.glb",
+      "format": "glb",
+      "local_path": "battery-rack.glb",
+      "bytes": 1525288,
+      "files": [
+        {
+          "path": "battery-rack.glb",
+          "bytes": 1525288
+        }
+      ]
+    },
+    {
+      "id": "site-office",
+      "name": "20 ft Container Site Office",
+      "author": "Innerscene",
+      "license": "CC0-1.0",
+      "source": "https://www.innerscene.com/tools/library/3d-parts/20-ft-container-site-office-ee6203fa",
+      "download": "https://www.innerscene.com/api/library/20-ft-container-site-office-ee6203fa/download",
+      "format": "glb",
+      "local_path": "site-office.glb",
+      "bytes": 746396,
+      "files": [
+        {
+          "path": "site-office.glb",
+          "bytes": 746396
+        }
+      ]
+    },
+    {
+      "id": "genset-container",
+      "name": "Diesel Genset in a 40 ft Container",
+      "author": "Innerscene",
+      "license": "CC0-1.0",
+      "source": "https://www.innerscene.com/tools/library/3d-parts/diesel-genset-in-a-40-ft-container-51546cd6",
+      "download": "https://www.innerscene.com/api/library/diesel-genset-in-a-40-ft-container-51546cd6/download",
+      "format": "glb",
+      "local_path": "genset-container.glb",
+      "bytes": 305432,
+      "files": [
+        {
+          "path": "genset-container.glb",
+          "bytes": 305432
+        }
+      ]
+    },
+    {
+      "id": "network-switch",
+      "name": "Network Eight - Network Switch",
+      "author": "Innerscene",
+      "license": "CC0-1.0",
+      "source": "https://www.innerscene.com/tools/library/3d-parts/network-eight-network-switch-36db103d",
+      "download": "copied from pama-nms/ui/public/models/network-switch.glb",
+      "format": "glb",
+      "local_path": "network-switch.glb",
+      "bytes": 242644,
+      "files": [
+        {
+          "path": "network-switch.glb",
+          "bytes": 242644
+        }
+      ]
+    },
+    {
+      "id": "modular_industrial_pipes_01",
+      "name": "Modular Industrial Pipes 01",
+      "author": "Jorge Camacho (Poly Haven)",
+      "license": "CC0-1.0",
+      "source": "https://polyhaven.com/a/modular_industrial_pipes_01",
+      "download": "https://api.polyhaven.com/files/modular_industrial_pipes_01",
+      "format": "gltf",
+      "local_path": "modular_industrial_pipes_01/modular_industrial_pipes_01_1k.gltf",
+      "bytes": 4823938,
+      "files": [
+        {
+          "path": "modular_industrial_pipes_01/modular_industrial_pipes_01.bin",
+          "bytes": 515160
+        },
+        {
+          "path": "modular_industrial_pipes_01/modular_industrial_pipes_01_1k.gltf",
+          "bytes": 15014
+        },
+        {
+          "path": "modular_industrial_pipes_01/textures/modular_industrial_pipes_01_group01_arm_1k.jpg",
+          "bytes": 860825
+        },
+        {
+          "path": "modular_industrial_pipes_01/textures/modular_industrial_pipes_01_group01_diff_1k.jpg",
+          "bytes": 553576
+        },
+        {
+          "path": "modular_industrial_pipes_01/textures/modular_industrial_pipes_01_group01_nor_gl_1k.jpg",
+          "bytes": 674568
+        },
+        {
+          "path": "modular_industrial_pipes_01/textures/modular_industrial_pipes_01_group02_arm_1k.jpg",
+          "bytes": 898932
+        },
+        {
+          "path": "modular_industrial_pipes_01/textures/modular_industrial_pipes_01_group02_diff_1k.jpg",
+          "bytes": 580676
+        },
+        {
+          "path": "modular_industrial_pipes_01/textures/modular_industrial_pipes_01_group02_nor_gl_1k.jpg",
+          "bytes": 725187
+        }
+      ]
+    }
+  ],
+  "total_bytes": 14062358,
+  "license_summary": "All assets are CC0 1.0 Universal (public domain dedication)."
+}

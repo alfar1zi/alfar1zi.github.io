@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Site Topology: See which link is degrading before the field calls.</title>
+<meta name="description" content="Site Topology: See which link is degrading before the field calls." />
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+<link rel="canonical" href="https://alfar1zi.github.io/work/scada-3d/" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="Alfarizi" />
+<meta property="og:title" content="Site Topology: See which link is degrading before the field calls." />
+<meta property="og:description" content="Site Topology: See which link is degrading before the field calls." />
+<meta property="og:url" content="https://alfar1zi.github.io/work/scada-3d/" />
+<meta property="og:image" content="https://alfar1zi.github.io/assets/work/scada-3d-hero.webp" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Site Topology: See which link is degrading before the field calls." />
+<meta name="twitter:description" content="Site Topology: See which link is degrading before the field calls." />
+<meta name="twitter:image" content="https://alfar1zi.github.io/assets/work/scada-3d-hero.webp" />
+<meta name="google-site-verification" content="WsX_jc4Hv5jsyyKtZRNQ62b48Eq3gFLLp37L3-DXGfw" />
+<meta name="theme-color" content="#101010" />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📓</text></svg>" />
+<link rel="alternate" type="application/rss+xml" href="/rss.xml" title="Alfarizi projects" />
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"CreativeWork","name":"Site Topology","headline":"Site Topology: See which link is degrading before the field calls.","description":"A remote site does not fail all at once. A microwave link starts retransmitting, latency climbs, and the first alarm anyone sees is a phone call from the field. By then the outage has already happened.","dateCreated":"2026","url":"https://alfar1zi.github.io/work/scada-3d/","image":"https://alfar1zi.github.io/assets/work/scada-3d-hero.webp","author":{"@type":"Person","name":"Alfarizi","url":"https://alfar1zi.github.io"},"keywords":"TypeScript, Three.js, SVG, Bun"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://alfar1zi.github.io"},{"@type":"ListItem","position":2,"name":"Projects","item":"https://alfar1zi.github.io/#projects"},{"@type":"ListItem","position":3,"name":"Site Topology","item":"https://alfar1zi.github.io/work/scada-3d/"}]}]</script>
+<style>
+
+@font-face {
+  font-family: "Inter";
+  src: url("/assets/fonts/InterVariable-s.p.2hmruded7m9td.woff2") format("woff2");
+  font-display: swap; font-weight: 400 700; font-style: normal;
+}
+@font-face {
+  font-family: "Heldane";
+  src: url("/assets/fonts/heldane_text_regular-s.p.16hlhiysl73sk.woff2") format("woff2");
+  font-display: swap; font-weight: 400; font-style: normal;
+}
+@font-face {
+  font-family: "Libre Baskerville";
+  src: url("/assets/fonts/LibreBaskerville_Italic-s.p.3ywvbli0m6-oi.woff2") format("woff2");
+  font-display: swap; font-weight: 400; font-style: italic;
+}
+@font-face {
+  font-family: "Berkeley Mono";
+  src: url("/assets/fonts/BerkeleyMono_Regular-s.p.1iebewghis4j9.woff2") format("woff2");
+  font-display: swap; font-weight: 400; font-style: normal;
+}
+:root {
+  color-scheme: dark;
+  --bg: #101010;        /* gray-background */
+  --fg: #eee;          /* gray-1200 */
+  --fg-2: #b5b5b5;     /* gray-1100 */
+  --muted: #7b7b7b;    /* gray-1000 */
+  --muted-2: #8c8c8c;  /* filter labels, 5.66:1 on --bg */
+  --deco: #3a3a3a;     /* gray-600 */
+  --thumb-bg: #0b0b0b; /* preview-bg */
+  --ring: 0 0 0 1px #ffffff14;  /* shadow-custom */
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  position: relative;
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  font-feature-settings: "ss03";
+  font-size: 18px;
+  background-color: var(--bg);
+  color: var(--fg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Colored ASCII tree, wide screens only. Purely ornamental: no pointer
+   events, no layout impact, fades out before it can reach the text. */
+.gutter-decor {
+  display: none;
+  position: absolute;
+  top: 0;
+  width: clamp(180px, 20vw, 330px);
+  height: min(84vh, 720px);
+  z-index: 0;
+  pointer-events: none;
+  user-select: none;
+  background-repeat: no-repeat;
+  background-position: top center;
+  background-size: contain;
+  -webkit-mask-image: linear-gradient(to bottom, #000 62%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 62%, transparent 100%);
+}
+.gutter-decor-left { left: 0; background-image: url("/assets/decor-tree.svg"); opacity: 0.5; }
+.gutter-decor-right { right: 0; background-image: url("/assets/decor-tree.svg"); opacity: 0.28; transform: scaleX(-1); }
+@media (min-width: 1280px) {
+  .gutter-decor { display: block; }
+}
+
+main {
+  position: relative;
+  z-index: 1;
+  max-width: 692px;           /* 644px content + 24px gutters */
+  margin: 0 auto;
+  padding: 40px 24px 64px;
+  font-size: 18px;            /* jakub body: 18px */
+  line-height: 1.625;         /* 29.25px */
+}
+a { color: inherit; text-decoration: none; }
+a:focus-visible { outline: 2px solid var(--fg); outline-offset: 3px; border-radius: 4px; }
+
+.back {
+  display: inline-block;
+  margin-bottom: 12px;
+  color: var(--fg-2);
+  font-size: 15px;
+}
+.back:hover { color: var(--fg); }
+
+/* Header: Alfar / Software Engineer  (mb-4 gap-x-2 font-medium) */
+header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 8px;
+  font-weight: 500;
+  font-size: 24px;
+  line-height: 33px;
+  letter-spacing: -.6px;
+  margin-bottom: 4px;
+}
+header h1 { font-weight: 500; color: var(--fg); font-size: inherit; }
+header .sep { color: var(--deco); }
+header p { color: var(--fg-2); font-weight: 450; }
+.intro { font-size: 24px; line-height: 33px; letter-spacing: -.6px; }
+.intro + .intro { margin-top: 0; }
+
+/* Intro */
+.intro {
+  color: var(--fg-2);
+  text-wrap: pretty;
+}
+.intro a {
+  font-weight: 450;
+  color: var(--fg);
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 3px;
+  white-space: nowrap;
+  transition: color .2s ease-out, text-decoration-color .2s ease-out;
+}
+.intro a:hover { text-decoration-color: var(--fg-2); }
+.intro .ico {
+  display: inline-block;
+  width: 16px; height: 16px;
+  margin-right: 4px;
+  vertical-align: -2px;
+  color: var(--fg-2);
+}
+.intro .ico svg { display: block; width: 100%; height: 100%; }
+.intro .ico { overflow: hidden; }
+.intro .ico-lg { width: 22px; height: 22px; vertical-align: -4px; }
+.intro + .intro { margin-top: 1.25em; }
+
+/* Ask dialog (agent panel) */
+dialog.ask {
+  margin: auto;
+  width: min(560px, calc(100vw - 32px));
+  border: 1px solid var(--deco);
+  border-radius: 16px;
+  background: var(--bg);
+  color: var(--fg);
+  padding: 20px;
+  box-shadow: 0 24px 64px rgba(0,0,0,.5);
+}
+dialog.ask::backdrop { background: rgba(0,0,0,.6); }
+.ask-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+.ask-head h3 { font-size: inherit; font-weight: 500; }
+.ask-head button {
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  cursor: pointer;
+  padding: 4px;
+}
+.ask-head button:hover { color: var(--fg); }
+.ask-log {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-height: 120px;
+  max-height: 320px;
+  overflow-y: auto;
+  color: var(--fg-2);
+  font-size: 15px;
+}
+.ask-log .you { color: var(--fg); font-weight: 450; }
+.ask-form {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+.ask-form input {
+  flex: 1;
+  border: 1px solid var(--deco);
+  border-radius: 8px;
+  background: var(--thumb-bg);
+  color: var(--fg);
+  font: inherit;
+  font-size: 15px;
+  padding: 8px 12px;
+}
+.ask-form input:focus { outline: 2px solid var(--fg); outline-offset: 1px; }
+.ask-form input::placeholder { color: var(--muted); }
+
+/* Sections: mt-16, sm:mt-32, gap-3 */
+section {
+  margin-top: 96px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+section h2 { font-weight: 450; color: var(--fg); font-size: 18px; line-height: 29.25px; }
+section ul { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+
+/* Projects: text-only category switcher. Radios, so exactly one category is
+   always shown and the first one is the default. No JavaScript. */
+.proj-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 20px;
+  color: var(--muted-2);
+}
+.proj-filter label { cursor: pointer; }
+.proj-filter input {
+  position: absolute;
+  width: 1px; height: 1px;
+  margin: -1px; padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.proj-filter label span {
+  display: inline-block;
+  padding-block: 2px;
+  transition: color .2s ease-out;
+}
+.proj-filter label:hover span { color: var(--fg-2); }
+.proj-filter input:checked + span { color: var(--fg); font-weight: 450; }
+.proj-filter input:focus-visible + span { outline: 2px solid var(--fg); outline-offset: 1px; }
+@supports not (selector(:has(*))) {
+  .proj-filter { display: none; }
+}
+
+/* Rows: -mx-2 flex items-center rounded-2xl p-2 */
+.row, .row-static {
+  display: flex;
+  align-items: center;
+  margin-inline: -8px;
+  padding: 8px;
+  border-radius: 16px;
+}
+.row-inner {
+  display: flex;
+  align-items: flex-start;   /* items-start, thumb top-aligned */
+  gap: 16px;                 /* gap-4 */
+  min-width: 0;
+}
+.row-text { display: flex; flex-direction: column; gap: 4px; min-width: 0; text-wrap: pretty; }
+.row-title { font-family: "Inter", system-ui, sans-serif; font-weight: 450; color: var(--fg); }
+.row-sub { color: var(--fg-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* Chevron: w-0 scale-75 opacity-0 → group-hover slide in */
+.chev-wrap {
+  display: inline-flex;
+  width: 0;
+  align-items: center;
+  vertical-align: -0.2em;
+  color: var(--muted);
+  opacity: 0;
+  transform: translateX(-2px) scale(.75);
+  transition: opacity .2s ease-out, transform .2s ease-out;
+}
+.chev { width: 18px; height: 18px; margin-left: 2px; }
+.row:hover .chev-wrap, .row:focus-visible .chev-wrap {
+  opacity: 1;
+  transform: translateX(0) scale(1);
+}
+.row-static { cursor: default; }
+
+/* Thumbnail: frame p-[3px] + inner h-12 w-10 (48×40) */
+.thumb-wrap {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.thumb-frame {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  background: var(--bg);
+  padding: 3px;
+  box-shadow: var(--ring);
+}
+.thumb {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 48px;
+  flex-shrink: 0;
+  overflow: hidden;
+  border-radius: 5px;
+  background: var(--thumb-bg);
+  box-shadow: var(--ring);
+  color: var(--fg);
+}
+.thumb svg { width: 24px; height: 24px; }
+
+/* Skeleton bars (writing rows) */
+.skel {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 4px;
+  width: 100%;
+  height: 100%;
+  padding: 4px;
+}
+.skel-bar { display: block; height: 3px; border-radius: 9999px; background: #252525; }
+.skel-bar.w1 { width: 12px; margin-top: 2px; }
+.skel-bar.w2 { width: 20px; margin-top: 4px; }
+.skel-bar.w3 { width: 16px; }
+
+/* Links */
+.links-list { display: flex; flex-direction: column; gap: 4px; }
+.links-list a { color: var(--fg-2); transition: color .2s ease-out; align-self: flex-start; }
+.links-list a:hover { color: var(--fg); text-decoration: underline; text-underline-offset: 3px; }
+.links-list .k { color: var(--muted); margin-right: 8px; }
+em, .serif { font-family: "Libre Baskerville", Georgia, serif; font-style: italic; }
+.mono { font-family: "Berkeley Mono", ui-monospace, monospace; }
+
+/* Footer: copyright left, handwritten signature right (jakub.kr pattern) */
+.sign {
+  margin-top: 64px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  color: var(--muted);
+}
+.sign-copy { font-size: 15px; }
+.sign-mark {
+  width: 150px;
+  height: auto;
+  aspect-ratio: 679 / 368;
+  flex-shrink: 0;
+  display: block;
+  color: var(--muted);
+  overflow: visible;
+}
+
+@media (min-width: 640px) {
+  main { padding: 56px 24px 64px; }
+  section { margin-top: 75px; }
+  .sign { margin-top: 128px; }
+}
+
+/* Detail content: shared type scale so the three patterns are comparable. */
+.d-page { color: var(--fg-2); margin-top: 8px; font-family: "Inter", system-ui, sans-serif; }
+.d-page h1 { font-size: 24px; font-weight: 500; color: var(--fg); letter-spacing: -.01em; line-height: 1.35; }
+.d-meta { margin-top: 8px; font-size: 15px; color: var(--muted-2); }
+.d-dot { margin-inline: 8px; color: var(--deco); }
+.d-stats {
+  display: flex; flex-wrap: wrap; gap: 32px;
+  list-style: none; margin-top: 20px; padding: 0;
+}
+.d-stats li { display: flex; flex-direction: column; }
+.d-stats strong { font-size: 22px; font-weight: 500; color: var(--fg); font-variant-numeric: tabular-nums; }
+.d-stats span { font-size: 14px; color: var(--muted-2); }
+.d-shot { margin-top: 32px; }
+.d-shot-link { display: block; }
+.d-shot img {
+  display: block; width: 100%; height: auto; max-width: 100%;
+  border-radius: 10px; background: var(--thumb-bg);
+  box-shadow: var(--ring);
+}
+.d-shot figcaption { margin-top: 10px; font-size: 15px; color: var(--muted-2); }
+.d-shot-open { color: var(--fg-2); text-decoration: underline; text-decoration-color: var(--deco); text-underline-offset: 3px; margin-left: 4px; }
+.d-shot-open:hover { color: var(--fg); text-decoration-color: var(--fg-2); }
+/* a phone screenshot shown at full column width would be a pixel-doubled blur */
+.d-shot-narrow img { width: auto; max-width: min(100%, 300px); }
+.d-shot-device { display: block; width: 220px; max-width: 100%; }
+.d-device-shell {
+  display: block; position: relative; background: #1c1d20; border-radius: 34px;
+  padding: 7px; border: 1px solid rgba(255,255,255,.16);
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.08);
+}
+.d-device-screen { display: block; border-radius: 28px; overflow: hidden; background: #0d0d0f; }
+.d-device-screen img { display: block; width: 100%; height: auto; border-radius: 28px; box-shadow: none; }
+.d-device-island { position: absolute; top: 13px; left: 50%; transform: translateX(-50%); width: 58px; height: 15px; border-radius: 999px; background: #050505; z-index: 2; pointer-events: none; }
+.d-shot-device .d-shot-open { margin-left: 0; }
+.d-block { margin-top: 40px; }
+.d-block h2 {
+  font-size: 17px; font-weight: 500; color: var(--fg); margin-bottom: 8px;
+}
+
+.d-proof { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px; }
+.d-proof li { display: flex; gap: 12px; align-items: flex-start; }
+.d-proof li::before { content: ""; flex: 0 0 6px; width: 6px; height: 6px; margin-top: 8px; border-radius: 50%; background: var(--fg); }
+.d-proof div { display: flex; flex-direction: column; gap: 3px; min-width: 0; flex: 1; }
+.d-proof strong { display: block; font-weight: 500; color: var(--fg); font-size: 16px; line-height: 1.45; }
+.d-proof span { display: block; font-size: 15px; color: var(--muted-2); line-height: 1.55; overflow-wrap: break-word; }
+.d-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 9px; }
+.d-list li { display: flex; gap: 12px; align-items: flex-start; line-height: 1.55; }
+.d-list li::before { content: ""; flex: 0 0 6px; width: 6px; height: 6px; margin-top: 9px; border-radius: 50%; background: var(--muted); }
+.d-list li > span { min-width: 0; overflow-wrap: break-word; }
+.d-actions { display: flex; flex-wrap: wrap; gap: 20px; margin-top: 40px; }
+.d-action {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-weight: 450; color: var(--fg);
+  text-decoration: underline; text-decoration-color: var(--deco);
+  text-underline-offset: 3px;
+}
+.d-action:hover { text-decoration-color: var(--fg-2); }
+.d-action-quiet { color: var(--fg-2); }
+.d-arrow { font-size: 13px; color: var(--muted-2); }
+
+.d-page { padding-bottom: 24px; }
+
+/* Next project: the detail page is a dead end without it. */
+.d-next {
+  margin-top: 56px;
+  padding-top: 20px;
+  border-top: 1px solid var(--deco);
+  font-size: 16px;
+}
+.d-next a { color: var(--fg-2); text-decoration: underline; text-decoration-color: var(--deco); text-underline-offset: 3px; }
+.d-next a:hover { color: var(--fg); text-decoration-color: var(--fg-2); }
+
+
+.topo { margin-top: 30px; }
+.topo-heading { font-size: 17px; font-weight: 500; color: var(--fg); }
+.topo-lede { margin-top: 4px; font-size: 15px; color: var(--muted-2); line-height: 1.55; }
+.topo-bar { display: flex; flex-wrap: wrap; gap: 14px 24px; align-items: center; justify-content: space-between; margin-top: 16px; }
+.topo-summary { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 14px; color: var(--muted-2); }
+.topo-summary strong { color: var(--fg); font-weight: 500; font-variant-numeric: tabular-nums; }
+.topo-controls { display: flex; flex-wrap: wrap; gap: 8px; }
+.topo-btn {
+  font: inherit; font-size: 13px; line-height: 1.3; color: var(--fg-2);
+  background: transparent; border: 1px solid var(--deco); border-radius: 7px;
+  padding: 6px 10px; cursor: pointer;
+}
+.topo-btn:hover { color: var(--fg); border-color: var(--muted); }
+.topo-btn:focus-visible { outline: 2px solid var(--fg); outline-offset: 2px; }
+.topo-alert { margin-top: 12px; min-height: 1.5em; font-size: 14px; color: var(--muted-2); }
+.topo-alert[data-level="warn"] { color: #d8b46a; }
+.topo-alert[data-level="down"] { color: #e39a9a; }
+.topo-stage-slot { margin-top: 14px; }
+.topo-stage {
+  position: relative; width: 100%; aspect-ratio: 4 / 3; min-height: 280px;
+  overflow: hidden; border-radius: 10px; background: #0b0b0b; box-shadow: var(--ring);
+  touch-action: none;
+}
+.topo-stage[data-webgl="on"] .topo-fallback { display: none; }
+.topo-stage:not([data-webgl="on"]) .topo-canvas,
+.topo-stage:not([data-webgl="on"]) .topo-labels { display: none; }
+.topo-fallback, .topo-fallback svg { display: block; width: 100%; height: 100%; }
+.topo-canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; cursor: pointer; }
+.topo-labels { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.topo-label {
+  position: absolute; left: 0; top: 0; padding: 1px 4px;
+  font-size: 10px; line-height: 1.4; letter-spacing: .02em; white-space: nowrap;
+  color: var(--fg-2); background: rgba(11,11,11,.78);
+  border: 1px solid var(--deco); border-radius: 4px;
+}
+.topo-label[data-state="warn"] { color: #e4c07a; border-color: #5a4a2a; }
+.topo-label[data-state="down"] { color: #e8a0a0; border-color: #5a2f2f; }
+.topo-label[data-state="stale"] { color: #9a9a9a; }
+.topo-note { margin-top: 10px; font-size: 12px; letter-spacing: .04em; color: var(--muted-2); text-transform: uppercase; }
+.topo-legend { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 14px; list-style: none; padding: 0; font-size: 13px; color: var(--muted-2); }
+.topo-legend li { display: inline-flex; align-items: center; gap: 7px; }
+.topo-legend strong { color: var(--fg-2); font-weight: 500; }
+.topo-dot { width: 7px; height: 7px; border-radius: 50%; background: #6b6b6b; flex: 0 0 7px; }
+.topo-dot[data-state="ok"] { background: #8fce9f; }
+.topo-dot[data-state="warn"] { background: #d8b46a; }
+.topo-dot[data-state="down"] { background: #e39a9a; }
+.topo-dot[data-state="stale"] { background: #9a9a9a; }
+.topo-table-wrap { margin-top: 18px; overflow-x: auto; }
+.topo-table { width: 100%; border-collapse: collapse; font-size: 14px; min-width: 560px; }
+.topo-table caption { text-align: left; padding-bottom: 8px; font-size: 13px; color: var(--muted-2); }
+.topo-table th { text-align: left; font-weight: 450; color: var(--muted-2); padding: 8px 12px 8px 0; border-bottom: 1px solid var(--deco); white-space: nowrap; }
+.topo-table td { padding: 9px 12px 9px 0; border-bottom: 1px solid #1e1e1e; color: var(--fg-2); vertical-align: top; }
+.topo-table th:last-child, .topo-table td:last-child { padding-right: 0; }
+.topo-table .num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.topo-rowbtn { font: inherit; color: var(--fg-2); background: none; border: 0; padding: 0; cursor: pointer; text-align: left; }
+.topo-rowbtn:hover { color: var(--fg); text-decoration: underline; text-decoration-color: var(--deco); text-underline-offset: 3px; }
+.topo-rowbtn:focus-visible { outline: 2px solid var(--fg); outline-offset: 3px; border-radius: 3px; }
+.topo-state { font-size: 12px; letter-spacing: .04em; font-weight: 500; color: var(--muted-2); }
+.topo-state[data-state="ok"] { color: #8fce9f; }
+.topo-state[data-state="warn"] { color: #d8b46a; }
+.topo-state[data-state="down"] { color: #e39a9a; }
+.topo-state[data-state="stale"] { color: #9a9a9a; }
+
+.topo-grid line { stroke: #24272b; stroke-width: 1; }
+.topo-link { stroke: #4f7a5b; fill: none; }
+.topo-link[data-state="warn"] { stroke: #b08a45; }
+.topo-link[data-state="down"] { stroke: #a34d4d; }
+.topo-link[data-state="stale"] { stroke: #555; opacity: .7; }
+.topo-node-ring { fill: none; stroke: #4f6a57; stroke-width: 1.6; }
+.topo-node-body { fill: #3a3f45; stroke: #6f7882; stroke-width: 1; }
+.topo-node-dot { fill: #8fce9f; }
+.topo-node-mast { stroke: #4a4d52; stroke-width: 1.5; }
+.topo-node-label { fill: #b5b5b5; font-size: 11px; font-family: "Inter", system-ui, sans-serif; letter-spacing: .04em; }
+.topo-svg-node[data-state="ok"] .topo-node-ring { stroke: #4f6a57; }
+.topo-svg-node[data-state="ok"] .topo-node-body { fill: #3a3f45; }
+.topo-svg-node[data-state="ok"] .topo-node-label { fill: #b5b5b5; }
+.topo-svg-node[data-state="warn"] .topo-node-ring { stroke: #7a5f2f; }
+.topo-svg-node[data-state="warn"] .topo-node-body { fill: #4a3f2a; stroke: #8a7038; }
+.topo-svg-node[data-state="warn"] .topo-node-label { fill: #d8b46a; }
+.topo-svg-node[data-state="down"] .topo-node-ring { stroke: #7a3a3a; }
+.topo-svg-node[data-state="down"] .topo-node-body { fill: #4a2e2e; stroke: #8a4a4a; }
+.topo-svg-node[data-state="down"] .topo-node-label { fill: #e39a9a; }
+.topo-svg-node[data-state="stale"] .topo-node-ring { stroke: #4a4a4a; }
+.topo-svg-node[data-state="stale"] .topo-node-body { fill: #2e2e2e; stroke: #555; }
+.topo-svg-node[data-state="stale"] .topo-node-label { fill: #8c8c8c; }
+
+.topo-sheet {
+  margin: auto auto 0; width: min(460px, 100%); max-height: 82vh; overflow: auto;
+  border: 1px solid var(--deco); border-radius: 14px 14px 0 0;
+  background: #151516; color: var(--fg); padding: 20px;
+}
+.topo-sheet::backdrop { background: rgba(0,0,0,.62); }
+@media (min-width: 640px) { .topo-sheet { margin: auto; border-radius: 14px; } }
+.topo-sheet-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.topo-kicker { font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted-2); }
+.topo-sheet h2 { margin-top: 6px; font-size: 22px; font-weight: 500; color: var(--fg); }
+.topo-sheet-state { margin-top: 4px; font-size: 13px; letter-spacing: .05em; color: #8fce9f; }
+.topo-sheet-state[data-state="warn"] { color: #d8b46a; }
+.topo-sheet-state[data-state="down"] { color: #e39a9a; }
+.topo-sheet-state[data-state="stale"] { color: #9a9a9a; }
+.topo-sheet-note { margin-top: 12px; font-size: 15px; line-height: 1.55; color: var(--fg-2); }
+.topo-facts { display: flex; gap: 22px; margin-top: 16px; }
+.topo-facts dt { font-size: 12px; color: var(--muted-2); }
+.topo-facts dd { margin-top: 2px; font-size: 15px; color: var(--fg); font-variant-numeric: tabular-nums; }
+.topo-samples { width: 100%; margin-top: 18px; border-collapse: collapse; font-size: 14px; }
+.topo-samples caption { text-align: left; padding-bottom: 6px; font-size: 12px; color: var(--muted-2); }
+.topo-samples th { text-align: left; font-weight: 450; color: var(--muted-2); padding: 6px 0; border-bottom: 1px solid var(--deco); }
+.topo-samples td { padding: 6px 0; color: var(--fg-2); font-variant-numeric: tabular-nums; border-bottom: 1px solid #222; }
+
+.topo-viewer {
+  position: fixed; inset: 0; width: 100vw; height: 100vh; max-width: none; max-height: none;
+  margin: 0; padding: 0; border: 0; background: #0b0b0b; color: var(--fg);
+}
+.topo-viewer::backdrop { background: #000; }
+.topo-viewer-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  height: 52px; padding: 0 16px; border-bottom: 1px solid var(--deco);
+  font-size: 14px; color: var(--fg-2);
+}
+.topo-viewer-actions { display: flex; gap: 8px; }
+.topo-viewer-slot { height: calc(100vh - 52px); }
+.topo-viewer-slot .topo-stage { width: 100%; height: 100%; aspect-ratio: auto; border-radius: 0; box-shadow: none; }
+
+@media (max-width: 520px) {
+  .topo-stage { aspect-ratio: 4 / 3; min-height: 250px; }
+  .topo-label { font-size: 9px; }
+  .topo-table { min-width: 0; font-size: 12.5px; }
+  .topo-table th:nth-child(2), .topo-table td:nth-child(2) { display: none; }
+  .topo-table th, .topo-table td { padding-right: 8px; }
+  .topo-summary { gap: 6px 14px; }
+}
+
+</style>
+</head>
+<body>
+<div class="gutter-decor gutter-decor-left" aria-hidden="true"></div>
+<div class="gutter-decor gutter-decor-right" aria-hidden="true"></div>
+<main>
+  <a class="back" href="/#projects">← All projects</a>
+  
+  <article class="d-page">
+    <h1>Site Topology: See which link is degrading before the field calls.</h1>
+    <p class="d-meta"><span>2026</span><span class="d-dot">·</span><span>3 min read</span><span class="d-dot">·</span><span>TypeScript, Three.js, SVG, Bun</span></p>
+    <ul class="d-stats"><li><strong>7/8</strong><span>links up (fixture)</span></li><li><strong>4 ms</strong><span>median RTT (fixture)</span></li><li><strong>5 s</strong><span>probe interval, configurable</span></li></ul>
+    <section class="topo" data-topo aria-labelledby="topo-title">
+  <noscript><style>.topo-controls { display: none; }</style></noscript>
+  <h2 class="topo-heading" id="topo-title">Live topology</h2>
+  <p class="topo-lede">The map and the table are the same data. If they disagree, the map is wrong.</p>
+  <div class="topo-bar">
+    <p class="topo-summary">
+      <span><strong data-topo-online>7</strong>/8 links up</span>
+      <span><strong data-topo-latency>4</strong> ms median RTT</span>
+      <span><strong>5 s</strong> probe interval</span>
+    </p>
+    <div class="topo-controls">
+      <button class="topo-btn" type="button" data-topo-fail>Take Tower A2 down</button>
+      <button class="topo-btn" type="button" data-topo-viewer>Open full viewer</button>
+    </div>
+  </div>
+  <p class="topo-alert" data-topo-alert data-level="warn" role="status" aria-live="polite">1 link degraded · Tower A1 → Tower A2 · 28 ms (threshold 25 ms). 1 link stale · Office B → Repeater C</p>
+  <div class="topo-stage-slot" data-topo-stage-slot>
+    <div class="topo-stage" data-topo-stage>
+      <div class="topo-fallback" data-topo-fallback><svg viewBox="0 0 820 560" role="img" aria-label="Isometric site topology. Eight sites, eight links. One microwave link is degraded and one wireless link is stale. The status table below repeats the same data.">
+    <g class="topo-grid"><line x1="366.1" y1="70.0" x2="15.1" y2="272.7"/><line x1="453.9" y1="120.7" x2="102.8" y2="323.3"/><line x1="541.6" y1="171.3" x2="190.6" y2="374.0"/><line x1="629.4" y1="222.0" x2="278.4" y2="424.7"/><line x1="717.2" y1="272.7" x2="366.1" y2="475.3"/><line x1="804.9" y1="323.3" x2="453.9" y2="526.0"/><line x1="366.1" y1="70.0" x2="804.9" y2="323.3"/><line x1="278.4" y1="120.7" x2="717.2" y2="374.0"/><line x1="190.6" y1="171.3" x2="629.4" y2="424.7"/><line x1="102.8" y1="222.0" x2="541.6" y2="475.3"/><line x1="15.1" y1="272.7" x2="453.9" y2="526.0"/></g>
+    <g class="topo-links"><line class="topo-link" data-edge="office-a-core" data-state="ok" x1="366.1" y1="70.0" x2="453.9" y2="171.3" stroke-width="3.1" /><line class="topo-link" data-edge="core-panel" data-state="ok" x1="453.9" y1="171.3" x2="234.5" y2="196.7" stroke-width="2.4" /><line class="topo-link" data-edge="core-rack" data-state="ok" x1="453.9" y1="171.3" x2="431.9" y2="285.3" stroke-width="3.1" /><line class="topo-link" data-edge="core-tower-a1" data-state="ok" x1="453.9" y1="171.3" x2="673.3" y2="298.0" stroke-width="2.4" /><line class="topo-link" data-edge="tower-a1-tower-a2" data-state="warn" x1="673.3" y1="298.0" x2="607.5" y2="437.3" stroke-width="2" stroke-dasharray="6 3"/><line class="topo-link" data-edge="tower-a1-office-b" data-state="ok" x1="673.3" y1="298.0" x2="146.7" y2="348.7" stroke-width="2" stroke-dasharray="6 3"/><line class="topo-link" data-edge="office-b-repeater-c" data-state="stale" x1="146.7" y1="348.7" x2="322.2" y2="450.0" stroke-width="1.7" stroke-dasharray="2 4"/><line class="topo-link" data-edge="panel-office-b" data-state="ok" x1="234.5" y1="196.7" x2="146.7" y2="348.7" stroke-width="2.4" /></g>
+    <g class="topo-nodes"><g class="topo-svg-node" data-node="office-a" data-state="ok" transform="translate(366.1 70.0)">
+        <title>Office A: OK</title>
+        <g class="topo-node-glyph" transform="scale(1.3)">
+          <circle r="13" class="topo-node-ring"/>
+          <rect x="-7" y="-6" width="14" height="12" rx="2" class="topo-node-body"/>
+        </g>
+        <text y="34" text-anchor="middle" class="topo-node-label">OFF-A</text>
+      </g><g class="topo-svg-node" data-node="switch-core" data-state="ok" transform="translate(453.9 171.3)">
+        <title>Core Switch: OK</title>
+        <g class="topo-node-glyph" transform="scale(1.3)">
+          <circle r="13" class="topo-node-ring"/>
+          <rect x="-7" y="-5" width="14" height="10" rx="2" class="topo-node-body"/>
+        </g>
+        <text y="34" text-anchor="middle" class="topo-node-label">CORE</text>
+      </g><g class="topo-svg-node" data-node="panel-a" data-state="ok" transform="translate(234.5 196.7)">
+        <title>Panel Utama: OK</title>
+        <g class="topo-node-glyph" transform="scale(1.3)">
+          <circle r="13" class="topo-node-ring"/>
+          <rect x="-6" y="-7" width="12" height="14" rx="1.5" class="topo-node-body"/>
+        </g>
+        <text y="34" text-anchor="middle" class="topo-node-label">PNL-A</text>
+      </g><g class="topo-svg-node" data-node="rack-a" data-state="ok" transform="translate(431.9 285.3)">
+        <title>Server Rack: OK</title>
+        <g class="topo-node-glyph" transform="scale(1.3)">
+          <circle r="13" class="topo-node-ring"/>
+          <rect x="-5" y="-8" width="10" height="16" rx="1.5" class="topo-node-body"/>
+        </g>
+        <text y="34" text-anchor="middle" class="topo-node-label">RACK</text>
+      </g><g class="topo-svg-node" data-node="tower-a1" data-state="ok" transform="translate(673.3 298.0)">
+        <title>Tower A1: OK</title>
+        <g class="topo-node-glyph" transform="scale(1.3)">
+          <circle r="13" class="topo-node-ring"/>
+          <polygon points="0,-9 8,7 -8,7" class="topo-node-body"/>
+        </g>
+        <text y="34" text-anchor="middle" class="topo-node-label">TWR-A1</text>
+      </g><g class="topo-svg-node" data-node="tower-a2" data-state="warn" transform="translate(607.5 437.3)">
+        <title>Tower A2: WARN</title>
+        <g class="topo-node-glyph" transform="scale(1.3)">
+          <circle r="13" class="topo-node-ring"/>
+          <polygon points="0,-9 8,7 -8,7" class="topo-node-body"/>
+        </g>
+        <text y="34" text-anchor="middle" class="topo-node-label">TWR-A2</text>
+      </g><g class="topo-svg-node" data-node="office-b" data-state="ok" transform="translate(146.7 348.7)">
+        <title>Office B: OK</title>
+        <g class="topo-node-glyph" transform="scale(1.3)">
+          <circle r="13" class="topo-node-ring"/>
+          <rect x="-7" y="-6" width="14" height="12" rx="2" class="topo-node-body"/>
+        </g>
+        <text y="34" text-anchor="middle" class="topo-node-label">OFF-B</text>
+      </g><g class="topo-svg-node" data-node="repeater-c" data-state="stale" transform="translate(322.2 450.0)">
+        <title>Repeater C: STALE</title>
+        <g class="topo-node-glyph" transform="scale(1.3)">
+          <circle r="13" class="topo-node-ring"/>
+          <polygon points="0,-8 6,6 -6,6" class="topo-node-body"/><line x1="0" y1="-12" x2="0" y2="-8" class="topo-node-mast"/>
+        </g>
+        <text y="34" text-anchor="middle" class="topo-node-label">RPT-C</text>
+      </g></g>
+  </svg></div>
+      <canvas class="topo-canvas" data-topo-canvas aria-hidden="true"></canvas>
+      <div class="topo-labels" data-topo-labels aria-hidden="true"></div>
+    </div>
+  </div>
+  <p class="topo-note">SYNTHETIC DEMO · eight sites, eight links, no backend. Geometry is procedural and every number is a fixture.</p>
+  <ul class="topo-legend">
+    <li><span class="topo-dot" data-state="ok"></span><span><strong>OK</strong> under threshold</span></li>
+    <li><span class="topo-dot" data-state="warn"></span><span><strong>WARN</strong> over threshold, still passing traffic</span></li>
+    <li><span class="topo-dot" data-state="down"></span><span><strong>DOWN</strong> consecutive failed probes</span></li>
+    <li><span class="topo-dot" data-state="stale"></span><span><strong>STALE</strong> no sample inside the window</span></li>
+  </ul>
+  <div class="topo-table-wrap">
+    <table class="topo-table">
+      <caption class="topo-caption">Link status · last 5 minutes</caption>
+      <thead><tr><th scope="col">Path</th><th scope="col">Medium</th><th scope="col">State</th><th scope="col">Latency</th><th scope="col">Last sample</th></tr></thead>
+      <tbody><tr data-edge="office-a-core" data-state="ok">
+        <td><button class="topo-rowbtn" type="button" data-node="office-a">Office A → Core Switch</button></td>
+        <td>fiber</td>
+        <td data-cell="state"><span class="topo-state" data-state="ok">OK</span></td>
+        <td class="num" data-cell="latency">2 ms</td>
+        <td class="num" data-cell="last">12 s ago</td>
+      </tr><tr data-edge="core-panel" data-state="ok">
+        <td><button class="topo-rowbtn" type="button" data-node="switch-core">Core Switch → Panel Utama</button></td>
+        <td>fiber</td>
+        <td data-cell="state"><span class="topo-state" data-state="ok">OK</span></td>
+        <td class="num" data-cell="latency">3 ms</td>
+        <td class="num" data-cell="last">12 s ago</td>
+      </tr><tr data-edge="core-rack" data-state="ok">
+        <td><button class="topo-rowbtn" type="button" data-node="switch-core">Core Switch → Server Rack</button></td>
+        <td>fiber</td>
+        <td data-cell="state"><span class="topo-state" data-state="ok">OK</span></td>
+        <td class="num" data-cell="latency">1 ms</td>
+        <td class="num" data-cell="last">12 s ago</td>
+      </tr><tr data-edge="core-tower-a1" data-state="ok">
+        <td><button class="topo-rowbtn" type="button" data-node="switch-core">Core Switch → Tower A1</button></td>
+        <td>fiber</td>
+        <td data-cell="state"><span class="topo-state" data-state="ok">OK</span></td>
+        <td class="num" data-cell="latency">4 ms</td>
+        <td class="num" data-cell="last">12 s ago</td>
+      </tr><tr data-edge="tower-a1-tower-a2" data-state="warn">
+        <td><button class="topo-rowbtn" type="button" data-node="tower-a1">Tower A1 → Tower A2</button></td>
+        <td>microwave</td>
+        <td data-cell="state"><span class="topo-state" data-state="warn">WARN</span></td>
+        <td class="num" data-cell="latency">28 ms</td>
+        <td class="num" data-cell="last">12 s ago</td>
+      </tr><tr data-edge="tower-a1-office-b" data-state="ok">
+        <td><button class="topo-rowbtn" type="button" data-node="tower-a1">Tower A1 → Office B</button></td>
+        <td>microwave</td>
+        <td data-cell="state"><span class="topo-state" data-state="ok">OK</span></td>
+        <td class="num" data-cell="latency">19 ms</td>
+        <td class="num" data-cell="last">12 s ago</td>
+      </tr><tr data-edge="office-b-repeater-c" data-state="stale">
+        <td><button class="topo-rowbtn" type="button" data-node="office-b">Office B → Repeater C</button></td>
+        <td>wireless</td>
+        <td data-cell="state"><span class="topo-state" data-state="stale">STALE</span></td>
+        <td class="num" data-cell="latency">—</td>
+        <td class="num" data-cell="last">stale · 6 m</td>
+      </tr><tr data-edge="panel-office-b" data-state="ok">
+        <td><button class="topo-rowbtn" type="button" data-node="panel-a">Panel Utama → Office B</button></td>
+        <td>fiber</td>
+        <td data-cell="state"><span class="topo-state" data-state="ok">OK</span></td>
+        <td class="num" data-cell="latency">6 ms</td>
+        <td class="num" data-cell="last">12 s ago</td>
+      </tr></tbody>
+    </table>
+  </div>
+</section>
+<dialog class="topo-sheet" data-topo-sheet aria-labelledby="topo-sheet-title">
+  <div class="topo-sheet-head">
+    <p class="topo-kicker" data-topo-sheet-kind>Site</p>
+    <button class="topo-btn topo-close" type="button" data-topo-sheet-close>Close</button>
+  </div>
+  <h2 id="topo-sheet-title" data-topo-sheet-title>Site</h2>
+  <p class="topo-sheet-state" data-topo-sheet-state>OK</p>
+  <p class="topo-sheet-note" data-topo-sheet-note></p>
+  <dl class="topo-facts">
+    <div><dt>Latest</dt><dd data-topo-sheet-metric>—</dd></div>
+    <div><dt>Threshold</dt><dd data-topo-sheet-threshold>—</dd></div>
+    <div><dt>Probe</dt><dd>5 s</dd></div>
+  </dl>
+  <table class="topo-samples">
+    <caption>Last five samples</caption>
+    <thead><tr><th scope="col">Time</th><th scope="col">RTT</th></tr></thead>
+    <tbody data-topo-samples></tbody>
+  </table>
+</dialog>
+<dialog class="topo-viewer" data-topo-viewer-dialog aria-labelledby="topo-viewer-title">
+  <div class="topo-viewer-head">
+    <p id="topo-viewer-title">Site topology · synthetic demo</p>
+    <div class="topo-viewer-actions">
+      <button class="topo-btn" type="button" data-topo-reset>Reset view</button>
+      <button class="topo-btn" type="button" data-topo-viewer-close>Close</button>
+    </div>
+  </div>
+  <div class="topo-viewer-slot" data-topo-viewer-slot></div>
+</dialog>
+<script type="application/json" id="topo-data">{"nodes":[{"id":"office-a","label":"Office A","short":"OFF-A","kind":"office","x":0,"z":0,"state":"ok","metric":"2 ms","metricLabel":"RTT to core","note":"HQ. Terminates the fiber ring and runs the 5 s probe.","thresholdMs":10,"samples":[{"at":"12:03:40","ms":2},{"at":"12:03:45","ms":2},{"at":"12:03:50","ms":2},{"at":"12:03:55","ms":2},{"at":"12:04:00","ms":2}]},{"id":"switch-core","label":"Core Switch","short":"CORE","kind":"switch","x":6,"z":2,"state":"ok","metric":"0","metricLabel":"open alarms","note":"Distribution point for four links. Polled over SNMP every 5 s.","thresholdMs":5,"samples":[{"at":"12:03:40","ms":1},{"at":"12:03:45","ms":1},{"at":"12:03:50","ms":1},{"at":"12:03:55","ms":1},{"at":"12:04:00","ms":1}]},{"id":"panel-a","label":"Panel Utama","short":"PNL-A","kind":"panel","x":2,"z":8,"state":"ok","metric":"48.1 Hz","metricLabel":"bus frequency","note":"Main LV panel. Frequency and load are read over Modbus.","thresholdMs":50,"samples":[{"at":"12:03:40","ms":2},{"at":"12:03:45","ms":2},{"at":"12:03:50","ms":2},{"at":"12:03:55","ms":2},{"at":"12:04:00","ms":2}]},{"id":"rack-a","label":"Server Rack","short":"RACK","kind":"rack","x":10,"z":7,"state":"ok","metric":"41 °C","metricLabel":"inlet temp","note":"Telemetry store and the dashboard itself. One SQLite file.","thresholdMs":45,"samples":[{"at":"12:03:40","ms":1},{"at":"12:03:45","ms":1},{"at":"12:03:50","ms":1},{"at":"12:03:55","ms":1},{"at":"12:04:00","ms":1}]},{"id":"tower-a1","label":"Tower A1","short":"TWR-A1","kind":"tower","x":16,"z":2,"state":"ok","metric":"19 ms","metricLabel":"microwave RTT","note":"Relay to Office B. Two licensed microwave links.","thresholdMs":35,"samples":[{"at":"12:03:40","ms":18},{"at":"12:03:45","ms":19},{"at":"12:03:50","ms":18},{"at":"12:03:55","ms":20},{"at":"12:04:00","ms":19}]},{"id":"tower-a2","label":"Tower A2","short":"TWR-A2","kind":"tower","x":20,"z":9,"state":"warn","metric":"28 ms","metricLabel":"microwave RTT","note":"Far end of the A1 link. Rising since 11:42, still under the 35 ms alarm.","thresholdMs":25,"samples":[{"at":"12:03:40","ms":22},{"at":"12:03:45","ms":24},{"at":"12:03:50","ms":26},{"at":"12:03:55","ms":28},{"at":"12:04:00","ms":31}]},{"id":"office-b","label":"Office B","short":"OFF-B","kind":"office","x":6,"z":16,"state":"ok","metric":"6 ms","metricLabel":"RTT to core","note":"Branch office. Fiber back to Panel A, microwave to Tower A1.","thresholdMs":10,"samples":[{"at":"12:03:40","ms":6},{"at":"12:03:45","ms":6},{"at":"12:03:50","ms":7},{"at":"12:03:55","ms":6},{"at":"12:04:00","ms":6}]},{"id":"repeater-c","label":"Repeater C","short":"RPT-C","kind":"repeater","x":14,"z":16,"state":"stale","metric":"no sample","metricLabel":"wireless","note":"Solar-powered wireless repeater. Last sample 6 minutes ago.","thresholdMs":60,"samples":[{"at":"11:58:00","ms":null},{"at":"11:58:05","ms":null},{"at":"11:58:10","ms":null},{"at":"11:58:15","ms":null},{"at":"11:58:20","ms":null}]}],"edges":[{"id":"office-a-core","from":"office-a","to":"switch-core","medium":"fiber","state":"ok","latencyMs":2,"capacity":"10G","monitored":true},{"id":"core-panel","from":"switch-core","to":"panel-a","medium":"fiber","state":"ok","latencyMs":3,"capacity":"1G","monitored":true},{"id":"core-rack","from":"switch-core","to":"rack-a","medium":"fiber","state":"ok","latencyMs":1,"capacity":"10G","monitored":true},{"id":"core-tower-a1","from":"switch-core","to":"tower-a1","medium":"fiber","state":"ok","latencyMs":4,"capacity":"1G","monitored":true},{"id":"tower-a1-tower-a2","from":"tower-a1","to":"tower-a2","medium":"microwave","state":"warn","latencyMs":28,"capacity":"300 Mbps","monitored":true},{"id":"tower-a1-office-b","from":"tower-a1","to":"office-b","medium":"microwave","state":"ok","latencyMs":19,"capacity":"300 Mbps","monitored":true},{"id":"office-b-repeater-c","from":"office-b","to":"repeater-c","medium":"wireless","state":"stale","latencyMs":null,"capacity":"54 Mbps","monitored":true},{"id":"panel-office-b","from":"panel-a","to":"office-b","medium":"fiber","state":"ok","latencyMs":6,"capacity":"1G","monitored":true}],"meta":{"probeSeconds":5,"window":"last 5 minutes","source":"fixture"}}</script>
+    <section class="d-block">
+      <h2>The problem</h2>
+      <p>A remote site does not fail all at once. A microwave link starts retransmitting, latency climbs, and the first alarm anyone sees is a phone call from the field. By then the outage has already happened.</p>
+    </section>
+    <section class="d-block">
+      <h2>What it does</h2>
+      <ul class="d-list"><li><span>Probes every link on a fixed interval and keeps the last five samples per node, so a rising trend is visible before it crosses the threshold.</span></li><li><span>Draws the same topology three ways: an isometric SVG, a status table, and a 3D scene. All three read one payload, so they cannot drift apart.</span></li><li><span>Carries status in three channels at once: the fill, a ring, and a word. Color alone never decides whether a link is degraded.</span></li><li><span>Opens a side sheet with the last five samples, the threshold, and the probe interval for the selected node.</span></li><li><span>Falls back to the SVG and the table when WebGL is unavailable or the visitor prefers reduced motion.</span></li></ul>
+    </section>
+    <section class="d-block">
+      <h2>Role</h2>
+      <p>Sole engineer: data model, isometric view, status table, interaction</p>
+    </section>
+    <section class="d-block">
+      <h2>How it holds up</h2>
+      <ul class="d-proof"><li><div><strong>The map is not a render</strong><span>The Take Tower A2 down control changes the node, the link, the table row, the counter, and the alarm in one pass. If only the picture changed, the view would be decoration.</span></div></li><li><div><strong>WebGL is optional</strong><span>The server renders the isometric SVG and the table first. The Three.js scene replaces the SVG only after a context is created, and a failed context leaves the readable version in place.</span></div></li><li><div><strong>One payload, three views</strong><span>The client parses the same JSON the server used for the SVG and the table. There is no second copy of the coordinates or the state.</span></div></li></ul>
+    </section>
+    
+    <div class="d-actions"><a class="d-action" href="/demo/scada" target="_blank" rel="noopener noreferrer">Open the demo<span class="d-arrow" aria-hidden="true">↗</span></a></div>
+  </article>
+  <nav class="d-next"><a href="/work/link-monitor">Next: Site Monitoring →</a></nav>
+</main><script>sessionStorage.setItem("porto:returning", "1");</script><script type="module" src="/assets/scada/scada3d.js"></script></body>
+</html>

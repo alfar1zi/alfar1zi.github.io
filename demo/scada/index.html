@@ -1,0 +1,1332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Plant 3D Demo</title>
+<meta name="description" content="Synthetic industrial plant dashboard demo." />
+<meta name="robots" content="noindex, nofollow" />
+<link rel="canonical" href="https://alfar1zi.github.io/demo/scada/" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Alfarizi" />
+<meta property="og:title" content="Plant 3D Demo" />
+<meta property="og:description" content="Synthetic industrial plant dashboard demo." />
+<meta property="og:url" content="https://alfar1zi.github.io/demo/scada/" />
+<meta property="og:image" content="https://alfar1zi.github.io/assets/work/link-monitor-hero.webp" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Plant 3D Demo" />
+<meta name="twitter:description" content="Synthetic industrial plant dashboard demo." />
+<meta name="twitter:image" content="https://alfar1zi.github.io/assets/work/link-monitor-hero.webp" />
+<meta name="google-site-verification" content="WsX_jc4Hv5jsyyKtZRNQ62b48Eq3gFLLp37L3-DXGfw" />
+<meta name="theme-color" content="#101010" />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📓</text></svg>" />
+<link rel="alternate" type="application/rss+xml" href="/rss.xml" title="Alfarizi projects" />
+
+<style>
+
+@font-face {
+  font-family: "Inter";
+  src: url("/assets/fonts/InterVariable-s.p.2hmruded7m9td.woff2") format("woff2");
+  font-display: swap; font-weight: 400 700; font-style: normal;
+}
+@font-face {
+  font-family: "Heldane";
+  src: url("/assets/fonts/heldane_text_regular-s.p.16hlhiysl73sk.woff2") format("woff2");
+  font-display: swap; font-weight: 400; font-style: normal;
+}
+@font-face {
+  font-family: "Libre Baskerville";
+  src: url("/assets/fonts/LibreBaskerville_Italic-s.p.3ywvbli0m6-oi.woff2") format("woff2");
+  font-display: swap; font-weight: 400; font-style: italic;
+}
+@font-face {
+  font-family: "Berkeley Mono";
+  src: url("/assets/fonts/BerkeleyMono_Regular-s.p.1iebewghis4j9.woff2") format("woff2");
+  font-display: swap; font-weight: 400; font-style: normal;
+}
+:root {
+  color-scheme: dark;
+  --bg: #101010;        /* gray-background */
+  --fg: #eee;          /* gray-1200 */
+  --fg-2: #b5b5b5;     /* gray-1100 */
+  --muted: #7b7b7b;    /* gray-1000 */
+  --muted-2: #8c8c8c;  /* filter labels, 5.66:1 on --bg */
+  --deco: #3a3a3a;     /* gray-600 */
+  --thumb-bg: #0b0b0b; /* preview-bg */
+  --ring: 0 0 0 1px #ffffff14;  /* shadow-custom */
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  position: relative;
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  font-feature-settings: "ss03";
+  font-size: 18px;
+  background-color: var(--bg);
+  color: var(--fg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Colored ASCII tree, wide screens only. Purely ornamental: no pointer
+   events, no layout impact, fades out before it can reach the text. */
+.gutter-decor {
+  display: none;
+  position: absolute;
+  top: 0;
+  width: clamp(180px, 20vw, 330px);
+  height: min(84vh, 720px);
+  z-index: 0;
+  pointer-events: none;
+  user-select: none;
+  background-repeat: no-repeat;
+  background-position: top center;
+  background-size: contain;
+  -webkit-mask-image: linear-gradient(to bottom, #000 62%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 62%, transparent 100%);
+}
+.gutter-decor-left { left: 0; background-image: url("/assets/decor-tree.svg"); opacity: 0.5; }
+.gutter-decor-right { right: 0; background-image: url("/assets/decor-tree.svg"); opacity: 0.28; transform: scaleX(-1); }
+@media (min-width: 1280px) {
+  .gutter-decor { display: block; }
+}
+
+main {
+  position: relative;
+  z-index: 1;
+  max-width: 692px;           /* 644px content + 24px gutters */
+  margin: 0 auto;
+  padding: 40px 24px 64px;
+  font-size: 18px;            /* jakub body: 18px */
+  line-height: 1.625;         /* 29.25px */
+}
+a { color: inherit; text-decoration: none; }
+a:focus-visible { outline: 2px solid var(--fg); outline-offset: 3px; border-radius: 4px; }
+
+.back {
+  display: inline-block;
+  margin-bottom: 12px;
+  color: var(--fg-2);
+  font-size: 15px;
+}
+.back:hover { color: var(--fg); }
+
+/* Header: Alfar / Software Engineer  (mb-4 gap-x-2 font-medium) */
+header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 8px;
+  font-weight: 500;
+  font-size: 24px;
+  line-height: 33px;
+  letter-spacing: -.6px;
+  margin-bottom: 4px;
+}
+header h1 { font-weight: 500; color: var(--fg); font-size: inherit; }
+header .sep { color: var(--deco); }
+header p { color: var(--fg-2); font-weight: 450; }
+.intro { font-size: 24px; line-height: 33px; letter-spacing: -.6px; }
+.intro + .intro { margin-top: 0; }
+
+/* Intro */
+.intro {
+  color: var(--fg-2);
+  text-wrap: pretty;
+}
+.intro a {
+  font-weight: 450;
+  color: var(--fg);
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 3px;
+  white-space: nowrap;
+  transition: color .2s ease-out, text-decoration-color .2s ease-out;
+}
+.intro a:hover { text-decoration-color: var(--fg-2); }
+.intro .ico {
+  display: inline-block;
+  width: 16px; height: 16px;
+  margin-right: 4px;
+  vertical-align: -2px;
+  color: var(--fg-2);
+}
+.intro .ico svg { display: block; width: 100%; height: 100%; }
+.intro .ico { overflow: hidden; }
+.intro .ico-lg { width: 22px; height: 22px; vertical-align: -4px; }
+.intro + .intro { margin-top: 1.25em; }
+
+/* Ask dialog (agent panel) */
+dialog.ask {
+  margin: auto;
+  width: min(560px, calc(100vw - 32px));
+  border: 1px solid var(--deco);
+  border-radius: 16px;
+  background: var(--bg);
+  color: var(--fg);
+  padding: 20px;
+  box-shadow: 0 24px 64px rgba(0,0,0,.5);
+}
+dialog.ask::backdrop { background: rgba(0,0,0,.6); }
+.ask-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+.ask-head h3 { font-size: inherit; font-weight: 500; }
+.ask-head button {
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  cursor: pointer;
+  padding: 4px;
+}
+.ask-head button:hover { color: var(--fg); }
+.ask-log {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-height: 120px;
+  max-height: 320px;
+  overflow-y: auto;
+  color: var(--fg-2);
+  font-size: 15px;
+}
+.ask-log .you { color: var(--fg); font-weight: 450; }
+.ask-form {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+.ask-form input {
+  flex: 1;
+  border: 1px solid var(--deco);
+  border-radius: 8px;
+  background: var(--thumb-bg);
+  color: var(--fg);
+  font: inherit;
+  font-size: 15px;
+  padding: 8px 12px;
+}
+.ask-form input:focus { outline: 2px solid var(--fg); outline-offset: 1px; }
+.ask-form input::placeholder { color: var(--muted); }
+
+/* Sections: mt-16, sm:mt-32, gap-3 */
+section {
+  margin-top: 96px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+section h2 { font-weight: 450; color: var(--fg); font-size: 18px; line-height: 29.25px; }
+section ul { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+
+/* Projects: text-only category switcher. Radios, so exactly one category is
+   always shown and the first one is the default. No JavaScript. */
+.proj-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 20px;
+  color: var(--muted-2);
+}
+.proj-filter label { cursor: pointer; }
+.proj-filter input {
+  position: absolute;
+  width: 1px; height: 1px;
+  margin: -1px; padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.proj-filter label span {
+  display: inline-block;
+  padding-block: 2px;
+  transition: color .2s ease-out;
+}
+.proj-filter label:hover span { color: var(--fg-2); }
+.proj-filter input:checked + span { color: var(--fg); font-weight: 450; }
+.proj-filter input:focus-visible + span { outline: 2px solid var(--fg); outline-offset: 1px; }
+@supports not (selector(:has(*))) {
+  .proj-filter { display: none; }
+}
+
+/* Rows: -mx-2 flex items-center rounded-2xl p-2 */
+.row, .row-static {
+  display: flex;
+  align-items: center;
+  margin-inline: -8px;
+  padding: 8px;
+  border-radius: 16px;
+}
+.row-inner {
+  display: flex;
+  align-items: flex-start;   /* items-start, thumb top-aligned */
+  gap: 16px;                 /* gap-4 */
+  min-width: 0;
+}
+.row-text { display: flex; flex-direction: column; gap: 4px; min-width: 0; text-wrap: pretty; }
+.row-title { font-family: "Inter", system-ui, sans-serif; font-weight: 450; color: var(--fg); }
+.row-sub { color: var(--fg-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* Chevron: w-0 scale-75 opacity-0 → group-hover slide in */
+.chev-wrap {
+  display: inline-flex;
+  width: 0;
+  align-items: center;
+  vertical-align: -0.2em;
+  color: var(--muted);
+  opacity: 0;
+  transform: translateX(-2px) scale(.75);
+  transition: opacity .2s ease-out, transform .2s ease-out;
+}
+.chev { width: 18px; height: 18px; margin-left: 2px; }
+.row:hover .chev-wrap, .row:focus-visible .chev-wrap {
+  opacity: 1;
+  transform: translateX(0) scale(1);
+}
+.row-static { cursor: default; }
+
+/* Thumbnail: frame p-[3px] + inner h-12 w-10 (48×40) */
+.thumb-wrap {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.thumb-frame {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  background: var(--bg);
+  padding: 3px;
+  box-shadow: var(--ring);
+}
+.thumb {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 48px;
+  flex-shrink: 0;
+  overflow: hidden;
+  border-radius: 5px;
+  background: var(--thumb-bg);
+  box-shadow: var(--ring);
+  color: var(--fg);
+}
+.thumb svg { width: 24px; height: 24px; }
+
+/* Skeleton bars (writing rows) */
+.skel {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 4px;
+  width: 100%;
+  height: 100%;
+  padding: 4px;
+}
+.skel-bar { display: block; height: 3px; border-radius: 9999px; background: #252525; }
+.skel-bar.w1 { width: 12px; margin-top: 2px; }
+.skel-bar.w2 { width: 20px; margin-top: 4px; }
+.skel-bar.w3 { width: 16px; }
+
+/* Links */
+.links-list { display: flex; flex-direction: column; gap: 4px; }
+.links-list a { color: var(--fg-2); transition: color .2s ease-out; align-self: flex-start; }
+.links-list a:hover { color: var(--fg); text-decoration: underline; text-underline-offset: 3px; }
+.links-list .k { color: var(--muted); margin-right: 8px; }
+em, .serif { font-family: "Libre Baskerville", Georgia, serif; font-style: italic; }
+.mono { font-family: "Berkeley Mono", ui-monospace, monospace; }
+
+/* Footer: copyright left, handwritten signature right (jakub.kr pattern) */
+.sign {
+  margin-top: 64px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  color: var(--muted);
+}
+.sign-copy { font-size: 15px; }
+.sign-mark {
+  width: 150px;
+  height: auto;
+  aspect-ratio: 679 / 368;
+  flex-shrink: 0;
+  display: block;
+  color: var(--muted);
+  overflow: visible;
+}
+
+@media (min-width: 640px) {
+  main { padding: 56px 24px 64px; }
+  section { margin-top: 75px; }
+  .sign { margin-top: 128px; }
+}
+
+body { overflow: hidden; overscroll-behavior: none; height: 100%; }
+
+main.pd {
+  --pd-bg: #0c0d0e;
+  --pd-panel: rgba(19, 20, 21, 0.92);
+  --pd-line: #2a2d31;
+  --pd-line-soft: #1e2124;
+  --pd-fg: #d7d9db;
+  --pd-fg-2: #9a9da0;
+  --pd-muted: #7f8386;
+  --pd-ok: #8fce9f;
+  --pd-warn: #d8b46a;
+  --pd-down: #e39a9a;
+  --pd-stale: #8c8c8c;
+  --pd-mono: "Berkeley Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-rows: 52px 44px minmax(0, 1fr) 26px;
+  width: 100%;
+  max-width: none;
+  height: 100vh;
+  height: 100dvh;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background: var(--pd-bg);
+  color: var(--pd-fg);
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  font-size: 13px;
+  line-height: 1.45;
+  isolation: isolate;
+}
+
+.pd [hidden] { display: none !important; }
+.pd :focus-visible { outline: 1px solid #d7d9db; outline-offset: 2px; }
+.pd * { scrollbar-width: thin; scrollbar-color: #2a2d31 transparent; }
+
+/* Header: brand, site health, KPIs, clock, view controls. */
+.pd-head {
+  display: flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: 14px;
+  min-width: 0;
+  margin-bottom: 0;
+  padding: 0 16px;
+  border-bottom: 1px solid var(--pd-line-soft);
+  background: #0f1011;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.45;
+  letter-spacing: normal;
+  z-index: 5;
+}
+.pd-brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.pd-brand strong {
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: #f2f3f4;
+  white-space: nowrap;
+}
+.pd-health {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+  color: var(--pd-ok);
+  font-size: 11.5px;
+  white-space: nowrap;
+}
+.pd-health[data-state="warn"] { color: var(--pd-warn); }
+.pd-health[data-state="down"] { color: var(--pd-down); }
+.pd-health[data-state="stale"] { color: var(--pd-stale); }
+.pd-dot {
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  flex: none;
+  border-radius: 50%;
+  background: currentColor;
+}
+.pd-dot[data-state="ok"] { background: var(--pd-ok); }
+.pd-dot[data-state="warn"] { background: var(--pd-warn); }
+.pd-dot[data-state="down"] { background: var(--pd-down); }
+.pd-dot[data-state="stale"] { background: var(--pd-stale); }
+
+.pd-kpis {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+  color: var(--pd-muted);
+  font-size: 11px;
+  white-space: nowrap;
+}
+.pd-kpis b {
+  font-family: var(--pd-mono);
+  font-weight: 400;
+  color: #cfd2d4;
+}
+.pd-clock {
+  margin-left: auto;
+  font-family: var(--pd-mono);
+  font-size: 11.5px;
+  letter-spacing: 0.04em;
+  color: #a6a9ac;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.pd-acts { display: flex; align-items: center; gap: 2px; flex: none; }
+.pd-btn {
+  appearance: none;
+  -webkit-appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 8px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--pd-fg-2);
+  font: inherit;
+  font-size: 11.5px;
+  line-height: 1;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.pd-btn:hover { color: #f2f3f4; background: #ffffff0a; }
+.pd-btn.is-active { color: #f2f3f4; background: #ffffff10; border-color: var(--pd-line); }
+.pd-data-btn { display: none; }
+
+/* Category tabs: plain text, one underline on the active item. */
+.pd-nav {
+  display: flex;
+  align-items: stretch;
+  gap: 22px;
+  min-width: 0;
+  padding: 0 16px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  border-bottom: 1px solid var(--pd-line-soft);
+  background: #0d0e0f;
+  scrollbar-width: none;
+  z-index: 4;
+}
+.pd-nav::-webkit-scrollbar { display: none; }
+.pd-tab {
+  appearance: none;
+  -webkit-appearance: none;
+  flex: none;
+  margin-bottom: -1px;
+  padding: 0;
+  border: 0;
+  border-bottom: 1px solid transparent;
+  background: none;
+  color: #86898c;
+  font: inherit;
+  font-size: 12px;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.pd-tab:hover { color: #e4e5e6; }
+.pd-tab.is-active { color: #f2f3f4; border-bottom-color: #d7d9db; }
+
+/* Stage: the WebGL surface, its DOM labels and the fallbacks. */
+.pd-main {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  background: radial-gradient(90% 120% at 50% 0%, #161719 0%, #0b0c0d 68%);
+}
+.pd-stage { position: absolute; inset: 0; }
+.pd-canvas { display: block; width: 100%; height: 100%; touch-action: none; outline: none; cursor: grab; }
+.pd-canvas:active { cursor: grabbing; }
+.pd-labels { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+
+.pd-label {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform: translate(-50%, -100%);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  max-width: 220px;
+  padding: 2px 6px 2px 5px;
+  border: 1px solid var(--pd-line);
+  border-radius: 4px;
+  background: rgba(19, 20, 21, 0.9);
+  color: #cfd2d4;
+  font-family: var(--pd-mono);
+  font-size: 10.5px;
+  line-height: 1.5;
+  white-space: nowrap;
+  pointer-events: auto;
+  cursor: pointer;
+}
+.pd-label:hover { border-color: #3c4044; color: #fff; }
+.pd-label-tag { color: #e4e5e6; }
+.pd-label-metric { color: #8f9295; }
+.pd-label-dot { width: 5px; height: 5px; flex: none; border-radius: 50%; background: var(--pd-stale); }
+.pd-label-dot[data-state="ok"] { background: var(--pd-ok); }
+.pd-label-dot[data-state="warn"] { background: var(--pd-warn); }
+.pd-label-dot[data-state="down"] { background: var(--pd-down); }
+.pd-label-dot[data-state="stale"] { background: var(--pd-stale); }
+
+.pd-loading {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  margin: 0;
+  color: var(--pd-muted);
+  font-family: var(--pd-mono);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+}
+.pd-nowebgl {
+  position: absolute;
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%);
+  width: min(420px, calc(100% - 40px));
+  margin: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--pd-line);
+  border-radius: 8px;
+  background: var(--pd-panel);
+  color: var(--pd-fg-2);
+  font-size: 12px;
+  text-align: center;
+}
+
+/* Floating glass panels. */
+.pd-panel {
+  position: absolute;
+  z-index: 3;
+  min-width: 0;
+  border: 1px solid var(--pd-line);
+  border-radius: 10px;
+  background: var(--pd-panel);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.42);
+  backdrop-filter: blur(9px);
+  -webkit-backdrop-filter: blur(9px);
+}
+.pd-ph {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex: none;
+  padding: 11px 14px 9px;
+  border-bottom: 1px solid var(--pd-line-soft);
+}
+.pd-ph h2 {
+  margin: 0;
+  color: #8f9295;
+  font-size: 10.5px;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.pd-count { color: #6f7377; font-family: var(--pd-mono); font-size: 10.5px; white-space: nowrap; }
+
+.pd-st {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex: none;
+  color: var(--pd-stale);
+  font-family: var(--pd-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.pd-st::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  flex: none;
+  border-radius: 50%;
+  background: currentColor;
+}
+.pd-st[data-state="ok"] { color: var(--pd-ok); }
+.pd-st[data-state="warn"] { color: var(--pd-warn); }
+.pd-st[data-state="down"] { color: var(--pd-down); }
+.pd-st[data-state="stale"] { color: var(--pd-stale); }
+
+.pd-left {
+  left: 16px;
+  top: 72px;
+  bottom: 40px;
+  width: 300px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.pd-tanks {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-height: 0;
+  padding: 6px;
+  overflow-y: auto;
+}
+.pd-tank {
+  appearance: none;
+  -webkit-appearance: none;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  width: 100%;
+  padding: 9px 10px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.pd-tank:hover { background: #ffffff07; }
+.pd-tank.is-active { background: #ffffff0b; border-color: var(--pd-line); }
+.pd-tank-top { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.pd-tag {
+  color: #c9ccce;
+  font-family: var(--pd-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+.pd-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  color: #8f9295;
+  font-size: 12px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.pd-bar {
+  display: block;
+  width: 100%;
+  height: 3px;
+  border-radius: 99px;
+  background: #24272a;
+  overflow: hidden;
+}
+.pd-bar i { display: block; height: 100%; border-radius: inherit; background: var(--pd-ok); }
+.pd-tank[data-state="warn"] .pd-bar i,
+.pd-mini[data-state="warn"] .pd-bar i { background: var(--pd-warn); }
+.pd-tank[data-state="down"] .pd-bar i,
+.pd-mini[data-state="down"] .pd-bar i { background: var(--pd-down); }
+.pd-tank[data-state="stale"] .pd-bar i,
+.pd-mini[data-state="stale"] .pd-bar i { background: var(--pd-stale); }
+.pd-reads {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  color: #c3c6c8;
+  font-family: var(--pd-mono);
+  font-size: 10.5px;
+  font-variant-numeric: tabular-nums;
+}
+.pd-reads .pd-dim { color: var(--pd-muted); }
+
+.pd-right {
+  right: 16px;
+  top: 72px;
+  width: 320px;
+  max-height: calc(100% - 296px);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.pd-detail {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 0;
+  padding: 12px 14px 14px;
+  overflow-y: auto;
+}
+.pd-dhead { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.pd-kind {
+  color: #7f8386;
+  font-family: var(--pd-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.pd-dname {
+  margin: 0;
+  color: #f2f3f4;
+  font-size: 17px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+.pd-metrics { display: flex; flex-direction: column; gap: 0; margin: 0; }
+.pd-metrics > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 5px 0;
+  border-top: 1px solid var(--pd-line-soft);
+  font-size: 12px;
+}
+.pd-metrics > div:first-child { border-top: 0; }
+.pd-metrics dt { color: #7f8386; }
+.pd-metrics dd {
+  margin: 0;
+  color: #dfe1e3;
+  font-family: var(--pd-mono);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+.pd-note {
+  margin: 0;
+  padding-top: 10px;
+  border-top: 1px solid var(--pd-line-soft);
+  color: #9a9da0;
+  font-size: 11.5px;
+  line-height: 1.55;
+}
+.pd-chart {
+  position: relative;
+  height: 72px;
+  flex: none;
+  border: 1px solid var(--pd-line-soft);
+  border-radius: 6px;
+  background: #0e0f10;
+  overflow: hidden;
+}
+.pd-chart svg { display: block; width: 100%; height: 100%; padding: 16px 8px 8px; }
+.pd-chart-label {
+  position: absolute;
+  top: 6px;
+  left: 8px;
+  color: #6f7377;
+  font-family: var(--pd-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+.pd-spark { fill: none; stroke: var(--pd-ok); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+
+/* Event log, newest row at the top. */
+.pd-log {
+  right: 16px;
+  bottom: 40px;
+  width: 320px;
+  height: 168px;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  z-index: 4;
+}
+.pd-log-body {
+  flex: 1;
+  min-height: 0;
+  margin: 0;
+  padding: 2px 0;
+  list-style: none;
+  overflow-y: auto;
+}
+.pd-log-row {
+  display: grid;
+  grid-template-columns: 6px 46px 58px minmax(0, 1fr);
+  gap: 6px;
+  align-items: start;
+  padding: 5px 12px;
+  border-top: 1px solid #191b1e;
+  font-size: 10.5px;
+  line-height: 1.45;
+}
+.pd-log-row:first-child { border-top: 0; }
+.pd-log-row .pd-dot { margin-top: 4px; }
+.pd-log-t { color: #7f8386; font-family: var(--pd-mono); font-size: 9.5px; font-variant-numeric: tabular-nums; }
+.pd-log-tag {
+  overflow: hidden;
+  color: #b9bcbe;
+  font-family: var(--pd-mono);
+  font-size: 9.5px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.pd-log-text { color: #9a9da0; }
+.pd-log-row[data-state="warn"] .pd-log-text { color: #c9b184; }
+.pd-log-row[data-state="stale"] .pd-log-text { color: #a3a5a7; }
+
+/* 2D dashboard: six static cards, shown only when data-mode is 2d. */
+.pd-2d {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: none;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-content: start;
+  gap: 12px;
+  margin: 0;
+  padding: 16px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  background: var(--pd-bg);
+}
+.pd[data-mode="2d"] .pd-stage { display: none; }
+.pd[data-mode="2d"] .pd-left,
+.pd[data-mode="2d"] .pd-right,
+.pd[data-mode="2d"] .pd-log { display: none; }
+.pd[data-mode="2d"] .pd-2d { display: grid; }
+
+.pd-card {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  min-width: 0;
+  padding: 14px;
+  border: 1px solid var(--pd-line);
+  border-radius: 10px;
+  background: #131415;
+}
+.pd-card-h {
+  display: flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 0;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.3;
+  letter-spacing: normal;
+}
+.pd-card-h h3 {
+  margin: 0;
+  color: #8f9295;
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.pd-card-tags { display: flex; align-items: center; gap: 8px; flex: none; }
+.pd-card-pick {
+  appearance: none;
+  -webkit-appearance: none;
+  margin: -1px -3px;
+  padding: 1px 3px;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  color: #c9ccce;
+  font-family: var(--pd-mono);
+  font-size: 10.5px;
+  cursor: pointer;
+}
+.pd-card-pick:hover { color: #fff; background: #ffffff0a; }
+.pd-card-value {
+  margin: 0;
+  color: #f0f1f2;
+  font-family: var(--pd-mono);
+  font-size: 21px;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+.pd-card-list { display: flex; flex-direction: column; gap: 3px; margin: 0; }
+.pd-card-list > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 11px;
+}
+.pd-card-list dt { color: #7f8386; }
+.pd-card-list dd {
+  margin: 0;
+  color: #cfd2d4;
+  font-family: var(--pd-mono);
+  font-size: 10.5px;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+.pd-card-rows { display: flex; flex-direction: column; gap: 0; }
+.pd-mini {
+  appearance: none;
+  -webkit-appearance: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 3px 8px;
+  width: 100%;
+  padding: 5px 2px;
+  border: 0;
+  border-top: 1px solid #1c1e21;
+  border-radius: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.pd-mini:first-child { border-top: 0; }
+.pd-mini:hover { background: #ffffff06; }
+.pd-mini-val {
+  margin-left: auto;
+  color: #d7d9db;
+  font-family: var(--pd-mono);
+  font-size: 10.5px;
+  font-variant-numeric: tabular-nums;
+}
+.pd-mini .pd-bar { flex-basis: 100%; height: 2px; }
+
+.pd-alarms { display: flex; flex-direction: column; gap: 0; margin: 0; padding: 0; list-style: none; }
+.pd-alarms li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 3px 8px;
+  padding: 6px 0;
+  border-top: 1px solid #1c1e21;
+  color: #9a9da0;
+  font-size: 11px;
+}
+.pd-alarms li:first-child { border-top: 0; }
+.pd-alarm-text { flex: 1; min-width: 0; }
+.pd-alarm-text b {
+  color: #d7d9db;
+  font-family: var(--pd-mono);
+  font-weight: 400;
+}
+.pd-alarms li[data-state="warn"] .pd-tag { color: var(--pd-warn); }
+
+/* Mobile bottom sheet. */
+.pd-sheet {
+  position: fixed;
+  inset: auto 0 0 0;
+  z-index: 20;
+  width: min(560px, 100%);
+  max-width: none;
+  max-height: 80dvh;
+  margin: 0 auto;
+  padding: 0;
+  border: 1px solid var(--pd-line);
+  border-bottom: 0;
+  border-radius: 14px 14px 0 0;
+  background: #131415;
+  color: var(--pd-fg);
+  overflow: hidden;
+}
+.pd-sheet[open] { display: flex; flex-direction: column; }
+.pd-sheet::backdrop { background: rgba(0, 0, 0, 0.55); }
+.pd-sheet-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex: none;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--pd-line-soft);
+}
+.pd-sheet-head h2 {
+  margin: 0;
+  color: #8f9295;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.pd-sheet-body {
+  min-height: 0;
+  padding: 14px 16px max(18px, env(safe-area-inset-bottom));
+  overflow-y: auto;
+}
+.pd-sheet-empty { margin: 0; color: #7f8386; font-size: 12px; }
+
+/* Synthetic-data banner, pinned to the last grid row. */
+.pd-banner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  padding: 0 16px;
+  border-top: 1px solid var(--pd-line-soft);
+  background: #0b0c0d;
+  color: #75797c;
+  font-family: var(--pd-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+/* Fullscreen fallback for browsers that refuse requestFullscreen. */
+.pd.is-fullscreen { position: fixed; inset: 0; z-index: 9999; width: 100vw; height: 100dvh; }
+
+@media (max-width: 1180px) {
+  .pd-kpis { display: none; }
+  .pd-2d { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 760px) {
+  main.pd { grid-template-rows: 48px 40px minmax(0, 1fr) 24px; font-size: 12px; }
+  .pd-head { gap: 8px; padding: 0 12px; }
+  .pd-brand { gap: 7px; }
+  .pd-brand strong { font-size: 13px; }
+  .pd-health-text { display: none; }
+  .pd-clock { display: none; }
+  .pd-acts { margin-left: auto; gap: 0; }
+  .pd-acts [data-pd-full],
+  .pd-acts [data-pd-reset] { display: none; }
+  .pd-btn { padding: 6px 7px; font-size: 11px; }
+  .pd-data-btn { display: inline-flex; }
+  .pd-nav { gap: 16px; padding: 0 12px; }
+  .pd-tab { font-size: 11.5px; }
+  .pd-left, .pd-right, .pd-log { display: none; }
+  .pd-nowebgl { bottom: 16px; }
+  .pd-2d { grid-template-columns: 1fr; gap: 8px; padding: 10px; }
+  .pd-card { padding: 12px; }
+  .pd-banner { padding: 0 12px; font-size: 9px; }
+}
+
+</style>
+</head>
+<body>
+<div class="gutter-decor gutter-decor-left" aria-hidden="true"></div>
+<div class="gutter-decor gutter-decor-right" aria-hidden="true"></div>
+<main class="pd" data-pd data-mode="3d">
+  <header class="pd-head">
+    <div class="pd-brand">
+      <strong>Site Topology</strong>
+      <span class="pd-health"><i class="pd-dot" aria-hidden="true"></i><span class="pd-health-text" data-pd-health>All systems normal</span></span>
+    </div>
+    <div class="pd-kpis" aria-label="Site summary">
+      <span><b data-pd-kpi="up">11</b>/12 up</span>
+      <span><b data-pd-kpi="alarms">1</b> alarm</span>
+      <span>load <b data-pd-kpi="load">58%</b></span>
+    </div>
+    <div class="pd-clock" data-pd-clock>12:03:45</div>
+    <div class="pd-acts">
+      <button type="button" class="pd-btn is-active" data-pd-mode="3d" title="3D view">3D</button>
+      <button type="button" class="pd-btn" data-pd-mode="2d" title="2D dashboard">2D</button>
+      <button type="button" class="pd-btn" data-pd-full title="Fullscreen">Full</button>
+      <button type="button" class="pd-btn" data-pd-reset title="Reset camera">Reset</button>
+      <button type="button" class="pd-btn pd-data-btn" data-pd-open-sheet title="Open equipment data">Data</button>
+    </div>
+  </header>
+  <nav class="pd-nav" aria-label="Equipment categories">
+    <button type="button" class="pd-tab is-active" data-pd-tab="overview">Overview</button><button type="button" class="pd-tab" data-pd-tab="tanks">Tanks</button><button type="button" class="pd-tab" data-pd-tab="pumps">Pumps</button><button type="button" class="pd-tab" data-pd-tab="process">Process</button><button type="button" class="pd-tab" data-pd-tab="power">Power</button><button type="button" class="pd-tab" data-pd-tab="genset">Genset</button><button type="button" class="pd-tab" data-pd-tab="transformer">Transformer</button><button type="button" class="pd-tab" data-pd-tab="panels">Panels</button><button type="button" class="pd-tab" data-pd-tab="loading">Loading</button><button type="button" class="pd-tab" data-pd-tab="cinematic">Cinematic</button>
+  </nav>
+  <div class="pd-main">
+    <div class="pd-stage" data-pd-stage>
+      <canvas class="pd-canvas" data-pd-canvas></canvas>
+      <div class="pd-labels" data-pd-labels></div>
+      <p class="pd-loading" data-pd-loading>Loading scene</p>
+      <p class="pd-nowebgl" data-pd-no-webgl hidden>WebGL is unavailable in this browser. Use the 2D dashboard.</p>
+    </div>
+    <aside class="pd-panel pd-left" data-pd-left aria-label="Tank storage">
+  <div class="pd-ph"><h2>Tank storage</h2><span class="pd-count">4 tanks</span></div>
+  <div class="pd-tanks">
+    <button type="button" class="pd-tank" data-pd-equipment="t-201" data-state="ok">
+  <span class="pd-tank-top">
+    <span class="pd-tag">T-201</span>
+    <span class="pd-name">Solar Tank 1</span>
+    <span class="pd-st" data-pd-status="ok" data-state="ok">OK</span>
+  </span>
+  <span class="pd-bar"><i style="width:77.6%"></i></span>
+  <span class="pd-reads">
+    <span data-pd-metric="Level">77.6%</span>
+    <span class="pd-dim"><span data-pd-metric="Volume">388 m3</span></span>
+    <span class="pd-dim"><span data-pd-metric="Temperature">34 C</span></span>
+  </span>
+</button>
+    <button type="button" class="pd-tank" data-pd-equipment="t-202" data-state="ok">
+  <span class="pd-tank-top">
+    <span class="pd-tag">T-202</span>
+    <span class="pd-name">Solar Tank 2</span>
+    <span class="pd-st" data-pd-status="ok" data-state="ok">OK</span>
+  </span>
+  <span class="pd-bar"><i style="width:76.9%"></i></span>
+  <span class="pd-reads">
+    <span data-pd-metric="Level">76.9%</span>
+    <span class="pd-dim"><span data-pd-metric="Volume">401 m3</span></span>
+    <span class="pd-dim"><span data-pd-metric="Temperature">35 C</span></span>
+  </span>
+</button>
+    <button type="button" class="pd-tank" data-pd-equipment="t-203" data-state="warn">
+  <span class="pd-tank-top">
+    <span class="pd-tag">T-203</span>
+    <span class="pd-name">Solar Tank 3</span>
+    <span class="pd-st" data-pd-status="warn" data-state="warn">Warning</span>
+  </span>
+  <span class="pd-bar"><i style="width:68.4%"></i></span>
+  <span class="pd-reads">
+    <span data-pd-metric="Level">68.4%</span>
+    <span class="pd-dim"><span data-pd-metric="Volume">338 m3</span></span>
+    <span class="pd-dim"><span data-pd-metric="Temperature">33 C</span></span>
+  </span>
+</button>
+    <button type="button" class="pd-tank" data-pd-equipment="t-204" data-state="ok">
+  <span class="pd-tank-top">
+    <span class="pd-tag">T-204</span>
+    <span class="pd-name">Solar Tank 4</span>
+    <span class="pd-st" data-pd-status="ok" data-state="ok">OK</span>
+  </span>
+  <span class="pd-bar"><i style="width:74.1%"></i></span>
+  <span class="pd-reads">
+    <span data-pd-metric="Level">74.1%</span>
+    <span class="pd-dim"><span data-pd-metric="Volume">380 m3</span></span>
+    <span class="pd-dim"><span data-pd-metric="Temperature">36 C</span></span>
+  </span>
+</button>
+  </div>
+</aside>
+    <aside class="pd-panel pd-right" data-pd-right aria-label="Selected equipment">
+  <div class="pd-ph"><h2>Selected asset</h2><span class="pd-kind" data-pd-field="kind">genset</span></div>
+  <div class="pd-detail">
+    <div class="pd-dhead">
+      <span class="pd-tag" data-pd-field="tag">GS-101</span>
+      <span class="pd-st" data-pd-field="status" data-pd-status="ok" data-state="ok">OK</span>
+    </div>
+    <h3 class="pd-dname" data-pd-field="name">Genset</h3>
+    <dl class="pd-metrics" data-pd-metrics><div><dt>Speed</dt><dd><span data-pd-metric="0">1500 rpm</span></dd></div><div><dt>Voltage</dt><dd><span data-pd-metric="1">380 V</span></dd></div><div><dt>Current</dt><dd><span data-pd-metric="2">210 A</span></dd></div><div><dt>Fuel</dt><dd><span data-pd-metric="3">68%</span></dd></div></dl>
+    <p class="pd-note" data-pd-field="note">Running in parallel with the grid. Fuel good for roughly nine hours at this load.</p>
+    <div class="pd-chart" data-pd-chart>
+      <span class="pd-chart-label">Speed trend</span>
+      <svg viewBox="0 0 288 48" preserveAspectRatio="none" aria-hidden="true"><polyline class="pd-spark" points="4.0,44.0 74.0,30.7 144.0,17.3 214.0,10.7 284.0,4.0" /></svg>
+    </div>
+  </div>
+</aside>
+    <section class="pd-panel pd-log" data-pd-log aria-label="Event log">
+  <div class="pd-ph"><h2>Event log</h2><span class="pd-count">8 rows</span></div>
+  <ol class="pd-log-body" data-pd-log-body>
+    <li class="pd-log-row" data-state="stale">
+  <i class="pd-dot" data-state="stale" title="Stale" aria-hidden="true"></i>
+  <time class="pd-log-t" datetime="12:03:42">12:03:42</time>
+  <span class="pd-log-tag">P-102</span>
+  <span class="pd-log-text">No sample for 4 minutes, standby pump</span>
+</li><li class="pd-log-row" data-state="ok">
+  <i class="pd-dot" data-state="ok" title="OK" aria-hidden="true"></i>
+  <time class="pd-log-t" datetime="12:03:36">12:03:36</time>
+  <span class="pd-log-tag">TR-101</span>
+  <span class="pd-log-text">Oil 44 C, winding 57 C, both normal</span>
+</li><li class="pd-log-row" data-state="warn">
+  <i class="pd-dot" data-state="warn" title="Warning" aria-hidden="true"></i>
+  <time class="pd-log-t" datetime="12:03:31">12:03:31</time>
+  <span class="pd-log-tag">T-203</span>
+  <span class="pd-log-text">Level 68.4 percent, below the 70 percent threshold</span>
+</li><li class="pd-log-row" data-state="ok">
+  <i class="pd-dot" data-state="ok" title="OK" aria-hidden="true"></i>
+  <time class="pd-log-t" datetime="12:03:24">12:03:24</time>
+  <span class="pd-log-tag">TRK-2</span>
+  <span class="pd-log-text">Loading arm sealed, valve closed</span>
+</li><li class="pd-log-row" data-state="ok">
+  <i class="pd-dot" data-state="ok" title="OK" aria-hidden="true"></i>
+  <time class="pd-log-t" datetime="12:03:19">12:03:19</time>
+  <span class="pd-log-tag">LVMPD-1</span>
+  <span class="pd-log-text">Main LV panel at 412 A, power factor 0.94</span>
+</li><li class="pd-log-row" data-state="ok">
+  <i class="pd-dot" data-state="ok" title="OK" aria-hidden="true"></i>
+  <time class="pd-log-t" datetime="12:03:14">12:03:14</time>
+  <span class="pd-log-tag">HX-101</span>
+  <span class="pd-log-text">Outlet temperature 54 C, inside band</span>
+</li><li class="pd-log-row" data-state="ok">
+  <i class="pd-dot" data-state="ok" title="OK" aria-hidden="true"></i>
+  <time class="pd-log-t" datetime="12:03:09">12:03:09</time>
+  <span class="pd-log-tag">P-101</span>
+  <span class="pd-log-text">Transfer pump running at 83.9 m3/h</span>
+</li><li class="pd-log-row" data-state="ok">
+  <i class="pd-dot" data-state="ok" title="OK" aria-hidden="true"></i>
+  <time class="pd-log-t" datetime="12:03:04">12:03:04</time>
+  <span class="pd-log-tag">GS-101</span>
+  <span class="pd-log-text">Genset reached rated speed, 1500 rpm</span>
+</li>
+  </ol>
+</section>
+    <section class="pd-2d" data-pd-2d aria-label="2D dashboard">
+      <article class="pd-card" data-pd-equipment="t-201">
+  <header class="pd-card-h"><h3>Tank farm</h3><span class="pd-count">4 tanks</span></header>
+  <div class="pd-card-rows"><button type="button" class="pd-mini" data-pd-equipment="t-201" data-state="ok">
+  <span class="pd-tag">T-201</span>
+  <span class="pd-st" data-pd-status="ok" data-state="ok">OK</span>
+  <span class="pd-mini-val"><span data-pd-metric="Level">77.6%</span></span>
+  <span class="pd-bar"><i style="width:77.6%"></i></span>
+</button><button type="button" class="pd-mini" data-pd-equipment="t-202" data-state="ok">
+  <span class="pd-tag">T-202</span>
+  <span class="pd-st" data-pd-status="ok" data-state="ok">OK</span>
+  <span class="pd-mini-val"><span data-pd-metric="Level">76.9%</span></span>
+  <span class="pd-bar"><i style="width:76.9%"></i></span>
+</button><button type="button" class="pd-mini" data-pd-equipment="t-203" data-state="warn">
+  <span class="pd-tag">T-203</span>
+  <span class="pd-st" data-pd-status="warn" data-state="warn">Warning</span>
+  <span class="pd-mini-val"><span data-pd-metric="Level">68.4%</span></span>
+  <span class="pd-bar"><i style="width:68.4%"></i></span>
+</button><button type="button" class="pd-mini" data-pd-equipment="t-204" data-state="ok">
+  <span class="pd-tag">T-204</span>
+  <span class="pd-st" data-pd-status="ok" data-state="ok">OK</span>
+  <span class="pd-mini-val"><span data-pd-metric="Level">74.1%</span></span>
+  <span class="pd-bar"><i style="width:74.1%"></i></span>
+</button></div>
+</article>
+<article class="pd-card" data-pd-equipment="p-101" data-state="ok">
+  <header class="pd-card-h"><h3>Transfer</h3><span class="pd-card-tags"><span class="pd-st" data-pd-status="ok" data-state="ok">OK</span><button type="button" class="pd-card-pick" data-pd-equipment="p-101" aria-label="Select P-101 Transfer Pump">P-101</button></span></header>
+  <p class="pd-card-value"><span data-pd-metric="Flow">83.9 m3/h</span></p>
+  <dl class="pd-card-list"><div><dt>Speed</dt><dd><span data-pd-metric="Speed">1480 rpm</span></dd></div><div><dt>Bearing</dt><dd><span data-pd-metric="Bearing">62 C</span></dd></div></dl>
+</article>
+<article class="pd-card" data-pd-equipment="gs-101" data-state="ok">
+  <header class="pd-card-h"><h3>Power</h3><span class="pd-card-tags"><span class="pd-st" data-pd-status="ok" data-state="ok">OK</span><button type="button" class="pd-card-pick" data-pd-equipment="gs-101" aria-label="Select GS-101 Genset">GS-101</button></span></header>
+  <p class="pd-card-value"><span data-pd-metric="Current">210 A</span></p>
+  <dl class="pd-card-list"><div><dt>Voltage</dt><dd><span data-pd-metric="Voltage">380 V</span></dd></div><div><dt>Speed</dt><dd><span data-pd-metric="Speed">1500 rpm</span></dd></div><div><dt>Fuel</dt><dd><span data-pd-metric="Fuel">68%</span></dd></div></dl>
+</article>
+<article class="pd-card" data-pd-equipment="tr-101" data-state="ok">
+  <header class="pd-card-h"><h3>Transformer</h3><span class="pd-card-tags"><span class="pd-st" data-pd-status="ok" data-state="ok">OK</span><button type="button" class="pd-card-pick" data-pd-equipment="tr-101" aria-label="Select TR-101 Transformer">TR-101</button></span></header>
+  <p class="pd-card-value"><span data-pd-metric="Rating">1000 kVA</span></p>
+  <dl class="pd-card-list"><div><dt>Oil</dt><dd><span data-pd-metric="Oil">44 C</span></dd></div><div><dt>Winding</dt><dd><span data-pd-metric="Winding">57 C</span></dd></div></dl>
+</article>
+<article class="pd-card" data-pd-equipment="trk-2" data-state="ok">
+  <header class="pd-card-h"><h3>Loading</h3><span class="pd-card-tags"><span class="pd-st" data-pd-status="ok" data-state="ok">OK</span><button type="button" class="pd-card-pick" data-pd-equipment="trk-2" aria-label="Select TRK-2 Truck Loading">TRK-2</button></span></header>
+  <p class="pd-card-value"><span data-pd-metric="Loaded">0/30 m3</span></p>
+  <dl class="pd-card-list"><div><dt>Queue</dt><dd><span data-pd-metric="Queue">0 trucks</span></dd></div><div><dt>Valve</dt><dd><span data-pd-metric="Valve">closed</span></dd></div></dl>
+</article>
+<article class="pd-card" data-pd-equipment="t-203">
+  <header class="pd-card-h"><h3>Alarms</h3><span class="pd-count">2 open</span></header>
+  <ul class="pd-alarms"><li data-pd-equipment="t-203" data-state="warn">
+  <span class="pd-tag">T-203</span>
+  <span class="pd-alarm-text"><span data-pd-metric="Level">68.4%</span> below the 70 percent threshold</span>
+  <span class="pd-st" data-pd-status="warn" data-state="warn">Warning</span>
+</li><li data-pd-equipment="p-102" data-state="stale">
+  <span class="pd-tag">P-102</span>
+  <span class="pd-alarm-text"><span data-pd-metric="Flow">0 m3/h</span> no sample for 4 minutes</span>
+  <span class="pd-st" data-pd-status="stale" data-state="stale">Stale</span>
+</li></ul>
+</article>
+    </section>
+  </div>
+  <dialog class="pd-sheet" data-pd-sheet aria-labelledby="pd-sheet-title">
+    <div class="pd-sheet-head">
+      <h2 id="pd-sheet-title">Equipment data</h2>
+      <button type="button" class="pd-btn" data-pd-sheet-close>Close</button>
+    </div>
+    <div class="pd-sheet-body" data-pd-sheet-body>
+      <p class="pd-sheet-empty">Select an asset in the scene to inspect it.</p>
+    </div>
+  </dialog>
+  <div class="pd-banner">SYNTHETIC DEMO. No client data.</div>
+</main>
+<script id="plant-data" type="application/json">{"equipment":[{"id":"t-201","tag":"T-201","name":"Solar Tank 1","kind":"tank","x":-10,"z":6,"rot":0,"scale":1,"status":"ok","metrics":[{"label":"Level","value":"77.6","unit":"%"},{"label":"Volume","value":"388","unit":"m3"},{"label":"Temperature","value":"34","unit":"C"}],"note":"North pair, inlet valve modulating. Level steady over the last hour.","trend":[76.8,77,77.2,77.4,77.6]},{"id":"t-202","tag":"T-202","name":"Solar Tank 2","kind":"tank","x":-6,"z":6,"rot":0,"scale":1,"status":"ok","metrics":[{"label":"Level","value":"76.9","unit":"%"},{"label":"Volume","value":"401","unit":"m3"},{"label":"Temperature","value":"35","unit":"C"}],"note":"North pair, highest volume on site. Outlet flow matches pump intake.","trend":[76.3,76.5,76.6,76.8,76.9]},{"id":"t-203","tag":"T-203","name":"Solar Tank 3","kind":"tank","x":-10,"z":2,"rot":0,"scale":1,"status":"warn","metrics":[{"label":"Level","value":"68.4","unit":"%"},{"label":"Volume","value":"338","unit":"m3"},{"label":"Temperature","value":"33","unit":"C"}],"note":"Below the 70 percent threshold since 11:58. Draw exceeds inlet on this pair.","trend":[69.8,69.5,69.1,68.8,68.4]},{"id":"t-204","tag":"T-204","name":"Solar Tank 4","kind":"tank","x":-6,"z":2,"rot":0,"scale":1,"status":"ok","metrics":[{"label":"Level","value":"74.1","unit":"%"},{"label":"Volume","value":"380","unit":"m3"},{"label":"Temperature","value":"36","unit":"C"}],"note":"South pair, warmest tank. Level rising slowly through the shift.","trend":[73.4,73.6,73.8,74,74.1]},{"id":"p-101","tag":"P-101","name":"Transfer Pump","kind":"pump","x":-2,"z":0,"rot":0,"scale":1,"status":"ok","metrics":[{"label":"Flow","value":"83.9","unit":"m3/h"},{"label":"Speed","value":"1480","unit":"rpm"},{"label":"Bearing","value":"62","unit":"C"}],"note":"Duty pump, running. Discharge pressure flat and bearing temperature inside band.","trend":[82.1,82.8,83.4,83.7,83.9]},{"id":"p-102","tag":"P-102","name":"Standby Pump","kind":"pump","x":-2,"z":-3,"rot":0,"scale":1,"status":"stale","metrics":[{"label":"Flow","value":"0","unit":"m3/h"},{"label":"Speed","value":"0","unit":"rpm"},{"label":"Bearing","value":"41","unit":"C"}],"note":"Standby, no sample for 4 minutes. Last known state was stopped and cold.","trend":[0,0,0,0,0]},{"id":"hx-101","tag":"HX-101","name":"Heat Exchanger","kind":"heat-exchanger","x":2,"z":5,"rot":0,"scale":1,"status":"ok","metrics":[{"label":"Inlet","value":"78","unit":"C"},{"label":"Outlet","value":"54","unit":"C"},{"label":"Pressure","value":"3.2","unit":"bar"}],"note":"Cooling water side stable. Approach temperature within 2 degrees of design.","trend":[55.1,54.8,54.5,54.2,54]},{"id":"gs-101","tag":"GS-101","name":"Genset","kind":"genset","x":8,"z":-5,"rot":0,"scale":1.05,"status":"ok","metrics":[{"label":"Speed","value":"1500","unit":"rpm"},{"label":"Voltage","value":"380","unit":"V"},{"label":"Current","value":"210","unit":"A"},{"label":"Fuel","value":"68","unit":"%"}],"note":"Running in parallel with the grid. Fuel good for roughly nine hours at this load.","trend":[1494,1496,1498,1499,1500]},{"id":"tr-101","tag":"TR-101","name":"Transformer","kind":"transformer","x":8,"z":4,"rot":0,"scale":1,"status":"ok","metrics":[{"label":"Rating","value":"1000","unit":"kVA"},{"label":"Oil","value":"44","unit":"C"},{"label":"Winding","value":"57","unit":"C"}],"note":"Step-down transformer for the LV board. Oil and winding both well under limit.","trend":[43.1,43.4,43.7,43.9,44]},{"id":"lvmpd-1","tag":"LVMPD-1","name":"Main LV Panel","kind":"panel","x":3,"z":-6,"rot":1.5707963267948966,"scale":1,"status":"ok","metrics":[{"label":"Voltage","value":"380","unit":"V"},{"label":"Current","value":"412","unit":"A"},{"label":"Power factor","value":"0.94"}],"note":"Main distribution board. Load spread evenly across the four outgoing feeders.","trend":[408,409,410,411,412]},{"id":"esg-01","tag":"ESG-01","name":"ESG Panel","kind":"esg","x":12,"z":0,"rot":0,"scale":1,"status":"ok","metrics":[{"label":"Power","value":"182","unit":"kW"},{"label":"Stored","value":"1.2","unit":"MWh"},{"label":"CO2 avoided","value":"0.81","unit":"t"}],"note":"Hybrid storage and metering panel. Figures are daily totals, reset at midnight.","trend":[174,176,178,180,182]},{"id":"trk-2","tag":"TRK-2","name":"Truck Loading","kind":"truck","x":14,"z":7,"rot":-1.5707963267948966,"scale":1.1,"status":"ok","metrics":[{"label":"Loaded","value":"0/30","unit":"m3"},{"label":"Queue","value":"0","unit":"trucks"},{"label":"Valve","value":"closed"}],"note":"Loading bay clear. Last truck departed at 12:01, arm sealed and valve closed.","trend":[24,18,11,4,0]}],"categories":[{"id":"overview","label":"Overview","kinds":["tank","pump","heat-exchanger","genset","transformer","panel","esg","truck"]},{"id":"tanks","label":"Tanks","kinds":["tank"]},{"id":"pumps","label":"Pumps","kinds":["pump"]},{"id":"process","label":"Process","kinds":["heat-exchanger","pump"]},{"id":"power","label":"Power","kinds":["genset","transformer","panel","esg"]},{"id":"genset","label":"Genset","kinds":["genset"]},{"id":"transformer","label":"Transformer","kinds":["transformer"]},{"id":"panels","label":"Panels","kinds":["panel","esg"]},{"id":"loading","label":"Loading","kinds":["truck"]},{"id":"cinematic","label":"Cinematic","kinds":["tank","pump","heat-exchanger","genset","transformer","panel","esg","truck"]}],"log":[{"t":"12:03:04","tag":"GS-101","text":"Genset reached rated speed, 1500 rpm","state":"ok"},{"t":"12:03:09","tag":"P-101","text":"Transfer pump running at 83.9 m3/h","state":"ok"},{"t":"12:03:14","tag":"HX-101","text":"Outlet temperature 54 C, inside band","state":"ok"},{"t":"12:03:19","tag":"LVMPD-1","text":"Main LV panel at 412 A, power factor 0.94","state":"ok"},{"t":"12:03:24","tag":"TRK-2","text":"Loading arm sealed, valve closed","state":"ok"},{"t":"12:03:31","tag":"T-203","text":"Level 68.4 percent, below the 70 percent threshold","state":"warn"},{"t":"12:03:36","tag":"TR-101","text":"Oil 44 C, winding 57 C, both normal","state":"ok"},{"t":"12:03:42","tag":"P-102","text":"No sample for 4 minutes, standby pump","state":"stale"}],"summary":{"up":11,"total":12,"alarms":1,"load":"58%"},"clock":"12:03:45"}</script>
+<script type="module" src="/assets/scada/demo.js"></script></body>
+</html>

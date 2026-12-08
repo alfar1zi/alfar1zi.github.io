@@ -4,6 +4,12 @@
   <link>https://alfar1zi.github.io</link>
   <description>Systems engineering and client projects by Alfarizi.</description>
     <item>
+      <title>Site Topology: See which link is degrading before the field calls.</title>
+      <link>https://alfar1zi.github.io/work/scada-3d</link>
+      <guid>https://alfar1zi.github.io/work/scada-3d</guid>
+      <description>A remote site does not fail all at once. A microwave link starts retransmitting, latency climbs, and the first alarm anyone sees is a phone call from the field. By then the outage has already happened.</description>
+    </item>
+    <item>
       <title>Site Monitoring: See which field links are healthy before the field calls.</title>
       <link>https://alfar1zi.github.io/work/link-monitor</link>
       <guid>https://alfar1zi.github.io/work/link-monitor</guid>
@@ -56,11 +62,5 @@
       <link>https://alfar1zi.github.io/work/amanmerantau</link>
       <guid>https://alfar1zi.github.io/work/amanmerantau</guid>
       <description>A competition brief around migration support. The prototype answered questions in plain language, but stopped at a chat box instead of becoming a tool someone could actually use.</description>
-    </item>
-    <item>
-      <title>Peduli Bersama: Ask for help without publishing your name or address.</title>
-      <link>https://alfar1zi.github.io/work/peduli-bersama</link>
-      <guid>https://alfar1zi.github.io/work/peduli-bersama</guid>
-      <description>Asking for food help in a neighbourhood group makes the asker&#39;s name, unit and note public talk. A resident may want help without publishing their address to everyone.</description>
     </item>
 </channel></rss>

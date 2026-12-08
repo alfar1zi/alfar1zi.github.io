@@ -3,18 +3,18 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Design Extractor: Design Extractor: Turn any website into an offline brief an agent can build from.</title>
+<title>Design Extractor: Turn any website into an offline brief an agent can build from.</title>
 <meta name="description" content="Design Extractor: Turn any website into an offline brief an agent can build from." />
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
 <link rel="canonical" href="https://alfar1zi.github.io/work/design-extractor/" />
 <meta property="og:type" content="article" />
 <meta property="og:site_name" content="Alfarizi" />
-<meta property="og:title" content="Design Extractor: Design Extractor: Turn any website into an offline brief an agent can build from." />
+<meta property="og:title" content="Design Extractor: Turn any website into an offline brief an agent can build from." />
 <meta property="og:description" content="Design Extractor: Turn any website into an offline brief an agent can build from." />
 <meta property="og:url" content="https://alfar1zi.github.io/work/design-extractor/" />
 <meta property="og:image" content="https://alfar1zi.github.io/assets/work/extractor-origin.webp" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="Design Extractor: Design Extractor: Turn any website into an offline brief an agent can build from." />
+<meta name="twitter:title" content="Design Extractor: Turn any website into an offline brief an agent can build from." />
 <meta name="twitter:description" content="Design Extractor: Turn any website into an offline brief an agent can build from." />
 <meta name="twitter:image" content="https://alfar1zi.github.io/assets/work/extractor-origin.webp" />
 <meta name="google-site-verification" content="WsX_jc4Hv5jsyyKtZRNQ62b48Eq3gFLLp37L3-DXGfw" />
@@ -66,6 +66,29 @@ body {
   color: var(--fg);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+/* Colored ASCII tree, wide screens only. Purely ornamental: no pointer
+   events, no layout impact, fades out before it can reach the text. */
+.gutter-decor {
+  display: none;
+  position: absolute;
+  top: 0;
+  width: clamp(180px, 20vw, 330px);
+  height: min(84vh, 720px);
+  z-index: 0;
+  pointer-events: none;
+  user-select: none;
+  background-repeat: no-repeat;
+  background-position: top center;
+  background-size: contain;
+  -webkit-mask-image: linear-gradient(to bottom, #000 62%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 62%, transparent 100%);
+}
+.gutter-decor-left { left: 0; background-image: url("/assets/decor-tree.svg"); opacity: 0.5; }
+.gutter-decor-right { right: 0; background-image: url("/assets/decor-tree.svg"); opacity: 0.28; transform: scaleX(-1); }
+@media (min-width: 1280px) {
+  .gutter-decor { display: block; }
 }
 
 main {
@@ -423,6 +446,8 @@ em, .serif { font-family: "Libre Baskerville", Georgia, serif; font-style: itali
 </style>
 </head>
 <body>
+<div class="gutter-decor gutter-decor-left" aria-hidden="true"></div>
+<div class="gutter-decor gutter-decor-right" aria-hidden="true"></div>
 <main>
   <a class="back" href="/#projects">← All projects</a>
   
