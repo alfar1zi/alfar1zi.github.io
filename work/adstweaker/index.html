@@ -3,25 +3,25 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>AdsTweaker: One product brief, three ready-to-use ad assets.</title>
-<meta name="description" content="AdsTweaker: One product brief, three ready-to-use ad assets." />
+<title>AdsTweaker: Start an ad campaign from one product brief.</title>
+<meta name="description" content="AdsTweaker: Start an ad campaign from one product brief." />
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
 <link rel="canonical" href="https://alfar1zi.github.io/work/adstweaker/" />
 <meta property="og:type" content="article" />
 <meta property="og:site_name" content="Alfarizi" />
-<meta property="og:title" content="AdsTweaker: One product brief, three ready-to-use ad assets." />
-<meta property="og:description" content="AdsTweaker: One product brief, three ready-to-use ad assets." />
+<meta property="og:title" content="AdsTweaker: Start an ad campaign from one product brief." />
+<meta property="og:description" content="AdsTweaker: Start an ad campaign from one product brief." />
 <meta property="og:url" content="https://alfar1zi.github.io/work/adstweaker/" />
 <meta property="og:image" content="https://alfar1zi.github.io/assets/work/tweaker-hero.webp" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="AdsTweaker: One product brief, three ready-to-use ad assets." />
-<meta name="twitter:description" content="AdsTweaker: One product brief, three ready-to-use ad assets." />
+<meta name="twitter:title" content="AdsTweaker: Start an ad campaign from one product brief." />
+<meta name="twitter:description" content="AdsTweaker: Start an ad campaign from one product brief." />
 <meta name="twitter:image" content="https://alfar1zi.github.io/assets/work/tweaker-hero.webp" />
 <meta name="google-site-verification" content="WsX_jc4Hv5jsyyKtZRNQ62b48Eq3gFLLp37L3-DXGfw" />
 <meta name="theme-color" content="#101010" />
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📓</text></svg>" />
 <link rel="alternate" type="application/rss+xml" href="/rss.xml" title="Alfarizi projects" />
-<script type="application/ld+json">[{"@context":"https://schema.org","@type":"CreativeWork","name":"AdsTweaker","headline":"AdsTweaker: One product brief, three ready-to-use ad assets.","description":"A generative-content challenge asked for an AI tool that could make something worth sharing. The idea was sound; the delivery was not, and that became the lesson.","dateCreated":"2026","url":"https://alfar1zi.github.io/work/adstweaker/","image":"https://alfar1zi.github.io/assets/work/tweaker-hero.webp","author":{"@type":"Person","name":"Alfarizi","url":"https://alfar1zi.github.io"},"keywords":"Python, FastAPI, Qwen, Wan, Cloud Run"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://alfar1zi.github.io"},{"@type":"ListItem","position":2,"name":"Projects","item":"https://alfar1zi.github.io/#projects"},{"@type":"ListItem","position":3,"name":"AdsTweaker","item":"https://alfar1zi.github.io/work/adstweaker/"}]}]</script>
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"CreativeWork","name":"AdsTweaker","headline":"AdsTweaker: Start an ad campaign from one product brief.","description":"A single product brief often has to cover copy, visuals and video. AdsTweaker puts the three workflows in one Studio so the brief does not have to be rewritten for each format.","dateCreated":"2026","url":"https://alfar1zi.github.io/work/adstweaker/","image":"https://alfar1zi.github.io/assets/work/tweaker-hero.webp","author":{"@type":"Person","name":"Alfarizi","url":"https://alfar1zi.github.io"},"keywords":"FastAPI, Qwen, Wan"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://alfar1zi.github.io"},{"@type":"ListItem","position":2,"name":"Projects","item":"https://alfar1zi.github.io/#projects"},{"@type":"ListItem","position":3,"name":"AdsTweaker","item":"https://alfar1zi.github.io/work/adstweaker/"}]}]</script>
 <style>
 
 @font-face {
@@ -374,18 +374,49 @@ em, .serif { font-family: "Libre Baskerville", Georgia, serif; font-style: itali
 .d-shot figcaption { margin-top: 10px; font-size: 15px; color: var(--muted-2); }
 .d-shot-open { color: var(--fg-2); text-decoration: underline; text-decoration-color: var(--deco); text-underline-offset: 3px; margin-left: 4px; }
 .d-shot-open:hover { color: var(--fg); text-decoration-color: var(--fg-2); }
-/* a phone screenshot shown at full column width would be a pixel-doubled blur */
-.d-shot-narrow img { width: auto; max-width: min(100%, 300px); }
-.d-shot-device { display: block; width: 220px; max-width: 100%; }
-.d-device-shell {
-  display: block; position: relative; background: #1c1d20; border-radius: 34px;
-  padding: 7px; border: 1px solid rgba(255,255,255,.16);
-  box-shadow: inset 0 0 0 1px rgba(255,255,255,.08);
+.d-phone-gallery { display: grid; gap: 24px 16px; margin-top: 32px; }
+.d-phone-gallery .d-shot { margin-top: 0; min-width: 0; }
+.d-shot-phone .d-shot-link { border-radius: 16px; }
+.d-phone-stage {
+  display: grid;
+  place-items: center;
+  padding: 16px 12px;
+  border-radius: 16px;
+  background: radial-gradient(ellipse at 18% 12%, var(--phone-halo, #242629), transparent 74%), #151516;
+  box-shadow: var(--ring);
 }
-.d-device-screen { display: block; border-radius: 28px; overflow: hidden; background: #0d0d0f; }
-.d-device-screen img { display: block; width: 100%; height: auto; border-radius: 28px; box-shadow: none; }
-.d-device-island { position: absolute; top: 13px; left: 50%; transform: translateX(-50%); width: 58px; height: 15px; border-radius: 999px; background: #050505; z-index: 2; pointer-events: none; }
-.d-shot-device .d-shot-open { margin-left: 0; }
+.d-shot-phone:nth-child(even) .d-phone-stage {
+  background: radial-gradient(ellipse at 85% 82%, var(--phone-halo, #242629), transparent 74%), #151516;
+}
+[data-project="adstweaker"] { --phone-halo: #4c2d26; }
+[data-project="link-monitor"] { --phone-halo: #253748; }
+[data-project="scada-3d"] { --phone-halo: #293d32; }
+.d-device-shell {
+  display: block;
+  position: relative;
+  width: min(100%, 292px);
+  padding: 17px 6px 8px;
+  border-radius: 25px;
+  border: 1px solid #67696e;
+  background: #111113;
+  box-shadow: inset 0 0 0 2px #292b2e, 0 8px 20px #0007;
+}
+.d-device-shell::before {
+  content: "";
+  position: absolute;
+  inset: 7px 0 auto;
+  width: 23px;
+  height: 3px;
+  margin-inline: auto;
+  border-radius: 999px;
+  background: #51545a;
+}
+.d-device-screen { display: block; overflow: hidden; border-radius: 14px; aspect-ratio: 390 / 844; }
+.d-device-screen img { border-radius: 0; box-shadow: none; height: 100%; object-fit: cover; object-position: top; }
+@media (min-width: 640px) {
+  .d-phone-gallery:has(> :nth-child(2)) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .d-phone-gallery > :nth-child(even) .d-phone-stage { padding-top: 28px; padding-bottom: 16px; }
+}
 .d-block { margin-top: 40px; }
 .d-block h2 {
   font-size: 17px; font-weight: 500; color: var(--fg); margin-bottom: 8px;
@@ -431,52 +462,52 @@ em, .serif { font-family: "Libre Baskerville", Georgia, serif; font-style: itali
 <main>
   <a class="back" href="/#projects">← All projects</a>
   
-  <article class="d-page">
-    <h1>AdsTweaker: One product brief, three ready-to-use ad assets.</h1>
-    <p class="d-meta"><span>2026</span><span class="d-dot">·</span><span>1 min read</span><span class="d-dot">·</span><span>Python, FastAPI, Qwen, Wan, Cloud Run</span></p>
-    <ul class="d-stats"><li><strong>3</strong><span>outputs from one brief</span></li><li><strong>1</strong><span>deployed demo endpoint</span></li><li><strong>Loss</strong><span>reported honestly</span></li></ul>
+  <article class="d-page" data-project="adstweaker">
+    <h1>AdsTweaker: Start an ad campaign from one product brief.</h1>
+    <p class="d-meta"><span>2026</span><span class="d-dot">·</span><span>1 min read</span><span class="d-dot">·</span><span>FastAPI, Qwen, Wan</span></p>
+    <ul class="d-stats"><li><strong>1</strong><span>shared product brief</span></li><li><strong>3</strong><span>Studio workflows</span></li></ul>
     
       <figure class="d-shot">
-        <a class="d-shot-link" href="/assets/work/tweaker-hero.webp" target="_blank" rel="noopener noreferrer" title="Open full size">
-          <span class="d-shot-media">
-            <img src="/assets/work/tweaker-hero.webp" alt="The original adsTweaker landing page" loading="eager" decoding="async" />
-          </span>
+        <a class="d-shot-link" href="/assets/work/tweaker-hero.webp" target="_blank" rel="noopener noreferrer">
+          <img src="/assets/work/tweaker-hero.webp" alt="Redesigned AdsTweaker homepage with a photo reel and a product brief field" loading="eager" decoding="async" />
         </a>
-        <figcaption>The original landing page, now served from the VPS. <a class="d-shot-open" href="/assets/work/tweaker-hero.webp" target="_blank" rel="noopener noreferrer">Open full size</a></figcaption>
+        <figcaption>The new landing page takes visitors from a product brief into the Studio. <a class="d-shot-open" href="/assets/work/tweaker-hero.webp" target="_blank" rel="noopener noreferrer">Open full size</a></figcaption>
       </figure>
     <section class="d-block">
       <h2>The problem</h2>
-      <p>A generative-content challenge asked for an AI tool that could make something worth sharing. The idea was sound; the delivery was not, and that became the lesson.</p>
+      <p>A single product brief often has to cover copy, visuals and video. AdsTweaker puts the three workflows in one Studio so the brief does not have to be rewritten for each format.</p>
     </section>
     <section class="d-block">
       <h2>What it does</h2>
-      <ul class="d-list"><li><span>One product request produced three things: ad caption copy, an image, and a video concept spec.</span></li><li><span>Qwen handled the language side, Wan handled image and video generation, behind a FastAPI service.</span></li><li><span>The original Cloud Run endpoint is gone. The real frontend from the repository is now served from the VPS; generation endpoints still need a model key, so the interface is the honest public artifact.</span></li></ul>
+      <ul class="d-list"><li><span>The redesigned landing page offers example briefs and shortcuts into the Studio.</span></li><li><span>The Studio provides a local caption draft and settings for planning image and video formats.</span></li><li><span>The public Studio is a demo; image and video settings are previews, not generated media.</span></li></ul>
     </section>
     <section class="d-block">
       <h2>Role</h2>
-      <p>Team submission: backend, model integration, deployment</p>
+      <p>Team submission: backend, model integration and deployment</p>
     </section>
     <section class="d-block">
       <h2>How it holds up</h2>
-      <ul class="d-proof"><li><div><strong>The failure was execution, not the idea</strong><span>The project postmortem records that competing teams shipped the same idea with a cleaner landing page and a more convincing demo.</span></div></li><li><div><strong>The interface is the real one</strong><span>The page served at the demo host is the original frontend from the repository: seven tabs, the same styles and the same client script.</span></div></li><li><div><strong>The stack is real</strong><span>FastAPI with Alibaba DashScope models, recorded in the project notes from the submission.</span></div></li></ul>
+      <ul class="d-proof"><li><div><strong>Preview the workflow before committing to a format</strong><span>Caption, image and video are separate views within the same Studio.</span></div></li><li><div><strong>A usable output in demo mode</strong><span>Caption drafts are generated locally and can be copied. Image and video generation require a model connection.</span></div></li></ul>
     </section>
     
       <figure class="d-shot">
-        <a class="d-shot-link" href="/assets/work/tweaker-panel.webp" target="_blank" rel="noopener noreferrer" title="Open full size">
-          <span class="d-shot-media">
-            <img src="/assets/work/tweaker-panel.webp" alt="adsTweaker page further down" loading="lazy" decoding="async" />
-          </span>
+        <a class="d-shot-link" href="/assets/work/tweaker-panel.webp" target="_blank" rel="noopener noreferrer">
+          <img src="/assets/work/tweaker-panel.webp" alt="AdsTweaker Studio with brief controls and a caption workspace" loading="lazy" decoding="async" />
         </a>
-        <figcaption>The tabbed product pages in the same interface. <a class="d-shot-open" href="/assets/work/tweaker-panel.webp" target="_blank" rel="noopener noreferrer">Open full size</a></figcaption>
-      </figure>
-      <figure class="d-shot d-shot-narrow">
-        <a class="d-shot-link" href="/assets/work/tweaker-mobile.webp" target="_blank" rel="noopener noreferrer" title="Open full size">
-          <span class="d-shot-media d-shot-device d-shot-device-phone">
-            <span class="d-device-shell"><span class="d-device-island"></span><span class="d-device-screen"><img src="/assets/work/tweaker-mobile.webp" alt="adsTweaker on a phone" loading="lazy" decoding="async" /></span></span>
-          </span>
+        <figcaption>Caption Studio with the brief, format settings and output in one workspace. <a class="d-shot-open" href="/assets/work/tweaker-panel.webp" target="_blank" rel="noopener noreferrer">Open full size</a></figcaption>
+      </figure><div class="d-phone-gallery">
+      <figure class="d-shot d-shot-phone">
+        <a class="d-shot-link" href="/assets/work/tweaker-mobile.webp" target="_blank" rel="noopener noreferrer">
+          <span class="d-phone-stage"><span class="d-device-shell"><span class="d-device-screen"><img src="/assets/work/tweaker-mobile.webp" alt="Redesigned AdsTweaker landing page on a phone" loading="lazy" decoding="async" /></span></span></span>
         </a>
-        <figcaption>The same flow at 390px. <a class="d-shot-open" href="/assets/work/tweaker-mobile.webp" target="_blank" rel="noopener noreferrer">Open full size</a></figcaption>
+        <figcaption>Landing page and quick brief <a class="d-shot-open" href="/assets/work/tweaker-mobile.webp" target="_blank" rel="noopener noreferrer">Open full size</a></figcaption>
       </figure>
+      <figure class="d-shot d-shot-phone">
+        <a class="d-shot-link" href="/assets/work/tweaker-mobile-detail.webp" target="_blank" rel="noopener noreferrer">
+          <span class="d-phone-stage"><span class="d-device-shell"><span class="d-device-screen"><img src="/assets/work/tweaker-mobile-detail.webp" alt="Caption Studio brief form on a phone" loading="lazy" decoding="async" /></span></span></span>
+        </a>
+        <figcaption>Caption Studio <a class="d-shot-open" href="/assets/work/tweaker-mobile-detail.webp" target="_blank" rel="noopener noreferrer">Open full size</a></figcaption>
+      </figure></div>
     <div class="d-actions"><a class="d-action" href="https://demo.adstweaker.103-175-219-115.sslip.io/" target="_blank" rel="noopener noreferrer">Open the live site<span class="d-arrow" aria-hidden="true">↗</span></a></div>
   </article>
   <nav class="d-next"><a href="/work/amanmerantau">Next: Aman Merantau →</a></nav>

@@ -12,16 +12,16 @@
 <meta property="og:title" content="Site Monitoring: See which field links are healthy before the field calls." />
 <meta property="og:description" content="Site Monitoring: See which field links are healthy before the field calls." />
 <meta property="og:url" content="https://alfar1zi.github.io/work/link-monitor/" />
-<meta property="og:image" content="https://alfar1zi.github.io/assets/work/link-monitor-diagram.webp" />
+<meta property="og:image" content="https://alfar1zi.github.io/assets/work/link-monitor-hero.webp" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Site Monitoring: See which field links are healthy before the field calls." />
 <meta name="twitter:description" content="Site Monitoring: See which field links are healthy before the field calls." />
-<meta name="twitter:image" content="https://alfar1zi.github.io/assets/work/link-monitor-diagram.webp" />
+<meta name="twitter:image" content="https://alfar1zi.github.io/assets/work/link-monitor-hero.webp" />
 <meta name="google-site-verification" content="WsX_jc4Hv5jsyyKtZRNQ62b48Eq3gFLLp37L3-DXGfw" />
 <meta name="theme-color" content="#101010" />
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📓</text></svg>" />
 <link rel="alternate" type="application/rss+xml" href="/rss.xml" title="Alfarizi projects" />
-<script type="application/ld+json">[{"@context":"https://schema.org","@type":"CreativeWork","name":"Site Monitoring","headline":"Site Monitoring: See which field links are healthy before the field calls.","description":"Remote mine sites run on a mix of microwave and wireless links. When one degrades, the first anyone hears about it is a phone call from the field, long after the outage started.","dateCreated":"2026","url":"https://alfar1zi.github.io/work/link-monitor/","image":"https://alfar1zi.github.io/assets/work/link-monitor-diagram.webp","author":{"@type":"Person","name":"Alfarizi","url":"https://alfar1zi.github.io"},"keywords":"Python, TypeScript, SQLite, Zabbix history, systemd"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://alfar1zi.github.io"},{"@type":"ListItem","position":2,"name":"Projects","item":"https://alfar1zi.github.io/#projects"},{"@type":"ListItem","position":3,"name":"Site Monitoring","item":"https://alfar1zi.github.io/work/link-monitor/"}]}]</script>
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"CreativeWork","name":"Site Monitoring","headline":"Site Monitoring: See which field links are healthy before the field calls.","description":"When a radio link at a remote site degrades, teams need to know which path is affected before they can isolate the issue.","dateCreated":"2026","url":"https://alfar1zi.github.io/work/link-monitor/","image":"https://alfar1zi.github.io/assets/work/link-monitor-hero.webp","author":{"@type":"Person","name":"Alfarizi","url":"https://alfar1zi.github.io"},"keywords":"Python, TypeScript, SQLite, Zabbix history, systemd"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://alfar1zi.github.io"},{"@type":"ListItem","position":2,"name":"Projects","item":"https://alfar1zi.github.io/#projects"},{"@type":"ListItem","position":3,"name":"Site Monitoring","item":"https://alfar1zi.github.io/work/link-monitor/"}]}]</script>
 <style>
 
 @font-face {
@@ -374,18 +374,49 @@ em, .serif { font-family: "Libre Baskerville", Georgia, serif; font-style: itali
 .d-shot figcaption { margin-top: 10px; font-size: 15px; color: var(--muted-2); }
 .d-shot-open { color: var(--fg-2); text-decoration: underline; text-decoration-color: var(--deco); text-underline-offset: 3px; margin-left: 4px; }
 .d-shot-open:hover { color: var(--fg); text-decoration-color: var(--fg-2); }
-/* a phone screenshot shown at full column width would be a pixel-doubled blur */
-.d-shot-narrow img { width: auto; max-width: min(100%, 300px); }
-.d-shot-device { display: block; width: 220px; max-width: 100%; }
-.d-device-shell {
-  display: block; position: relative; background: #1c1d20; border-radius: 34px;
-  padding: 7px; border: 1px solid rgba(255,255,255,.16);
-  box-shadow: inset 0 0 0 1px rgba(255,255,255,.08);
+.d-phone-gallery { display: grid; gap: 24px 16px; margin-top: 32px; }
+.d-phone-gallery .d-shot { margin-top: 0; min-width: 0; }
+.d-shot-phone .d-shot-link { border-radius: 16px; }
+.d-phone-stage {
+  display: grid;
+  place-items: center;
+  padding: 16px 12px;
+  border-radius: 16px;
+  background: radial-gradient(ellipse at 18% 12%, var(--phone-halo, #242629), transparent 74%), #151516;
+  box-shadow: var(--ring);
 }
-.d-device-screen { display: block; border-radius: 28px; overflow: hidden; background: #0d0d0f; }
-.d-device-screen img { display: block; width: 100%; height: auto; border-radius: 28px; box-shadow: none; }
-.d-device-island { position: absolute; top: 13px; left: 50%; transform: translateX(-50%); width: 58px; height: 15px; border-radius: 999px; background: #050505; z-index: 2; pointer-events: none; }
-.d-shot-device .d-shot-open { margin-left: 0; }
+.d-shot-phone:nth-child(even) .d-phone-stage {
+  background: radial-gradient(ellipse at 85% 82%, var(--phone-halo, #242629), transparent 74%), #151516;
+}
+[data-project="adstweaker"] { --phone-halo: #4c2d26; }
+[data-project="link-monitor"] { --phone-halo: #253748; }
+[data-project="scada-3d"] { --phone-halo: #293d32; }
+.d-device-shell {
+  display: block;
+  position: relative;
+  width: min(100%, 292px);
+  padding: 17px 6px 8px;
+  border-radius: 25px;
+  border: 1px solid #67696e;
+  background: #111113;
+  box-shadow: inset 0 0 0 2px #292b2e, 0 8px 20px #0007;
+}
+.d-device-shell::before {
+  content: "";
+  position: absolute;
+  inset: 7px 0 auto;
+  width: 23px;
+  height: 3px;
+  margin-inline: auto;
+  border-radius: 999px;
+  background: #51545a;
+}
+.d-device-screen { display: block; overflow: hidden; border-radius: 14px; aspect-ratio: 390 / 844; }
+.d-device-screen img { border-radius: 0; box-shadow: none; height: 100%; object-fit: cover; object-position: top; }
+@media (min-width: 640px) {
+  .d-phone-gallery:has(> :nth-child(2)) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .d-phone-gallery > :nth-child(even) .d-phone-stage { padding-top: 28px; padding-bottom: 16px; }
+}
 .d-block { margin-top: 40px; }
 .d-block h2 {
   font-size: 17px; font-weight: 500; color: var(--fg); margin-bottom: 8px;
@@ -431,26 +462,24 @@ em, .serif { font-family: "Libre Baskerville", Georgia, serif; font-style: itali
 <main>
   <a class="back" href="/#projects">← All projects</a>
   
-  <article class="d-page">
+  <article class="d-page" data-project="link-monitor">
     <h1>Site Monitoring: See which field links are healthy before the field calls.</h1>
     <p class="d-meta"><span>2026</span><span class="d-dot">·</span><span>2 min read</span><span class="d-dot">·</span><span>Python, TypeScript, SQLite, Zabbix history, systemd</span></p>
-    <ul class="d-stats"><li><strong>4/4</strong><span>links online (demo data)</span></li><li><strong>30 ms</strong><span>average latency (demo data)</span></li><li><strong>5 s</strong><span>probe interval, configurable</span></li></ul>
+    <ul class="d-stats"><li><strong>4</strong><span>monitored links in the demo</span></li><li><strong>3</strong><span>sites in the demo</span></li></ul>
     
       <figure class="d-shot">
-        <a class="d-shot-link" href="/assets/work/link-monitor-diagram.webp" target="_blank" rel="noopener noreferrer" title="Open full size">
-          <span class="d-shot-media">
-            <img src="/assets/work/link-monitor-diagram.webp" alt="Five step diagram: probe, record, decide, alert, report" loading="eager" decoding="async" />
-          </span>
+        <a class="d-shot-link" href="/assets/work/link-monitor-hero.webp" target="_blank" rel="noopener noreferrer">
+          <img src="/assets/work/link-monitor-hero.webp" alt="LinkMonitor overview with radio fabric topology and per-link traffic cards" loading="eager" decoding="async" />
         </a>
-        <figcaption>The whole product in five steps, from a failed probe to an SLA number. <a class="d-shot-open" href="/assets/work/link-monitor-diagram.webp" target="_blank" rel="noopener noreferrer">Open full size</a></figcaption>
+        <figcaption>Network overview: topology, link health and traffic readings in one place. <a class="d-shot-open" href="/assets/work/link-monitor-hero.webp" target="_blank" rel="noopener noreferrer">Open full size</a></figcaption>
       </figure>
     <section class="d-block">
       <h2>The problem</h2>
-      <p>Remote mine sites run on a mix of microwave and wireless links. When one degrades, the first anyone hears about it is a phone call from the field, long after the outage started.</p>
+      <p>When a radio link at a remote site degrades, teams need to know which path is affected before they can isolate the issue.</p>
     </section>
     <section class="d-block">
       <h2>What it does</h2>
-      <ul class="d-list"><li><span>Probes every link on a fixed interval and keeps the full history, so a slow degradation is visible before it becomes an outage.</span></li><li><span>Draws the radio topology as a live map: which site talks to which, over which medium, and what state each path is in.</span></li><li><span>Scores availability against the contracted SLA window, with the downtime that actually counts separated from the noise.</span></li><li><span>Raises an alarm the moment a probe fails, with the last good latency attached so the on-call engineer knows what changed.</span></li></ul>
+      <ul class="d-list"><li><span>Maps point-to-point radio links across sites and shows their current probe state.</span></li><li><span>Puts link status and traffic readings in one overview, with a closer look available for each link.</span></li><li><span>The public version uses synthetic data and does not connect to a client network.</span></li></ul>
     </section>
     <section class="d-block">
       <h2>Role</h2>
@@ -458,42 +487,28 @@ em, .serif { font-family: "Libre Baskerville", Georgia, serif; font-style: itali
     </section>
     <section class="d-block">
       <h2>How it holds up</h2>
-      <ul class="d-proof"><li><div><strong>Probe history survives a restart</strong><span>Samples are written to SQLite on every poll, so the chart after a service restart is continuous, not blank.</span></div></li><li><div><strong>SLA math excludes probe noise</strong><span>Downtime is counted from consecutive failed probes, not from individual slow responses, so a single 400ms blip does not move the percentage.</span></div></li><li><div><strong>Runs offline on the site network</strong><span>No cloud dependency: one systemd unit, one SQLite file, one config list of links.</span></div></li></ul>
+      <ul class="d-proof"><li><div><strong>See both ends of a link</strong><span>The topology and site table show connected endpoints, path distance and radio technology.</span></div></li><li><div><strong>Narrow the view to links that need attention</strong><span>The dashboard separates links that need a check from paths with no data.</span></div></li></ul>
     </section>
     
       <figure class="d-shot">
-        <a class="d-shot-link" href="/assets/work/link-monitor-workflow.webp" target="_blank" rel="noopener noreferrer" title="Open full size">
-          <span class="d-shot-media">
-            <img src="/assets/work/link-monitor-workflow.webp" alt="Workflow loop: probe, record, decide, alert, publish SLA" loading="lazy" decoding="async" />
-          </span>
+        <a class="d-shot-link" href="/assets/work/link-monitor-panel.webp" target="_blank" rel="noopener noreferrer">
+          <img src="/assets/work/link-monitor-panel.webp" alt="LinkMonitor public demo sign-in on a tower photograph" loading="lazy" decoding="async" />
         </a>
-        <figcaption>The full workflow. The same five-minute loop feeds both alerts and the SLA report. <a class="d-shot-open" href="/assets/work/link-monitor-workflow.webp" target="_blank" rel="noopener noreferrer">Open full size</a></figcaption>
-      </figure>
-      <figure class="d-shot">
-        <a class="d-shot-link" href="/assets/work/link-monitor-hero.webp" target="_blank" rel="noopener noreferrer" title="Open full size">
-          <span class="d-shot-media">
-            <img src="/assets/work/link-monitor-hero.webp" alt="link-monitor dashboard: four links online, average latency, radio topology map" loading="lazy" decoding="async" />
-          </span>
+        <figcaption>The redesigned sign-in for the public synthetic demo. <a class="d-shot-open" href="/assets/work/link-monitor-panel.webp" target="_blank" rel="noopener noreferrer">Open full size</a></figcaption>
+      </figure><div class="d-phone-gallery">
+      <figure class="d-shot d-shot-phone">
+        <a class="d-shot-link" href="/assets/work/link-monitor-mobile.webp" target="_blank" rel="noopener noreferrer">
+          <span class="d-phone-stage"><span class="d-device-shell"><span class="d-device-screen"><img src="/assets/work/link-monitor-mobile.webp" alt="LinkMonitor overview and radio topology on a phone" loading="lazy" decoding="async" /></span></span></span>
         </a>
-        <figcaption>Fleet view: link state, latency, and the radio topology in one screen. <a class="d-shot-open" href="/assets/work/link-monitor-hero.webp" target="_blank" rel="noopener noreferrer">Open full size</a></figcaption>
+        <figcaption>Network overview <a class="d-shot-open" href="/assets/work/link-monitor-mobile.webp" target="_blank" rel="noopener noreferrer">Open full size</a></figcaption>
       </figure>
-      <figure class="d-shot">
-        <a class="d-shot-link" href="/assets/work/link-monitor-panel.webp" target="_blank" rel="noopener noreferrer" title="Open full size">
-          <span class="d-shot-media">
-            <img src="/assets/work/link-monitor-panel.webp" alt="link-monitor per-link traffic, alerts and device table" loading="lazy" decoding="async" />
-          </span>
+      <figure class="d-shot d-shot-phone">
+        <a class="d-shot-link" href="/assets/work/link-monitor-mobile-detail.webp" target="_blank" rel="noopener noreferrer">
+          <span class="d-phone-stage"><span class="d-device-shell"><span class="d-device-screen"><img src="/assets/work/link-monitor-mobile-detail.webp" alt="LinkMonitor link detail opened on a phone" loading="lazy" decoding="async" /></span></span></span>
         </a>
-        <figcaption>Per-link throughput, active alerts, and the device table underneath. <a class="d-shot-open" href="/assets/work/link-monitor-panel.webp" target="_blank" rel="noopener noreferrer">Open full size</a></figcaption>
-      </figure>
-      <figure class="d-shot d-shot-narrow">
-        <a class="d-shot-link" href="/assets/work/link-monitor-mobile.webp" target="_blank" rel="noopener noreferrer" title="Open full size">
-          <span class="d-shot-media d-shot-device d-shot-device-phone">
-            <span class="d-device-shell"><span class="d-device-island"></span><span class="d-device-screen"><img src="/assets/work/link-monitor-mobile.webp" alt="link-monitor on a phone" loading="lazy" decoding="async" /></span></span>
-          </span>
-        </a>
-        <figcaption>The same dashboard on a phone, for engineers standing in the field. <a class="d-shot-open" href="/assets/work/link-monitor-mobile.webp" target="_blank" rel="noopener noreferrer">Open full size</a></figcaption>
-      </figure>
-    <div class="d-actions"><a class="d-action" href="https://demo.pama.103-175-219-115.sslip.io" target="_blank" rel="noopener noreferrer">Open the live site<span class="d-arrow" aria-hidden="true">↗</span></a></div>
+        <figcaption>Per-link details <a class="d-shot-open" href="/assets/work/link-monitor-mobile-detail.webp" target="_blank" rel="noopener noreferrer">Open full size</a></figcaption>
+      </figure></div>
+    <div class="d-actions"><a class="d-action" href="https://demo.linkmonitor.103-175-219-115.sslip.io/" target="_blank" rel="noopener noreferrer">Open the live site<span class="d-arrow" aria-hidden="true">↗</span></a></div>
   </article>
   <nav class="d-next"><a href="/work/energy-nms">Next: Solar Monitoring →</a></nav>
 </main><script>sessionStorage.setItem("porto:returning", "1");</script></body>

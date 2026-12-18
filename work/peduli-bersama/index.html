@@ -374,18 +374,49 @@ em, .serif { font-family: "Libre Baskerville", Georgia, serif; font-style: itali
 .d-shot figcaption { margin-top: 10px; font-size: 15px; color: var(--muted-2); }
 .d-shot-open { color: var(--fg-2); text-decoration: underline; text-decoration-color: var(--deco); text-underline-offset: 3px; margin-left: 4px; }
 .d-shot-open:hover { color: var(--fg); text-decoration-color: var(--fg-2); }
-/* a phone screenshot shown at full column width would be a pixel-doubled blur */
-.d-shot-narrow img { width: auto; max-width: min(100%, 300px); }
-.d-shot-device { display: block; width: 220px; max-width: 100%; }
-.d-device-shell {
-  display: block; position: relative; background: #1c1d20; border-radius: 34px;
-  padding: 7px; border: 1px solid rgba(255,255,255,.16);
-  box-shadow: inset 0 0 0 1px rgba(255,255,255,.08);
+.d-phone-gallery { display: grid; gap: 24px 16px; margin-top: 32px; }
+.d-phone-gallery .d-shot { margin-top: 0; min-width: 0; }
+.d-shot-phone .d-shot-link { border-radius: 16px; }
+.d-phone-stage {
+  display: grid;
+  place-items: center;
+  padding: 16px 12px;
+  border-radius: 16px;
+  background: radial-gradient(ellipse at 18% 12%, var(--phone-halo, #242629), transparent 74%), #151516;
+  box-shadow: var(--ring);
 }
-.d-device-screen { display: block; border-radius: 28px; overflow: hidden; background: #0d0d0f; }
-.d-device-screen img { display: block; width: 100%; height: auto; border-radius: 28px; box-shadow: none; }
-.d-device-island { position: absolute; top: 13px; left: 50%; transform: translateX(-50%); width: 58px; height: 15px; border-radius: 999px; background: #050505; z-index: 2; pointer-events: none; }
-.d-shot-device .d-shot-open { margin-left: 0; }
+.d-shot-phone:nth-child(even) .d-phone-stage {
+  background: radial-gradient(ellipse at 85% 82%, var(--phone-halo, #242629), transparent 74%), #151516;
+}
+[data-project="adstweaker"] { --phone-halo: #4c2d26; }
+[data-project="link-monitor"] { --phone-halo: #253748; }
+[data-project="scada-3d"] { --phone-halo: #293d32; }
+.d-device-shell {
+  display: block;
+  position: relative;
+  width: min(100%, 292px);
+  padding: 17px 6px 8px;
+  border-radius: 25px;
+  border: 1px solid #67696e;
+  background: #111113;
+  box-shadow: inset 0 0 0 2px #292b2e, 0 8px 20px #0007;
+}
+.d-device-shell::before {
+  content: "";
+  position: absolute;
+  inset: 7px 0 auto;
+  width: 23px;
+  height: 3px;
+  margin-inline: auto;
+  border-radius: 999px;
+  background: #51545a;
+}
+.d-device-screen { display: block; overflow: hidden; border-radius: 14px; aspect-ratio: 390 / 844; }
+.d-device-screen img { border-radius: 0; box-shadow: none; height: 100%; object-fit: cover; object-position: top; }
+@media (min-width: 640px) {
+  .d-phone-gallery:has(> :nth-child(2)) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .d-phone-gallery > :nth-child(even) .d-phone-stage { padding-top: 28px; padding-bottom: 16px; }
+}
 .d-block { margin-top: 40px; }
 .d-block h2 {
   font-size: 17px; font-weight: 500; color: var(--fg); margin-bottom: 8px;
@@ -431,16 +462,14 @@ em, .serif { font-family: "Libre Baskerville", Georgia, serif; font-style: itali
 <main>
   <a class="back" href="/#projects">← All projects</a>
   
-  <article class="d-page">
+  <article class="d-page" data-project="peduli-bersama">
     <h1>Peduli Bersama: Ask for help without publishing your name or address.</h1>
     <p class="d-meta"><span>2026</span><span class="d-dot">·</span><span>2 min read</span><span class="d-dot">·</span><span>TypeScript, Next.js, PostgreSQL, Vercel</span></p>
     <ul class="d-stats"><li><strong>0</strong><span>identity fields on public cards</span></li><li><strong>2</strong><span>languages</span></li><li><strong>1</strong><span>active claim per need</span></li></ul>
     
-      <figure class="d-shot d-shot-narrow">
-        <a class="d-shot-link" href="/assets/work/peduli-auth-dashboard.webp" target="_blank" rel="noopener noreferrer" title="Open full size">
-          <span class="d-shot-media d-shot-device d-shot-device-phone">
-            <span class="d-device-shell"><span class="d-device-island"></span><span class="d-device-screen"><img src="/assets/work/peduli-auth-dashboard.webp" alt="peduli-bersama resident dashboard with real need cards" loading="lazy" decoding="async" /></span></span>
-          </span>
+      <figure class="d-shot d-shot-phone">
+        <a class="d-shot-link" href="/assets/work/peduli-auth-dashboard.webp" target="_blank" rel="noopener noreferrer">
+          <span class="d-phone-stage"><span class="d-device-shell"><span class="d-device-screen"><img src="/assets/work/peduli-auth-dashboard.webp" alt="peduli-bersama resident dashboard with real need cards" loading="eager" decoding="async" /></span></span></span>
         </a>
         <figcaption>The resident dashboard, with live need cards and a clear privacy note. <a class="d-shot-open" href="/assets/work/peduli-auth-dashboard.webp" target="_blank" rel="noopener noreferrer">Open full size</a></figcaption>
       </figure>
@@ -461,32 +490,26 @@ em, .serif { font-family: "Libre Baskerville", Georgia, serif; font-style: itali
       <ul class="d-proof"><li><div><strong>The privacy boundary is tested</strong><span>A dedicated test asserts that identity fields never reach a resident-facing card; the README states that the build fails when the boundary breaks.</span></div></li><li><div><strong>The demo does not invent metrics</strong><span>The metrics screen reads from real records and has no fabricated percentages.</span></div></li><li><div><strong>Authority is checked server-side</strong><span>Roles come from membership on the server, not from a client-side button, and the authority console has a separate sign-in.</span></div></li></ul>
     </section>
     
-      <figure class="d-shot d-shot-narrow">
-        <a class="d-shot-link" href="/assets/work/peduli-auth-butuh.webp" target="_blank" rel="noopener noreferrer" title="Open full size">
-          <span class="d-shot-media d-shot-device d-shot-device-phone">
-            <span class="d-device-shell"><span class="d-device-island"></span><span class="d-device-screen"><img src="/assets/work/peduli-auth-butuh.webp" alt="peduli-bersama needs list" loading="lazy" decoding="async" /></span></span>
-          </span>
+      <figure class="d-shot">
+        <a class="d-shot-link" href="/assets/work/peduli-hero.webp" target="_blank" rel="noopener noreferrer">
+          <img src="/assets/work/peduli-hero.webp" alt="peduli-bersama role selection screen" loading="lazy" decoding="async" />
+        </a>
+        <figcaption>Entry: resident or coordinator, with different views of the same request. <a class="d-shot-open" href="/assets/work/peduli-hero.webp" target="_blank" rel="noopener noreferrer">Open full size</a></figcaption>
+      </figure><div class="d-phone-gallery">
+      <figure class="d-shot d-shot-phone">
+        <a class="d-shot-link" href="/assets/work/peduli-auth-butuh.webp" target="_blank" rel="noopener noreferrer">
+          <span class="d-phone-stage"><span class="d-device-shell"><span class="d-device-screen"><img src="/assets/work/peduli-auth-butuh.webp" alt="peduli-bersama needs list" loading="lazy" decoding="async" /></span></span></span>
         </a>
         <figcaption>Verified needs stay plain: no name, unit or phone number on a public card. <a class="d-shot-open" href="/assets/work/peduli-auth-butuh.webp" target="_blank" rel="noopener noreferrer">Open full size</a></figcaption>
       </figure>
-      <figure class="d-shot d-shot-narrow">
-        <a class="d-shot-link" href="/assets/work/peduli-role.webp" target="_blank" rel="noopener noreferrer" title="Open full size">
-          <span class="d-shot-media d-shot-device d-shot-device-phone">
-            <span class="d-device-shell"><span class="d-device-island"></span><span class="d-device-screen"><img src="/assets/work/peduli-role.webp" alt="peduli-bersama role selection" loading="lazy" decoding="async" /></span></span>
-          </span>
+      <figure class="d-shot d-shot-phone">
+        <a class="d-shot-link" href="/assets/work/peduli-role.webp" target="_blank" rel="noopener noreferrer">
+          <span class="d-phone-stage"><span class="d-device-shell"><span class="d-device-screen"><img src="/assets/work/peduli-role.webp" alt="peduli-bersama role selection" loading="lazy" decoding="async" /></span></span></span>
         </a>
         <figcaption>One entry, two roles: resident and coordinator see different views of the same request. <a class="d-shot-open" href="/assets/work/peduli-role.webp" target="_blank" rel="noopener noreferrer">Open full size</a></figcaption>
-      </figure>
-      <figure class="d-shot">
-        <a class="d-shot-link" href="/assets/work/peduli-hero.webp" target="_blank" rel="noopener noreferrer" title="Open full size">
-          <span class="d-shot-media">
-            <img src="/assets/work/peduli-hero.webp" alt="peduli-bersama role selection screen" loading="lazy" decoding="async" />
-          </span>
-        </a>
-        <figcaption>Entry: resident or coordinator, with different views of the same request. <a class="d-shot-open" href="/assets/work/peduli-hero.webp" target="_blank" rel="noopener noreferrer">Open full size</a></figcaption>
-      </figure>
+      </figure></div>
     <div class="d-actions"><a class="d-action" href="https://peduli-bersama-iota.vercel.app" target="_blank" rel="noopener noreferrer">Open the live site<span class="d-arrow" aria-hidden="true">↗</span></a><a class="d-action d-action-quiet" href="https://github.com/alfar1zi/peduli-bersama" target="_blank" rel="noopener noreferrer">View source<span class="d-arrow" aria-hidden="true">↗</span></a></div>
   </article>
-  <nav class="d-next"><a href="/work/scada-3d">Next: Site Topology →</a></nav>
+  <nav class="d-next"><a href="/work/scada-3d">Next: Plant Operations →</a></nav>
 </main><script>sessionStorage.setItem("porto:returning", "1");</script></body>
 </html>

@@ -374,18 +374,49 @@ em, .serif { font-family: "Libre Baskerville", Georgia, serif; font-style: itali
 .d-shot figcaption { margin-top: 10px; font-size: 15px; color: var(--muted-2); }
 .d-shot-open { color: var(--fg-2); text-decoration: underline; text-decoration-color: var(--deco); text-underline-offset: 3px; margin-left: 4px; }
 .d-shot-open:hover { color: var(--fg); text-decoration-color: var(--fg-2); }
-/* a phone screenshot shown at full column width would be a pixel-doubled blur */
-.d-shot-narrow img { width: auto; max-width: min(100%, 300px); }
-.d-shot-device { display: block; width: 220px; max-width: 100%; }
-.d-device-shell {
-  display: block; position: relative; background: #1c1d20; border-radius: 34px;
-  padding: 7px; border: 1px solid rgba(255,255,255,.16);
-  box-shadow: inset 0 0 0 1px rgba(255,255,255,.08);
+.d-phone-gallery { display: grid; gap: 24px 16px; margin-top: 32px; }
+.d-phone-gallery .d-shot { margin-top: 0; min-width: 0; }
+.d-shot-phone .d-shot-link { border-radius: 16px; }
+.d-phone-stage {
+  display: grid;
+  place-items: center;
+  padding: 16px 12px;
+  border-radius: 16px;
+  background: radial-gradient(ellipse at 18% 12%, var(--phone-halo, #242629), transparent 74%), #151516;
+  box-shadow: var(--ring);
 }
-.d-device-screen { display: block; border-radius: 28px; overflow: hidden; background: #0d0d0f; }
-.d-device-screen img { display: block; width: 100%; height: auto; border-radius: 28px; box-shadow: none; }
-.d-device-island { position: absolute; top: 13px; left: 50%; transform: translateX(-50%); width: 58px; height: 15px; border-radius: 999px; background: #050505; z-index: 2; pointer-events: none; }
-.d-shot-device .d-shot-open { margin-left: 0; }
+.d-shot-phone:nth-child(even) .d-phone-stage {
+  background: radial-gradient(ellipse at 85% 82%, var(--phone-halo, #242629), transparent 74%), #151516;
+}
+[data-project="adstweaker"] { --phone-halo: #4c2d26; }
+[data-project="link-monitor"] { --phone-halo: #253748; }
+[data-project="scada-3d"] { --phone-halo: #293d32; }
+.d-device-shell {
+  display: block;
+  position: relative;
+  width: min(100%, 292px);
+  padding: 17px 6px 8px;
+  border-radius: 25px;
+  border: 1px solid #67696e;
+  background: #111113;
+  box-shadow: inset 0 0 0 2px #292b2e, 0 8px 20px #0007;
+}
+.d-device-shell::before {
+  content: "";
+  position: absolute;
+  inset: 7px 0 auto;
+  width: 23px;
+  height: 3px;
+  margin-inline: auto;
+  border-radius: 999px;
+  background: #51545a;
+}
+.d-device-screen { display: block; overflow: hidden; border-radius: 14px; aspect-ratio: 390 / 844; }
+.d-device-screen img { border-radius: 0; box-shadow: none; height: 100%; object-fit: cover; object-position: top; }
+@media (min-width: 640px) {
+  .d-phone-gallery:has(> :nth-child(2)) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .d-phone-gallery > :nth-child(even) .d-phone-stage { padding-top: 28px; padding-bottom: 16px; }
+}
 .d-block { margin-top: 40px; }
 .d-block h2 {
   font-size: 17px; font-weight: 500; color: var(--fg); margin-bottom: 8px;
@@ -431,16 +462,14 @@ em, .serif { font-family: "Libre Baskerville", Georgia, serif; font-style: itali
 <main>
   <a class="back" href="/#projects">← All projects</a>
   
-  <article class="d-page">
+  <article class="d-page" data-project="honcho-pi">
     <h1>Honcho PI: Give your coding agent a memory that survives every session.</h1>
     <p class="d-meta"><span>2026</span><span class="d-dot">·</span><span>2 min read</span><span class="d-dot">·</span><span>Python 3.10+, SQLite, FTS5, MCP, stdlib only</span></p>
     <ul class="d-stats"><li><strong>1</strong><span>SQLite file</span></li><li><strong>0</strong><span>dependencies outside stdlib</span></li><li><strong>6</strong><span>record types</span></li></ul>
     
       <figure class="d-shot">
-        <a class="d-shot-link" href="/assets/work/honcho-universe.webp" target="_blank" rel="noopener noreferrer" title="Open full size">
-          <span class="d-shot-media">
-            <img src="/assets/work/honcho-universe.webp" alt="honcho-pi memory universe: typed records orbiting a core, filters by record type" loading="eager" decoding="async" />
-          </span>
+        <a class="d-shot-link" href="/assets/work/honcho-universe.webp" target="_blank" rel="noopener noreferrer">
+          <img src="/assets/work/honcho-universe.webp" alt="honcho-pi memory universe: typed records orbiting a core, filters by record type" loading="eager" decoding="async" />
         </a>
         <figcaption>The memory universe: 73 nodes and 174 edges, grouped by record type. <a class="d-shot-open" href="/assets/work/honcho-universe.webp" target="_blank" rel="noopener noreferrer">Open full size</a></figcaption>
       </figure>
@@ -462,10 +491,8 @@ em, .serif { font-family: "Libre Baskerville", Georgia, serif; font-style: itali
     </section>
     
       <figure class="d-shot">
-        <a class="d-shot-link" href="/assets/work/honcho-dashboard.webp" target="_blank" rel="noopener noreferrer" title="Open full size">
-          <span class="d-shot-media">
-            <img src="/assets/work/honcho-dashboard.webp" alt="honcho-pi dashboard listing stored records" loading="lazy" decoding="async" />
-          </span>
+        <a class="d-shot-link" href="/assets/work/honcho-dashboard.webp" target="_blank" rel="noopener noreferrer">
+          <img src="/assets/work/honcho-dashboard.webp" alt="honcho-pi dashboard listing stored records" loading="lazy" decoding="async" />
         </a>
         <figcaption>The dashboard, reading the same SQLite file. <a class="d-shot-open" href="/assets/work/honcho-dashboard.webp" target="_blank" rel="noopener noreferrer">Open full size</a></figcaption>
       </figure>

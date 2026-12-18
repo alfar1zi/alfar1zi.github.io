@@ -4,16 +4,16 @@
   <link>https://alfar1zi.github.io</link>
   <description>Systems engineering and client projects by Alfarizi.</description>
     <item>
-      <title>Site Topology: See which link is degrading before the field calls.</title>
+      <title>Plant Operations: Read a simulated facility in 3D or 2D.</title>
       <link>https://alfar1zi.github.io/work/scada-3d</link>
       <guid>https://alfar1zi.github.io/work/scada-3d</guid>
-      <description>A remote site does not fail all at once. A microwave link starts retransmitting, latency climbs, and the first alarm anyone sees is a phone call from the field. By then the outage has already happened.</description>
+      <description>An alarm list can tell an operator which asset needs attention, but not where it sits in the plant. This SCADA demo puts equipment in context without making the map the only way to read the system.</description>
     </item>
     <item>
       <title>Site Monitoring: See which field links are healthy before the field calls.</title>
       <link>https://alfar1zi.github.io/work/link-monitor</link>
       <guid>https://alfar1zi.github.io/work/link-monitor</guid>
-      <description>Remote mine sites run on a mix of microwave and wireless links. When one degrades, the first anyone hears about it is a phone call from the field, long after the outage started.</description>
+      <description>When a radio link at a remote site degrades, teams need to know which path is affected before they can isolate the issue.</description>
     </item>
     <item>
       <title>Solar Monitoring: One clear view of every solar site, device and alarm.</title>
@@ -52,10 +52,10 @@
       <description>Most searches for a distant object show a pretty sky image. This one asks the harder question: at what brightness does the data stop being able to answer, and can anyone reproduce that number?</description>
     </item>
     <item>
-      <title>AdsTweaker: One product brief, three ready-to-use ad assets.</title>
+      <title>AdsTweaker: Start an ad campaign from one product brief.</title>
       <link>https://alfar1zi.github.io/work/adstweaker</link>
       <guid>https://alfar1zi.github.io/work/adstweaker</guid>
-      <description>A generative-content challenge asked for an AI tool that could make something worth sharing. The idea was sound; the delivery was not, and that became the lesson.</description>
+      <description>A single product brief often has to cover copy, visuals and video. AdsTweaker puts the three workflows in one Studio so the brief does not have to be rewritten for each format.</description>
     </item>
     <item>
       <title>Aman Merantau: A clear first answer for people moving abroad.</title>
