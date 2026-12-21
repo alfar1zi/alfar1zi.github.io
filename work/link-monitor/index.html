@@ -73,6 +73,15 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
+#ascii-bg {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+  display: block;
+}
 main {
   position: relative;
   z-index: 1;
@@ -459,6 +468,7 @@ em, .serif { font-family: "Libre Baskerville", Georgia, serif; font-style: itali
 </style>
 </head>
 <body>
+<canvas id="ascii-bg" aria-hidden="true"></canvas>
 <main>
   <a class="back" href="/#projects">← All projects</a>
   
@@ -511,5 +521,5 @@ em, .serif { font-family: "Libre Baskerville", Georgia, serif; font-style: itali
     <div class="d-actions"><a class="d-action" href="https://demo.linkmonitor.103-175-219-115.sslip.io/" target="_blank" rel="noopener noreferrer">Open the live site<span class="d-arrow" aria-hidden="true">↗</span></a></div>
   </article>
   <nav class="d-next"><a href="/work/energy-nms">Next: Solar Monitoring →</a></nav>
-</main><script>sessionStorage.setItem("porto:returning", "1");</script></body>
+</main><script>sessionStorage.setItem("porto:returning", "1");</script><script type="module" src="/assets/ascii-bg.js"></script></body>
 </html>
