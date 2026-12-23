@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Dijkstra&#39;s Algorithm for Route Planning | Alfarizi</title>
+<meta name="description" content="Route planning is a shortest-path problem on a weighted graph: locations become nodes, roads become edges and travel distance or time becomes the edge weight. This paper explains Dijkstra&#39;s algorithm for graphs with non-negative weights, applies it to a six-node road network and reconstructs the resulting route. In the worked example, the shortest path from A to F is A -&#62; C -&#62; B -&#62; D -&#62; E -&#62; F with total cost 13. The paper then compares the simple array-scan implementation with an adjacency list and min-heap, making explicit how the choice of data structure changes time complexity from O(V^2) to O((V + E) log V)." />
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+<link rel="canonical" href="https://alfar1zi.github.io/writing/dijkstra-route-planning/" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="Alfarizi" />
+<meta property="og:title" content="Dijkstra&#39;s Algorithm for Route Planning | Alfarizi" />
+<meta property="og:description" content="Route planning is a shortest-path problem on a weighted graph: locations become nodes, roads become edges and travel distance or time becomes the edge weight. This paper explains Dijkstra&#39;s algorithm for graphs with non-negative weights, applies it to a six-node road network and reconstructs the resulting route. In the worked example, the shortest path from A to F is A -&#62; C -&#62; B -&#62; D -&#62; E -&#62; F with total cost 13. The paper then compares the simple array-scan implementation with an adjacency list and min-heap, making explicit how the choice of data structure changes time complexity from O(V^2) to O((V + E) log V)." />
+<meta property="og:url" content="https://alfar1zi.github.io/writing/dijkstra-route-planning/" />
+<meta property="og:image" content="https://alfar1zi.github.io/assets/writing/dijkstra-graph.webp" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Dijkstra&#39;s Algorithm for Route Planning | Alfarizi" />
+<meta name="twitter:description" content="Route planning is a shortest-path problem on a weighted graph: locations become nodes, roads become edges and travel distance or time becomes the edge weight. This paper explains Dijkstra&#39;s algorithm for graphs with non-negative weights, applies it to a six-node road network and reconstructs the resulting route. In the worked example, the shortest path from A to F is A -&#62; C -&#62; B -&#62; D -&#62; E -&#62; F with total cost 13. The paper then compares the simple array-scan implementation with an adjacency list and min-heap, making explicit how the choice of data structure changes time complexity from O(V^2) to O((V + E) log V)." />
+<meta name="twitter:image" content="https://alfar1zi.github.io/assets/writing/dijkstra-graph.webp" />
+<meta name="google-site-verification" content="WsX_jc4Hv5jsyyKtZRNQ62b48Eq3gFLLp37L3-DXGfw" />
+<meta name="theme-color" content="#101010" />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📓</text></svg>" />
+<link rel="alternate" type="application/rss+xml" href="/rss.xml" title="Alfarizi projects" />
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"ScholarlyArticle","name":"A Simple Implementation and Evaluation of Dijkstra's Algorithm for Route Planning","headline":"Dijkstra's Algorithm for Route Planning","description":"Route planning is a shortest-path problem on a weighted graph: locations become nodes, roads become edges and travel distance or time becomes the edge weight. This paper explains Dijkstra's algorithm for graphs with non-negative weights, applies it to a six-node road network and reconstructs the resulting route. In the worked example, the shortest path from A to F is A -> C -> B -> D -> E -> F with total cost 13. The paper then compares the simple array-scan implementation with an adjacency list and min-heap, making explicit how the choice of data structure changes time complexity from O(V^2) to O((V + E) log V).","datePublished":"2026-02","inLanguage":"en","url":"https://alfar1zi.github.io/writing/dijkstra-route-planning/","mainEntityOfPage":"https://alfar1zi.github.io/writing/dijkstra-route-planning/","author":[{"@type":"Person","name":"Muhammad Alfin Mulya"},{"@type":"Person","name":"Fadhlurrahman Alfarisi"},{"@type":"Person","name":"Abyel Alexander Junevo Mahulete"}],"isPartOf":{"@type":"CreativeWork","name":"Information Search and Analysis Skill"},"keywords":"Dijkstra's algorithm, route planning, shortest path, weighted graph, priority queue","encoding":{"@type":"MediaObject","contentUrl":"https://alfar1zi.github.io/assets/papers/dijkstra-route-planning.pdf","encodingFormat":"application/pdf"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://alfar1zi.github.io"},{"@type":"ListItem","position":2,"name":"Writing","item":"https://alfar1zi.github.io/#writing"},{"@type":"ListItem","position":3,"name":"Dijkstra's Algorithm for Route Planning","item":"https://alfar1zi.github.io/writing/dijkstra-route-planning/"}]}]</script>
+<style>
+
+@font-face {
+  font-family: "Inter";
+  src: url("/assets/fonts/InterVariable-s.p.2hmruded7m9td.woff2") format("woff2");
+  font-display: swap; font-weight: 400 700; font-style: normal;
+}
+@font-face {
+  font-family: "Heldane";
+  src: url("/assets/fonts/heldane_text_regular-s.p.16hlhiysl73sk.woff2") format("woff2");
+  font-display: swap; font-weight: 400; font-style: normal;
+}
+@font-face {
+  font-family: "Libre Baskerville";
+  src: url("/assets/fonts/LibreBaskerville_Italic-s.p.3ywvbli0m6-oi.woff2") format("woff2");
+  font-display: swap; font-weight: 400; font-style: italic;
+}
+@font-face {
+  font-family: "Berkeley Mono";
+  src: url("/assets/fonts/BerkeleyMono_Regular-s.p.1iebewghis4j9.woff2") format("woff2");
+  font-display: swap; font-weight: 400; font-style: normal;
+}
+:root {
+  color-scheme: dark;
+  --bg: #101010;        /* gray-background */
+  --fg: #eee;          /* gray-1200 */
+  --fg-2: #b5b5b5;     /* gray-1100 */
+  --muted: #7b7b7b;    /* gray-1000 */
+  --muted-2: #8c8c8c;  /* filter labels, 5.66:1 on --bg */
+  --deco: #3a3a3a;     /* gray-600 */
+  --thumb-bg: #0b0b0b; /* preview-bg */
+  --ring: 0 0 0 1px #ffffff14;  /* shadow-custom */
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-text-size-adjust: 100%; }
+/* Match the 130% browser zoom the site is meant to be read at. It reflows
+   rather than scaling a bitmap, so type and spacing stay crisp. */
+@media (min-width: 768px) {
+  html { zoom: 1.3; }
+}
+body {
+  position: relative;
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  font-feature-settings: "ss03";
+  font-size: 18px;
+  background-color: var(--bg);
+  color: var(--fg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#ascii-bg {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+  display: block;
+}
+main {
+  position: relative;
+  z-index: 1;
+  max-width: 692px;           /* 644px content + 24px gutters */
+  margin: 0 auto;
+  padding: 40px 24px 64px;
+  font-size: 18px;            /* jakub body: 18px */
+  line-height: 1.625;         /* 29.25px */
+}
+a { color: inherit; text-decoration: none; }
+a:focus-visible { outline: 2px solid var(--fg); outline-offset: 3px; border-radius: 4px; }
+
+.back {
+  display: inline-block;
+  margin-bottom: 12px;
+  color: var(--fg-2);
+  font-size: 15px;
+}
+.back:hover { color: var(--fg); }
+
+/* Header: Alfar / Software Engineer  (mb-4 gap-x-2 font-medium) */
+header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 8px;
+  font-weight: 500;
+  font-size: 24px;
+  line-height: 33px;
+  letter-spacing: -.6px;
+  margin-bottom: 4px;
+}
+header h1 { font-weight: 500; color: var(--fg); font-size: inherit; }
+header .sep { color: var(--deco); }
+header p { color: var(--fg-2); font-weight: 450; }
+.intro { font-size: 24px; line-height: 33px; letter-spacing: -.6px; }
+.intro + .intro { margin-top: 0; }
+
+/* Intro */
+.intro {
+  color: var(--fg-2);
+  text-wrap: pretty;
+}
+.intro a {
+  font-weight: 450;
+  color: var(--fg);
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 3px;
+  white-space: nowrap;
+  transition: color .2s ease-out, text-decoration-color .2s ease-out;
+}
+.intro a:hover { text-decoration-color: var(--fg-2); }
+.intro .ico {
+  display: inline-block;
+  width: 16px; height: 16px;
+  margin-right: 4px;
+  vertical-align: -2px;
+  color: var(--fg-2);
+}
+.intro .ico svg { display: block; width: 100%; height: 100%; }
+.intro .ico { overflow: hidden; }
+.intro .ico-lg { width: 22px; height: 22px; vertical-align: -4px; }
+.intro + .intro { margin-top: 1.25em; }
+
+/* Ask dialog (agent panel) */
+dialog.ask {
+  margin: auto;
+  width: min(560px, calc(100vw - 32px));
+  border: 1px solid var(--deco);
+  border-radius: 16px;
+  background: var(--bg);
+  color: var(--fg);
+  padding: 20px;
+  box-shadow: 0 24px 64px rgba(0,0,0,.5);
+}
+dialog.ask::backdrop { background: rgba(0,0,0,.6); }
+.ask-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+.ask-head h3 { font-size: inherit; font-weight: 500; }
+.ask-head button {
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  cursor: pointer;
+  padding: 4px;
+}
+.ask-head button:hover { color: var(--fg); }
+.ask-log {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-height: 120px;
+  max-height: 320px;
+  overflow-y: auto;
+  color: var(--fg-2);
+  font-size: 15px;
+}
+.ask-log .you { color: var(--fg); font-weight: 450; }
+.ask-form {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+.ask-form input {
+  flex: 1;
+  border: 1px solid var(--deco);
+  border-radius: 8px;
+  background: var(--thumb-bg);
+  color: var(--fg);
+  font: inherit;
+  font-size: 15px;
+  padding: 8px 12px;
+}
+.ask-form input:focus { outline: 2px solid var(--fg); outline-offset: 1px; }
+.ask-form input::placeholder { color: var(--muted); }
+
+/* Sections: mt-16, sm:mt-32, gap-3 */
+section {
+  margin-top: 96px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+section h2 { font-weight: 450; color: var(--fg); font-size: 18px; line-height: 29.25px; }
+section ul { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+
+/* Projects: text-only category switcher. Radios, so exactly one category is
+   always shown and the first one is the default. No JavaScript. */
+.proj-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 20px;
+  color: var(--muted-2);
+}
+.proj-filter label { cursor: pointer; }
+.proj-filter input {
+  position: absolute;
+  width: 1px; height: 1px;
+  margin: -1px; padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.proj-filter label span {
+  display: inline-block;
+  padding-block: 2px;
+  transition: color .2s ease-out;
+}
+.proj-filter label:hover span { color: var(--fg-2); }
+.proj-filter input:checked + span { color: var(--fg); font-weight: 450; }
+.proj-filter input:focus-visible + span { outline: 2px solid var(--fg); outline-offset: 1px; }
+@supports not (selector(:has(*))) {
+  .proj-filter { display: none; }
+}
+
+/* Rows: -mx-2 flex items-center rounded-2xl p-2 */
+.row, .row-static {
+  display: flex;
+  align-items: center;
+  margin-inline: -8px;
+  padding: 8px;
+  border-radius: 16px;
+}
+.row-inner {
+  display: flex;
+  align-items: flex-start;   /* items-start, thumb top-aligned */
+  gap: 16px;                 /* gap-4 */
+  min-width: 0;
+}
+.row-text { display: flex; flex-direction: column; gap: 4px; min-width: 0; text-wrap: pretty; }
+.row-title { font-family: "Inter", system-ui, sans-serif; font-weight: 450; color: var(--fg); }
+.row-sub { color: var(--fg-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* Chevron: w-0 scale-75 opacity-0 → group-hover slide in */
+.chev-wrap {
+  display: inline-flex;
+  width: 0;
+  align-items: center;
+  vertical-align: -0.2em;
+  color: var(--muted);
+  opacity: 0;
+  transform: translateX(-2px) scale(.75);
+  transition: opacity .2s ease-out, transform .2s ease-out;
+}
+.chev { width: 18px; height: 18px; margin-left: 2px; }
+.row:hover .chev-wrap, .row:focus-visible .chev-wrap {
+  opacity: 1;
+  transform: translateX(0) scale(1);
+}
+.row-static { cursor: default; }
+
+/* Thumbnail: frame p-[3px] + inner h-12 w-10 (48×40) */
+.thumb-wrap {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.thumb-frame {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  background: var(--bg);
+  padding: 3px;
+  box-shadow: var(--ring);
+}
+.thumb {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 48px;
+  flex-shrink: 0;
+  overflow: hidden;
+  border-radius: 5px;
+  background: var(--thumb-bg);
+  box-shadow: var(--ring);
+  color: var(--fg);
+}
+.thumb svg { width: 24px; height: 24px; }
+
+/* Skeleton bars (writing rows) */
+.skel {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 4px;
+  width: 100%;
+  height: 100%;
+  padding: 4px;
+}
+.skel-bar { display: block; height: 3px; border-radius: 9999px; background: #252525; }
+.skel-bar.w1 { width: 12px; margin-top: 2px; }
+.skel-bar.w2 { width: 20px; margin-top: 4px; }
+.skel-bar.w3 { width: 16px; }
+
+/* Links */
+.links-list { display: flex; flex-direction: column; gap: 4px; }
+.links-list a { color: var(--fg-2); transition: color .2s ease-out; align-self: flex-start; }
+.links-list a:hover { color: var(--fg); text-decoration: underline; text-underline-offset: 3px; }
+.links-list .k { color: var(--muted); margin-right: 8px; }
+em, .serif { font-family: "Libre Baskerville", Georgia, serif; font-style: italic; }
+.mono { font-family: "Berkeley Mono", ui-monospace, monospace; }
+
+/* Footer: copyright left, handwritten signature right (jakub.kr pattern) */
+.sign {
+  margin-top: 64px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  color: var(--muted);
+}
+.sign-copy { font-size: 15px; }
+.sign-mark {
+  width: 150px;
+  height: auto;
+  aspect-ratio: 679 / 368;
+  flex-shrink: 0;
+  display: block;
+  color: var(--muted);
+  overflow: visible;
+}
+
+@media (min-width: 640px) {
+  main { padding: 56px 24px 64px; }
+  section { margin-top: 75px; }
+  .sign { margin-top: 128px; }
+}
+
+.p-page { color: var(--fg-2); margin-top: 8px; font-family: "Inter", system-ui, sans-serif; }
+.p-kicker { font-size: 14px; line-height: 1.5; color: var(--muted-2); }
+.p-dot { margin-inline: 8px; color: var(--deco); }
+.p-title { margin-top: 10px; font-size: 25px; font-weight: 500; line-height: 1.28; letter-spacing: -.02em; color: var(--fg); text-wrap: pretty; }
+.p-authors { margin-top: 16px; font-size: 16px; line-height: 1.55; color: var(--fg); }
+.p-affil { margin-top: 4px; font-size: 14px; line-height: 1.5; color: var(--muted-2); }
+.p-meta { margin-top: 10px; font-size: 14px; line-height: 1.5; color: var(--muted-2); }
+.p-actions { display: flex; flex-wrap: wrap; gap: 20px; margin-top: 20px; }
+.p-actions-bottom { margin-top: 32px; }
+.p-action { display: inline-flex; align-items: center; gap: 6px; font-weight: 450; color: var(--fg); text-decoration: underline; text-decoration-color: var(--deco); text-underline-offset: 3px; }
+.p-action:hover { text-decoration-color: var(--fg-2); }
+.p-arrow { font-size: 13px; color: var(--muted-2); }
+.p-abstract { margin-top: 32px; padding: 20px 22px; border-radius: 12px; background: #161616; box-shadow: var(--ring); }
+.p-abstract h2 { margin-bottom: 8px; font-size: 15px; font-weight: 500; line-height: 1.4; color: var(--fg); }
+.p-abstract p { font-size: 16px; line-height: 1.6; color: var(--fg-2); }
+.p-keywords { margin-top: 12px !important; font-size: 14px !important; line-height: 1.5 !important; color: var(--muted-2) !important; }
+.p-label { font-weight: 500; color: var(--fg-2); }
+.p-section { display: block; margin-top: 40px; }
+.p-section h2 { margin-bottom: 10px; font-size: 19px; font-weight: 500; line-height: 1.4; color: var(--fg); letter-spacing: -.01em; text-wrap: pretty; }
+.p-section p { margin-top: 12px; font-size: 17px; line-height: 1.62; }
+.p-section p:first-of-type { margin-top: 0; }
+.p-list { list-style: none; display: flex; flex-direction: column; gap: 9px; margin: 14px 0 0; padding: 0; }
+.p-list li { display: flex; gap: 12px; align-items: flex-start; font-size: 17px; line-height: 1.58; }
+.p-list li::before { content: ""; flex: 0 0 6px; width: 6px; height: 6px; margin-top: 10px; border-radius: 50%; background: var(--muted); }
+.p-list li > span { min-width: 0; overflow-wrap: break-word; }
+.p-figure { margin: 28px 0 0; }
+.p-figure-link { display: block; }
+.p-figure img { display: block; width: 100%; height: auto; max-width: 100%; border-radius: 8px; background: #f4f4f4; box-shadow: var(--ring); }
+.p-figure figcaption { margin-top: 10px; font-size: 14px; line-height: 1.55; color: var(--muted-2); }
+.p-table-block { margin-top: 28px; }
+.p-table-caption { margin: 0 0 10px; font-size: 14px; line-height: 1.55; color: var(--muted-2); }
+.p-table-scroll { overflow-x: auto; max-width: 100%; border-radius: 10px; background: #141414; box-shadow: var(--ring); }
+.p-table-scroll:focus-visible { outline: 2px solid var(--fg); outline-offset: 2px; }
+.p-table { width: 100%; min-width: 560px; border-collapse: collapse; font-size: 14px; line-height: 1.5; }
+.p-table th, .p-table td { padding: 10px 12px; text-align: left; vertical-align: top; border-bottom: 1px solid #272727; }
+.p-table th { color: var(--fg); font-weight: 500; white-space: nowrap; }
+.p-table td { color: var(--fg-2); }
+.p-table tbody tr:last-child td { border-bottom: 0; }
+.p-table th:first-child, .p-table td:first-child { padding-left: 16px; }
+.p-table th:last-child, .p-table td:last-child { padding-right: 16px; }
+.p-refs { display: block; margin-top: 48px; padding-top: 22px; border-top: 1px solid var(--deco); }
+.p-refs h2 { margin-bottom: 12px; font-size: 19px; font-weight: 500; line-height: 1.4; color: var(--fg); }
+.p-refs ol { margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 8px; }
+.p-refs li { font-size: 14px; line-height: 1.55; color: var(--muted-2); overflow-wrap: anywhere; }
+.p-refs li::marker { color: var(--muted); }
+.p-next { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--deco); font-size: 16px; }
+.p-next a { color: var(--fg-2); text-decoration: underline; text-decoration-color: var(--deco); text-underline-offset: 3px; }
+.p-next a:hover { color: var(--fg); text-decoration-color: var(--fg-2); }
+
+@media (min-width: 640px) {
+  .p-title { font-size: 30px; }
+  .p-section p, .p-list li { font-size: 18px; }
+}
+
+</style>
+</head>
+<body>
+<canvas id="ascii-bg" aria-hidden="true"></canvas>
+<main>
+  <a class="back" href="/#writing">← Writing</a>
+  
+  <article class="p-page" data-paper="dijkstra-route-planning">
+    <p class="p-kicker">Course paper <span class="p-dot">·</span> Information Search and Analysis Skill <span class="p-dot">·</span> 2ISA1</p>
+    <h1 class="p-title">A Simple Implementation and Evaluation of Dijkstra&#39;s Algorithm for Route Planning</h1>
+    <p class="p-authors">Muhammad Alfin Mulya, Fadhlurrahman Alfarisi, Abyel Alexander Junevo Mahulete</p>
+    <p class="p-affil">Continuing Education Program for Computing and Information Technology, Faculty of Engineering, Universitas Indonesia</p>
+    <p class="p-meta"><span>February 2026</span><span class="p-dot">·</span><span>22 pages</span><span class="p-dot">·</span><span>PDF edition</span></p>
+    <div class="p-actions">
+      <a class="p-action" href="/assets/papers/dijkstra-route-planning.pdf" target="_blank" rel="noopener noreferrer">Read the PDF<span class="p-arrow" aria-hidden="true">↗</span></a>
+    </div>
+
+    <div class="p-abstract">
+      <h2>Abstract</h2>
+      <p>Route planning is a shortest-path problem on a weighted graph: locations become nodes, roads become edges and travel distance or time becomes the edge weight. This paper explains Dijkstra&#39;s algorithm for graphs with non-negative weights, applies it to a six-node road network and reconstructs the resulting route. In the worked example, the shortest path from A to F is A -&gt; C -&gt; B -&gt; D -&gt; E -&gt; F with total cost 13. The paper then compares the simple array-scan implementation with an adjacency list and min-heap, making explicit how the choice of data structure changes time complexity from O(V^2) to O((V + E) log V).</p>
+      <p class="p-keywords"><span class="p-label">Keywords:</span> Dijkstra&#39;s algorithm, route planning, shortest path, weighted graph, priority queue</p>
+    </div>
+
+    
+    <section class="p-section">
+      <h2>1. Route planning as a graph problem</h2>
+      <p>A road map can be simplified into a weighted graph. Each node represents a location, each edge represents a road segment and each weight represents the cost of traversing that segment, such as distance in kilometres or travel time in minutes. The goal is to find a path from a start node to a destination with the smallest total weight. Fewer edges does not guarantee a cheaper route: a direct road may cost more than several shorter roads combined.</p>
+      <figure class="p-figure">
+        <a class="p-figure-link" href="/assets/writing/dijkstra-graph.webp" target="_blank" rel="noopener noreferrer">
+          <img src="/assets/writing/dijkstra-graph.webp" alt="Weighted graph with six nodes labelled A to F and edges marked with travel costs" loading="lazy" decoding="async" />
+        </a>
+        <figcaption><span class="p-label">Figure 3.1.</span> Graph A to F used in the worked example. Nodes are locations and edge labels are travel costs.</figcaption>
+      </figure><p>For Dijkstra&#39;s algorithm the critical condition is not whether weights represent distance, time or generalized cost, but that every weight is non-negative. When weights can be negative, a node whose distance was already considered final can later be improved through another route, which breaks the algorithm&#39;s correctness argument. Real road distance and travel time naturally satisfy the non-negative assumption.</p>
+    </section>
+    <section class="p-section">
+      <h2>2. The algorithm loop</h2>
+      <p>Dijkstra&#39;s algorithm keeps three arrays: dist[] stores the best known distance from the start to each node, visited[] records whether a node is finalised and prev[] stores the predecessor that produced the best known distance. Initialization sets dist[start] = 0 and every other distance to infinity. Each iteration selects the unvisited node with the smallest dist value, marks it visited and relaxes its neighbours by testing dist[current] + weight(current, neighbour).</p><ul class="p-list"><li><span>Select the closest unvisited node and lock its distance.</span></li><li><span>For each neighbour, compute a candidate distance through the selected node.</span></li><li><span>If the candidate is smaller, update dist[neighbour] and prev[neighbour].</span></li><li><span>Stop when the destination is finalised or no reachable unvisited node remains.</span></li></ul><p>Once a node is the smallest unvisited node under non-negative weights, its distance cannot be improved later. That property is what allows the algorithm to lock nodes one by one and still return an optimal path. Reconstructing the route starts at the destination and follows prev[] backward to the start, then reverses the sequence.</p>
+    </section>
+    <section class="p-section">
+      <h2>3. Worked result and complexity</h2>
+      <p>The iteration log for the six-node graph shows the algorithm selecting nodes in increasing distance order. Node D is first discovered at cost 10 through C and later improved to 8 through B. After F is reached, tracing the predecessor chain yields A -&gt; C -&gt; B -&gt; D -&gt; E -&gt; F with total cost 13.</p>
+      <div class="p-table-block">
+        <p class="p-table-caption"><span class="p-label">Table 1.</span> Implementation choices and their time complexity (summary of Section 2.4).</p>
+        <div class="p-table-scroll" tabindex="0" role="region" aria-label="Table 1 Implementation choices and their time complexity (summary of Section 2.4).">
+          <table class="p-table">
+            <thead><tr><th scope="col">Graph representation</th><th scope="col">Selection method</th><th scope="col">Typical time</th><th scope="col">Best fit</th></tr></thead>
+            <tbody><tr><td>Adjacency matrix</td><td>Scan all V nodes for the minimum</td><td>O(V^2)</td><td>Small graphs and step-by-step explanation</td></tr><tr><td>Adjacency list + min-heap</td><td>Extract minimum from a priority queue</td><td>O((V + E) log V)</td><td>Large sparse road networks</td></tr></tbody>
+          </table>
+        </div>
+      </div><p>The logic is identical in both implementations, but performance is not. A real road network is sparse: the number of roads E is much smaller than V^2. An adjacency list stores only existing edges, and a min-heap avoids scanning every node on every iteration. For a small teaching example the simple scan is easier to inspect; for a larger route planner the heap implementation is the practical baseline.</p>
+    </section>
+    <section class="p-section">
+      <h2>4. Correctness conditions and limits</h2>
+      <p>Dijkstra&#39;s optimality guarantee depends on non-negative edge weights. If negative weights are possible, Bellman-Ford is the safer choice. If the goal is faster search on a large map, a heuristic algorithm such as A* may explore fewer nodes. The model in this paper also assumes static weights; real traffic changes over time and would require re-running the search or using dynamic edge costs.</p>
+    </section>
+    <section class="p-section">
+      <h2>5. Conclusion</h2>
+      <p>The paper treats route planning as a shortest-path problem and shows how Dijkstra builds a route systematically through selection and relaxation. Maintaining dist[] and prev[] produces both a distance value and a usable path. Dijkstra is a strong baseline for small and medium graphs with non-negative weights, and it makes the cost of choosing a data structure visible rather than hiding it behind a library call.</p>
+    </section>
+
+    <section class="p-refs">
+      <h2>References</h2>
+      <ol><li>Dijkstra, E. W. (1959). A note on two problems in connection with graphs. Numerische Mathematik, 1, 269-271.</li><li>Cormen, T. H., Leiserson, C. E., Rivest, R. L., and Stein, C. (2022). Introduction to Algorithms (4th ed.). MIT Press.</li><li>Sedgewick, R., and Wayne, K. (2011). Algorithms (4th ed.). Addison-Wesley.</li><li>Diestel, R. (2017). Graph Theory (5th ed.). Springer.</li><li>Korte, B., and Vygen, J. (2018). Combinatorial Optimization: Theory and Algorithms (6th ed.). Springer.</li></ol>
+    </section>
+
+    <div class="p-actions p-actions-bottom">
+      <a class="p-action" href="/assets/papers/dijkstra-route-planning.pdf" target="_blank" rel="noopener noreferrer">Read the full paper (PDF)<span class="p-arrow" aria-hidden="true">↗</span></a>
+    </div>
+  </article>
+  <nav class="p-next"><a href="/writing/fdd-uob-core-banking">Next paper: Feature-Driven Development for UOB Core Banking →</a></nav>
+</main><script type="module" src="/assets/ascii-bg.js"></script></body>
+</html>

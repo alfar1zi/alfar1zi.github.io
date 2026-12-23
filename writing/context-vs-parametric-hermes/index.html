@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Context Engineering vs. Parametric Learning | Alfarizi</title>
+<meta name="description" content="AI agents are often described as self-learning, but the phrase can hide two different mechanisms. Parametric learning changes a model&#39;s weights through training; context engineering leaves the weights frozen and changes the external record the model reads. This paper audits Nous Research&#39;s Hermes Agent against that distinction. Every documented memory component, including MEMORY.md, the skills library and Curator, FTS5 session search and Honcho, writes to or reads from external text or a database. The paper supports the architectural finding with a manual reconstruction of the same effect, two independent benchmarks and a review of the recurring token cost. Its conclusion is precise rather than dismissive: Hermes Agent is a well-engineered self-updating external memory agent, not a self-learning model." />
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+<link rel="canonical" href="https://alfar1zi.github.io/writing/context-vs-parametric-hermes/" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="Alfarizi" />
+<meta property="og:title" content="Context Engineering vs. Parametric Learning | Alfarizi" />
+<meta property="og:description" content="AI agents are often described as self-learning, but the phrase can hide two different mechanisms. Parametric learning changes a model&#39;s weights through training; context engineering leaves the weights frozen and changes the external record the model reads. This paper audits Nous Research&#39;s Hermes Agent against that distinction. Every documented memory component, including MEMORY.md, the skills library and Curator, FTS5 session search and Honcho, writes to or reads from external text or a database. The paper supports the architectural finding with a manual reconstruction of the same effect, two independent benchmarks and a review of the recurring token cost. Its conclusion is precise rather than dismissive: Hermes Agent is a well-engineered self-updating external memory agent, not a self-learning model." />
+<meta property="og:url" content="https://alfar1zi.github.io/writing/context-vs-parametric-hermes/" />
+<meta property="og:image" content="https://alfar1zi.github.io/assets/writing/hermes-pathways.webp" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Context Engineering vs. Parametric Learning | Alfarizi" />
+<meta name="twitter:description" content="AI agents are often described as self-learning, but the phrase can hide two different mechanisms. Parametric learning changes a model&#39;s weights through training; context engineering leaves the weights frozen and changes the external record the model reads. This paper audits Nous Research&#39;s Hermes Agent against that distinction. Every documented memory component, including MEMORY.md, the skills library and Curator, FTS5 session search and Honcho, writes to or reads from external text or a database. The paper supports the architectural finding with a manual reconstruction of the same effect, two independent benchmarks and a review of the recurring token cost. Its conclusion is precise rather than dismissive: Hermes Agent is a well-engineered self-updating external memory agent, not a self-learning model." />
+<meta name="twitter:image" content="https://alfar1zi.github.io/assets/writing/hermes-pathways.webp" />
+<meta name="google-site-verification" content="WsX_jc4Hv5jsyyKtZRNQ62b48Eq3gFLLp37L3-DXGfw" />
+<meta name="theme-color" content="#101010" />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📓</text></svg>" />
+<link rel="alternate" type="application/rss+xml" href="/rss.xml" title="Alfarizi projects" />
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"ScholarlyArticle","name":"Context Engineering vs. Parametric Learning: A Technical Audit of Self-Improvement Claims in Nous Research's Hermes Agent Architecture","headline":"Context Engineering vs. Parametric Learning","description":"AI agents are often described as self-learning, but the phrase can hide two different mechanisms. Parametric learning changes a model's weights through training; context engineering leaves the weights frozen and changes the external record the model reads. This paper audits Nous Research's Hermes Agent against that distinction. Every documented memory component, including MEMORY.md, the skills library and Curator, FTS5 session search and Honcho, writes to or reads from external text or a database. The paper supports the architectural finding with a manual reconstruction of the same effect, two independent benchmarks and a review of the recurring token cost. Its conclusion is precise rather than dismissive: Hermes Agent is a well-engineered self-updating external memory agent, not a self-learning model.","datePublished":"2026-08","inLanguage":"en","url":"https://alfar1zi.github.io/writing/context-vs-parametric-hermes/","mainEntityOfPage":"https://alfar1zi.github.io/writing/context-vs-parametric-hermes/","author":[{"@type":"Person","name":"Fadhlurrahman Alfarisi"},{"@type":"Person","name":"Abyel Alexander Junevo Mahulete"}],"isPartOf":{"@type":"CreativeWork","name":"Information Search and Analysis Skill"},"keywords":"LLM agents, parametric learning, context engineering, agent memory, Hermes Agent","encoding":{"@type":"MediaObject","contentUrl":"https://alfar1zi.github.io/assets/papers/context-vs-parametric-hermes.pdf","encodingFormat":"application/pdf"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://alfar1zi.github.io"},{"@type":"ListItem","position":2,"name":"Writing","item":"https://alfar1zi.github.io/#writing"},{"@type":"ListItem","position":3,"name":"Context Engineering vs. Parametric Learning","item":"https://alfar1zi.github.io/writing/context-vs-parametric-hermes/"}]}]</script>
+<style>
+
+@font-face {
+  font-family: "Inter";
+  src: url("/assets/fonts/InterVariable-s.p.2hmruded7m9td.woff2") format("woff2");
+  font-display: swap; font-weight: 400 700; font-style: normal;
+}
+@font-face {
+  font-family: "Heldane";
+  src: url("/assets/fonts/heldane_text_regular-s.p.16hlhiysl73sk.woff2") format("woff2");
+  font-display: swap; font-weight: 400; font-style: normal;
+}
+@font-face {
+  font-family: "Libre Baskerville";
+  src: url("/assets/fonts/LibreBaskerville_Italic-s.p.3ywvbli0m6-oi.woff2") format("woff2");
+  font-display: swap; font-weight: 400; font-style: italic;
+}
+@font-face {
+  font-family: "Berkeley Mono";
+  src: url("/assets/fonts/BerkeleyMono_Regular-s.p.1iebewghis4j9.woff2") format("woff2");
+  font-display: swap; font-weight: 400; font-style: normal;
+}
+:root {
+  color-scheme: dark;
+  --bg: #101010;        /* gray-background */
+  --fg: #eee;          /* gray-1200 */
+  --fg-2: #b5b5b5;     /* gray-1100 */
+  --muted: #7b7b7b;    /* gray-1000 */
+  --muted-2: #8c8c8c;  /* filter labels, 5.66:1 on --bg */
+  --deco: #3a3a3a;     /* gray-600 */
+  --thumb-bg: #0b0b0b; /* preview-bg */
+  --ring: 0 0 0 1px #ffffff14;  /* shadow-custom */
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-text-size-adjust: 100%; }
+/* Match the 130% browser zoom the site is meant to be read at. It reflows
+   rather than scaling a bitmap, so type and spacing stay crisp. */
+@media (min-width: 768px) {
+  html { zoom: 1.3; }
+}
+body {
+  position: relative;
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  font-feature-settings: "ss03";
+  font-size: 18px;
+  background-color: var(--bg);
+  color: var(--fg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#ascii-bg {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+  display: block;
+}
+main {
+  position: relative;
+  z-index: 1;
+  max-width: 692px;           /* 644px content + 24px gutters */
+  margin: 0 auto;
+  padding: 40px 24px 64px;
+  font-size: 18px;            /* jakub body: 18px */
+  line-height: 1.625;         /* 29.25px */
+}
+a { color: inherit; text-decoration: none; }
+a:focus-visible { outline: 2px solid var(--fg); outline-offset: 3px; border-radius: 4px; }
+
+.back {
+  display: inline-block;
+  margin-bottom: 12px;
+  color: var(--fg-2);
+  font-size: 15px;
+}
+.back:hover { color: var(--fg); }
+
+/* Header: Alfar / Software Engineer  (mb-4 gap-x-2 font-medium) */
+header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 8px;
+  font-weight: 500;
+  font-size: 24px;
+  line-height: 33px;
+  letter-spacing: -.6px;
+  margin-bottom: 4px;
+}
+header h1 { font-weight: 500; color: var(--fg); font-size: inherit; }
+header .sep { color: var(--deco); }
+header p { color: var(--fg-2); font-weight: 450; }
+.intro { font-size: 24px; line-height: 33px; letter-spacing: -.6px; }
+.intro + .intro { margin-top: 0; }
+
+/* Intro */
+.intro {
+  color: var(--fg-2);
+  text-wrap: pretty;
+}
+.intro a {
+  font-weight: 450;
+  color: var(--fg);
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 3px;
+  white-space: nowrap;
+  transition: color .2s ease-out, text-decoration-color .2s ease-out;
+}
+.intro a:hover { text-decoration-color: var(--fg-2); }
+.intro .ico {
+  display: inline-block;
+  width: 16px; height: 16px;
+  margin-right: 4px;
+  vertical-align: -2px;
+  color: var(--fg-2);
+}
+.intro .ico svg { display: block; width: 100%; height: 100%; }
+.intro .ico { overflow: hidden; }
+.intro .ico-lg { width: 22px; height: 22px; vertical-align: -4px; }
+.intro + .intro { margin-top: 1.25em; }
+
+/* Ask dialog (agent panel) */
+dialog.ask {
+  margin: auto;
+  width: min(560px, calc(100vw - 32px));
+  border: 1px solid var(--deco);
+  border-radius: 16px;
+  background: var(--bg);
+  color: var(--fg);
+  padding: 20px;
+  box-shadow: 0 24px 64px rgba(0,0,0,.5);
+}
+dialog.ask::backdrop { background: rgba(0,0,0,.6); }
+.ask-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+.ask-head h3 { font-size: inherit; font-weight: 500; }
+.ask-head button {
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  cursor: pointer;
+  padding: 4px;
+}
+.ask-head button:hover { color: var(--fg); }
+.ask-log {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-height: 120px;
+  max-height: 320px;
+  overflow-y: auto;
+  color: var(--fg-2);
+  font-size: 15px;
+}
+.ask-log .you { color: var(--fg); font-weight: 450; }
+.ask-form {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+.ask-form input {
+  flex: 1;
+  border: 1px solid var(--deco);
+  border-radius: 8px;
+  background: var(--thumb-bg);
+  color: var(--fg);
+  font: inherit;
+  font-size: 15px;
+  padding: 8px 12px;
+}
+.ask-form input:focus { outline: 2px solid var(--fg); outline-offset: 1px; }
+.ask-form input::placeholder { color: var(--muted); }
+
+/* Sections: mt-16, sm:mt-32, gap-3 */
+section {
+  margin-top: 96px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+section h2 { font-weight: 450; color: var(--fg); font-size: 18px; line-height: 29.25px; }
+section ul { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+
+/* Projects: text-only category switcher. Radios, so exactly one category is
+   always shown and the first one is the default. No JavaScript. */
+.proj-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 20px;
+  color: var(--muted-2);
+}
+.proj-filter label { cursor: pointer; }
+.proj-filter input {
+  position: absolute;
+  width: 1px; height: 1px;
+  margin: -1px; padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.proj-filter label span {
+  display: inline-block;
+  padding-block: 2px;
+  transition: color .2s ease-out;
+}
+.proj-filter label:hover span { color: var(--fg-2); }
+.proj-filter input:checked + span { color: var(--fg); font-weight: 450; }
+.proj-filter input:focus-visible + span { outline: 2px solid var(--fg); outline-offset: 1px; }
+@supports not (selector(:has(*))) {
+  .proj-filter { display: none; }
+}
+
+/* Rows: -mx-2 flex items-center rounded-2xl p-2 */
+.row, .row-static {
+  display: flex;
+  align-items: center;
+  margin-inline: -8px;
+  padding: 8px;
+  border-radius: 16px;
+}
+.row-inner {
+  display: flex;
+  align-items: flex-start;   /* items-start, thumb top-aligned */
+  gap: 16px;                 /* gap-4 */
+  min-width: 0;
+}
+.row-text { display: flex; flex-direction: column; gap: 4px; min-width: 0; text-wrap: pretty; }
+.row-title { font-family: "Inter", system-ui, sans-serif; font-weight: 450; color: var(--fg); }
+.row-sub { color: var(--fg-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* Chevron: w-0 scale-75 opacity-0 → group-hover slide in */
+.chev-wrap {
+  display: inline-flex;
+  width: 0;
+  align-items: center;
+  vertical-align: -0.2em;
+  color: var(--muted);
+  opacity: 0;
+  transform: translateX(-2px) scale(.75);
+  transition: opacity .2s ease-out, transform .2s ease-out;
+}
+.chev { width: 18px; height: 18px; margin-left: 2px; }
+.row:hover .chev-wrap, .row:focus-visible .chev-wrap {
+  opacity: 1;
+  transform: translateX(0) scale(1);
+}
+.row-static { cursor: default; }
+
+/* Thumbnail: frame p-[3px] + inner h-12 w-10 (48×40) */
+.thumb-wrap {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.thumb-frame {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  background: var(--bg);
+  padding: 3px;
+  box-shadow: var(--ring);
+}
+.thumb {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 48px;
+  flex-shrink: 0;
+  overflow: hidden;
+  border-radius: 5px;
+  background: var(--thumb-bg);
+  box-shadow: var(--ring);
+  color: var(--fg);
+}
+.thumb svg { width: 24px; height: 24px; }
+
+/* Skeleton bars (writing rows) */
+.skel {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 4px;
+  width: 100%;
+  height: 100%;
+  padding: 4px;
+}
+.skel-bar { display: block; height: 3px; border-radius: 9999px; background: #252525; }
+.skel-bar.w1 { width: 12px; margin-top: 2px; }
+.skel-bar.w2 { width: 20px; margin-top: 4px; }
+.skel-bar.w3 { width: 16px; }
+
+/* Links */
+.links-list { display: flex; flex-direction: column; gap: 4px; }
+.links-list a { color: var(--fg-2); transition: color .2s ease-out; align-self: flex-start; }
+.links-list a:hover { color: var(--fg); text-decoration: underline; text-underline-offset: 3px; }
+.links-list .k { color: var(--muted); margin-right: 8px; }
+em, .serif { font-family: "Libre Baskerville", Georgia, serif; font-style: italic; }
+.mono { font-family: "Berkeley Mono", ui-monospace, monospace; }
+
+/* Footer: copyright left, handwritten signature right (jakub.kr pattern) */
+.sign {
+  margin-top: 64px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  color: var(--muted);
+}
+.sign-copy { font-size: 15px; }
+.sign-mark {
+  width: 150px;
+  height: auto;
+  aspect-ratio: 679 / 368;
+  flex-shrink: 0;
+  display: block;
+  color: var(--muted);
+  overflow: visible;
+}
+
+@media (min-width: 640px) {
+  main { padding: 56px 24px 64px; }
+  section { margin-top: 75px; }
+  .sign { margin-top: 128px; }
+}
+
+.p-page { color: var(--fg-2); margin-top: 8px; font-family: "Inter", system-ui, sans-serif; }
+.p-kicker { font-size: 14px; line-height: 1.5; color: var(--muted-2); }
+.p-dot { margin-inline: 8px; color: var(--deco); }
+.p-title { margin-top: 10px; font-size: 25px; font-weight: 500; line-height: 1.28; letter-spacing: -.02em; color: var(--fg); text-wrap: pretty; }
+.p-authors { margin-top: 16px; font-size: 16px; line-height: 1.55; color: var(--fg); }
+.p-affil { margin-top: 4px; font-size: 14px; line-height: 1.5; color: var(--muted-2); }
+.p-meta { margin-top: 10px; font-size: 14px; line-height: 1.5; color: var(--muted-2); }
+.p-actions { display: flex; flex-wrap: wrap; gap: 20px; margin-top: 20px; }
+.p-actions-bottom { margin-top: 32px; }
+.p-action { display: inline-flex; align-items: center; gap: 6px; font-weight: 450; color: var(--fg); text-decoration: underline; text-decoration-color: var(--deco); text-underline-offset: 3px; }
+.p-action:hover { text-decoration-color: var(--fg-2); }
+.p-arrow { font-size: 13px; color: var(--muted-2); }
+.p-abstract { margin-top: 32px; padding: 20px 22px; border-radius: 12px; background: #161616; box-shadow: var(--ring); }
+.p-abstract h2 { margin-bottom: 8px; font-size: 15px; font-weight: 500; line-height: 1.4; color: var(--fg); }
+.p-abstract p { font-size: 16px; line-height: 1.6; color: var(--fg-2); }
+.p-keywords { margin-top: 12px !important; font-size: 14px !important; line-height: 1.5 !important; color: var(--muted-2) !important; }
+.p-label { font-weight: 500; color: var(--fg-2); }
+.p-section { display: block; margin-top: 40px; }
+.p-section h2 { margin-bottom: 10px; font-size: 19px; font-weight: 500; line-height: 1.4; color: var(--fg); letter-spacing: -.01em; text-wrap: pretty; }
+.p-section p { margin-top: 12px; font-size: 17px; line-height: 1.62; }
+.p-section p:first-of-type { margin-top: 0; }
+.p-list { list-style: none; display: flex; flex-direction: column; gap: 9px; margin: 14px 0 0; padding: 0; }
+.p-list li { display: flex; gap: 12px; align-items: flex-start; font-size: 17px; line-height: 1.58; }
+.p-list li::before { content: ""; flex: 0 0 6px; width: 6px; height: 6px; margin-top: 10px; border-radius: 50%; background: var(--muted); }
+.p-list li > span { min-width: 0; overflow-wrap: break-word; }
+.p-figure { margin: 28px 0 0; }
+.p-figure-link { display: block; }
+.p-figure img { display: block; width: 100%; height: auto; max-width: 100%; border-radius: 8px; background: #f4f4f4; box-shadow: var(--ring); }
+.p-figure figcaption { margin-top: 10px; font-size: 14px; line-height: 1.55; color: var(--muted-2); }
+.p-table-block { margin-top: 28px; }
+.p-table-caption { margin: 0 0 10px; font-size: 14px; line-height: 1.55; color: var(--muted-2); }
+.p-table-scroll { overflow-x: auto; max-width: 100%; border-radius: 10px; background: #141414; box-shadow: var(--ring); }
+.p-table-scroll:focus-visible { outline: 2px solid var(--fg); outline-offset: 2px; }
+.p-table { width: 100%; min-width: 560px; border-collapse: collapse; font-size: 14px; line-height: 1.5; }
+.p-table th, .p-table td { padding: 10px 12px; text-align: left; vertical-align: top; border-bottom: 1px solid #272727; }
+.p-table th { color: var(--fg); font-weight: 500; white-space: nowrap; }
+.p-table td { color: var(--fg-2); }
+.p-table tbody tr:last-child td { border-bottom: 0; }
+.p-table th:first-child, .p-table td:first-child { padding-left: 16px; }
+.p-table th:last-child, .p-table td:last-child { padding-right: 16px; }
+.p-refs { display: block; margin-top: 48px; padding-top: 22px; border-top: 1px solid var(--deco); }
+.p-refs h2 { margin-bottom: 12px; font-size: 19px; font-weight: 500; line-height: 1.4; color: var(--fg); }
+.p-refs ol { margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 8px; }
+.p-refs li { font-size: 14px; line-height: 1.55; color: var(--muted-2); overflow-wrap: anywhere; }
+.p-refs li::marker { color: var(--muted); }
+.p-next { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--deco); font-size: 16px; }
+.p-next a { color: var(--fg-2); text-decoration: underline; text-decoration-color: var(--deco); text-underline-offset: 3px; }
+.p-next a:hover { color: var(--fg); text-decoration-color: var(--fg-2); }
+
+@media (min-width: 640px) {
+  .p-title { font-size: 30px; }
+  .p-section p, .p-list li { font-size: 18px; }
+}
+
+</style>
+</head>
+<body>
+<canvas id="ascii-bg" aria-hidden="true"></canvas>
+<main>
+  <a class="back" href="/#writing">← Writing</a>
+  
+  <article class="p-page" data-paper="context-vs-parametric-hermes">
+    <p class="p-kicker">Course paper <span class="p-dot">·</span> Information Search and Analysis Skill <span class="p-dot">·</span> 3ISA1</p>
+    <h1 class="p-title">Context Engineering vs. Parametric Learning: A Technical Audit of Self-Improvement Claims in Nous Research&#39;s Hermes Agent Architecture</h1>
+    <p class="p-authors">Fadhlurrahman Alfarisi, Abyel Alexander Junevo Mahulete</p>
+    <p class="p-affil">Continuing Education Program for Computing and Information Technology, Faculty of Engineering, Universitas Indonesia</p>
+    <p class="p-meta"><span>August 2026</span><span class="p-dot">·</span><span>28 pages</span><span class="p-dot">·</span><span>PDF edition</span></p>
+    <div class="p-actions">
+      <a class="p-action" href="/assets/papers/context-vs-parametric-hermes.pdf" target="_blank" rel="noopener noreferrer">Read the PDF<span class="p-arrow" aria-hidden="true">↗</span></a>
+    </div>
+
+    <div class="p-abstract">
+      <h2>Abstract</h2>
+      <p>AI agents are often described as self-learning, but the phrase can hide two different mechanisms. Parametric learning changes a model&#39;s weights through training; context engineering leaves the weights frozen and changes the external record the model reads. This paper audits Nous Research&#39;s Hermes Agent against that distinction. Every documented memory component, including MEMORY.md, the skills library and Curator, FTS5 session search and Honcho, writes to or reads from external text or a database. The paper supports the architectural finding with a manual reconstruction of the same effect, two independent benchmarks and a review of the recurring token cost. Its conclusion is precise rather than dismissive: Hermes Agent is a well-engineered self-updating external memory agent, not a self-learning model.</p>
+      <p class="p-keywords"><span class="p-label">Keywords:</span> LLM agents, parametric learning, context engineering, agent memory, Hermes Agent</p>
+    </div>
+
+    
+    <section class="p-section">
+      <h2>1. The question behind the claim</h2>
+      <p>In machine learning, learning has a narrow technical meaning: a measurable change inside a model&#39;s parameters, usually called weights or theta, produced by a training process such as fine-tuning or reinforcement learning. Software has a much older way to appear to improve. It can keep written notes, read them again later, and behave differently without changing the program at all.</p><p>Hermes Agent, built by Nous Research, is publicly described with phrases such as self-improving, closed learning loop and gets smarter the longer it runs. That makes it a useful case study: the claims are specific enough to test against the documented architecture. The question is not whether the product is useful. The question is whether the word learning describes a change in the model or a change in the context around it.</p>
+    </section>
+    <section class="p-section">
+      <h2>2. Two pathways of adaptation</h2>
+      <p>Path A is parametric learning. A training step computes a loss, backpropagates gradients and nudges the weights inside the model file. The capability persists after the original notes are gone, and it can generalize from examples to a rule it has never seen. Path B is context or memory engineering. The model weights stay frozen. The system writes an outcome to a file, database or prompt, and retrieves it later. The capability disappears if the external record is unavailable.</p>
+      <figure class="p-figure">
+        <a class="p-figure-link" href="/assets/writing/hermes-pathways.webp" target="_blank" rel="noopener noreferrer">
+          <img src="/assets/writing/hermes-pathways.webp" alt="Diagram comparing parametric update, where model weights change, with context and memory, where an external record changes and weights stay frozen" loading="lazy" decoding="async" />
+        </a>
+        <figcaption><span class="p-label">Figure 2.1.</span> Two pathways of AI adaptation. Path A changes the model&#39;s weights. Path B leaves the weights frozen and grows an external record.</figcaption>
+      </figure>
+    </section>
+    <section class="p-section">
+      <h2>3. Auditing the Hermes Agent architecture</h2>
+      <p>The audit breaks Hermes Agent&#39;s memory system into four documented components. Core Memory is a bounded markdown file read back at the start of a session. Skills and the Curator create, edit, merge, archive and restore markdown procedure files. FTS5 is SQLite&#39;s full-text index over past sessions; a model call summarizes matches before they enter the prompt. Honcho generates a text representation of the user and the conversation and inserts it into the next system prompt.</p>
+      <figure class="p-figure">
+        <a class="p-figure-link" href="/assets/writing/hermes-architecture.webp" target="_blank" rel="noopener noreferrer">
+          <img src="/assets/writing/hermes-architecture.webp" alt="Architecture diagram of Hermes Agent memory showing Core Memory, Skills and Curator, FTS5 Session Search and Honcho writing external records" loading="lazy" decoding="async" />
+        </a>
+        <figcaption><span class="p-label">Figure 3.2.</span> Hermes Agent memory architecture. Four components store and retrieve records outside the frozen model.</figcaption>
+      </figure><p>None of the four components performs a forward pass, a loss calculation, a backward pass or a weight update. A user can replace the underlying language model, for example by switching provider or choosing a local model, and the accumulated learning remains because it never lived in the model&#39;s weights.</p>
+      <div class="p-table-block">
+        <p class="p-table-caption"><span class="p-label">Table 3.1.</span> Hermes Agent memory components classified by theta and C.</p>
+        <div class="p-table-scroll" tabindex="0" role="region" aria-label="Table 3.1 Hermes Agent memory components classified by theta and C.">
+          <table class="p-table">
+            <thead><tr><th scope="col">Component</th><th scope="col">Mechanism</th><th scope="col">Changes theta?</th><th scope="col">Changes C?</th></tr></thead>
+            <tbody><tr><td>Core Memory</td><td>Bounded MEMORY.md file with declarative facts, read back each session</td><td>No</td><td>Yes</td></tr><tr><td>Skills + Curator</td><td>Markdown procedures written after complex tasks; merged, archived or patched by the Curator</td><td>No</td><td>Yes</td></tr><tr><td>FTS5 Session Search</td><td>SQLite full-text index over past sessions; results summarised and injected</td><td>No</td><td>Yes</td></tr><tr><td>Honcho</td><td>Per-turn dialectic text generated about the user, inserted into the system prompt</td><td>No</td><td>Yes</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+    <section class="p-section">
+      <h2>4. What the measured evidence shows</h2>
+      <p>Three consequences follow from putting capability in context. First, there is a generalisation ceiling. A skill refined inside one professional role can stop transferring to another. In the 2026 AFTER benchmark, a document-extraction skill gained 11.7 points for a project-manager role and 6.2 points for a data-scientist role, but the same evolved skill fell 4.8 to 7.5 points below baseline when moved to a different role.</p>
+      <figure class="p-figure">
+        <a class="p-figure-link" href="/assets/writing/hermes-transfer.webp" target="_blank" rel="noopener noreferrer">
+          <img src="/assets/writing/hermes-transfer.webp" alt="Bar chart comparing within-role skill improvement with negative cross-role transfer in the AFTER benchmark" loading="lazy" decoding="async" />
+        </a>
+        <figcaption><span class="p-label">Figure 3.3.</span> Skill performance: within-role gain versus cross-role transfer. The same skill can help where it was refined and hurt when moved to another role.</figcaption>
+      </figure><p>Second, the capability is portable text rather than a private model capability. MUSE-Autoskill generated skill files independently and copied them into Hermes Agent&#39;s skill folder without retraining the model. Accuracy on a shared 75-task set rose from 37.24 percent with no skills, to 48.02 percent with human-written skills, to 51.90 percent with the externally generated skills. A capability that can be copied between agents as markdown is not stored in the receiving model&#39;s weights.</p>
+      <figure class="p-figure">
+        <a class="p-figure-link" href="/assets/writing/hermes-portable.webp" target="_blank" rel="noopener noreferrer">
+          <img src="/assets/writing/hermes-portable.webp" alt="Bar chart showing accuracy on a 75-task set rising from no skills to human-written and externally generated skills" loading="lazy" decoding="async" />
+        </a>
+        <figcaption><span class="p-label">Figure 3.4.</span> Hermes Agent accuracy using skills authored by another agent on the same 75-task set.</figcaption>
+      </figure><p>Third, context has a recurring cost. Parametric knowledge is paid for during training and reused at inference. Stored context must be re-read every turn. Honcho assembles text for every prompt, and FTS5 recall adds a language-model call to summarise search results. Both costs grow as the stored memory grows.</p>
+    </section>
+    <section class="p-section">
+      <h2>5. What genuine self-improvement would require</h2>
+      <p>To move from path B to path A, an agent would need a self-distillation stage. It could collect recurring, well-verified patterns from its skill library, reformat them as training pairs and run a parameter-efficient fine-tuning pass such as LoRA. The useful knowledge would then live in a new checkpoint and the original notes could be pruned. That requires periodic training cost and a data-curation pipeline, which is why products tend to default to the cheaper context pathway.</p>
+    </section>
+    <section class="p-section">
+      <h2>6. Conclusion</h2>
+      <p>Hermes Agent is a careful implementation of context engineering. Its memory is external, inspectable and useful. The problem is the word self-learning when it is used in the strict machine-learning sense. A more accurate description is a self-updating external memory agent, or a context-augmented agent. The distinction matters because the two pathways have different costs, guarantees and safety consequences, especially when the same question is asked of embodied systems that act in the physical world.</p>
+    </section>
+
+    <section class="p-refs">
+      <h2>References</h2>
+      <ol><li>Belikova, J., Parchiev, R., Egorov, E., Davydenko, G., Gusev, G., Savchenko, A., and Makarenko, M. (2026). Managing Procedural Memory in LLM Agents: Control, Adaptation, and Evaluation. arXiv:2606.23127.</li><li>Lin, H., Li, P., Song, J., Jiang, F., and Zhang, T. (2026). MUSE-Autoskill: Self-Evolving Agents via Skill Creation, Memory, Management, and Evaluation. arXiv:2605.27366.</li><li>Hu, E. J., Shen, Y., Wallis, P., Allen-Zhu, Z., Li, Y., Wang, S., Wang, L., and Chen, W. (2022). LoRA: Low-Rank Adaptation of Large Language Models. ICLR.</li><li>Nous Research. (2026). Hermes Agent Documentation. https://hermes-agent.nousresearch.com/docs/</li><li>NVIDIA. (2026). Hermes Unlocks Self-Improving AI Agents, Powered by NVIDIA RTX PCs and DGX Spark. NVIDIA Blog.</li><li>Ouyang, L., Wu, J., Jiang, X., et al. (2022). Training Language Models to Follow Instructions with Human Feedback. Advances in Neural Information Processing Systems, 35.</li></ol>
+    </section>
+
+    <div class="p-actions p-actions-bottom">
+      <a class="p-action" href="/assets/papers/context-vs-parametric-hermes.pdf" target="_blank" rel="noopener noreferrer">Read the full paper (PDF)<span class="p-arrow" aria-hidden="true">↗</span></a>
+    </div>
+  </article>
+  <nav class="p-next"><a href="/writing/dijkstra-route-planning">Next paper: Dijkstra&#39;s Algorithm for Route Planning →</a></nav>
+</main><script type="module" src="/assets/ascii-bg.js"></script></body>
+</html>

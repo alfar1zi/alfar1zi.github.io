@@ -34,7 +34,7 @@
       <description>An agent asked to rebuild a page works from a screenshot and a guess. It cannot see the real spacing, the design tokens, the motion, or what the network was doing, so the result drifts.</description>
     </item>
     <item>
-      <title>Honcho PI: Give your coding agent a memory that survives every session.</title>
+      <title>Honcho Pi: Give your coding agent a memory that survives every session.</title>
       <link>https://alfar1zi.github.io/work/honcho-pi</link>
       <guid>https://alfar1zi.github.io/work/honcho-pi</guid>
       <description>A coding agent forgets everything between sessions. The same mistake gets corrected twice, and a decision made last week is invisible today. Hosted memory adds a server, an API key and an embedding bill to fix it.</description>
@@ -46,21 +46,21 @@
       <description>A mobile robot has to steer from noisy sensors. When its camera drops out mid-turn, a controller can keep acting on an estimate that is already stale. This project measures which parts of the perception loop hold up and which do not.</description>
     </item>
     <item>
-      <title>GH Bootcamp: A one-page academy site built together across three branches.</title>
-      <link>https://alfar1zi.github.io/work/gh-bootcamp</link>
-      <guid>https://alfar1zi.github.io/work/gh-bootcamp</guid>
-      <description>The final assignment of the Komandro Git and GitHub bootcamp: four people had to ship one page together, which is a Git problem before it is a design problem.</description>
+      <title>AttendEase: A face-recognition attendance system with a CodeIgniter 4 web app.</title>
+      <link>https://alfar1zi.github.io/work/attendease</link>
+      <guid>https://alfar1zi.github.io/work/attendease</guid>
+      <description>A class attendance check is slow when a lecturer calls names, and a shared spreadsheet does not prove who was present. AttendEase connects a live camera to a web dashboard so attendance is recorded when a face matches a student&#39;s stored embedding.</description>
     </item>
     <item>
-      <title>Ecluna: A Planet X search that reports its own detection limit, with proof.</title>
-      <link>https://alfar1zi.github.io/work/ecluna</link>
-      <guid>https://alfar1zi.github.io/work/ecluna</guid>
-      <description>Most searches for a distant object show a pretty sky image. This one asks the harder question: at what brightness does the data stop being able to answer, and can anyone reproduce that number?</description>
+      <title>Indoor Safety: A state-based Arduino alert system for heat, darkness and noise.</title>
+      <link>https://alfar1zi.github.io/work/indoor-safety</link>
+      <guid>https://alfar1zi.github.io/work/indoor-safety</guid>
+      <description>A single-sensor alarm cannot tell a warm room from an emergency. If temperature, light and sound are read separately, the system cannot decide which danger takes priority. Indoor Safety turns three sensors into three explicit states and one coherent response.</description>
     </item>
     <item>
-      <title>AdsTweaker: Start an ad campaign from one product brief.</title>
-      <link>https://alfar1zi.github.io/work/adstweaker</link>
-      <guid>https://alfar1zi.github.io/work/adstweaker</guid>
-      <description>A single product brief often has to cover copy, visuals and video. AdsTweaker puts the three workflows in one Studio so the brief does not have to be rewritten for each format.</description>
+      <title>Offshore Network: An IoT network for an offshore platform, designed and simulated end to end.</title>
+      <link>https://alfar1zi.github.io/work/offshore-network</link>
+      <guid>https://alfar1zi.github.io/work/offshore-network</guid>
+      <description>An offshore platform has one uplink and many devices spread across control, drilling, living and helipad zones. A flat network makes an operator phone indistinguishable from a smoke detector. Offshore Network separates each zone, routes between them and controls what reaches the central IoT server.</description>
     </item>
 </channel></rss>
