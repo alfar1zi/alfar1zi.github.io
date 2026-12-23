@@ -40,6 +40,12 @@
       <description>A coding agent forgets everything between sessions. The same mistake gets corrected twice, and a decision made last week is invisible today. Hosted memory adds a server, an API key and an embedding bill to fix it.</description>
     </item>
     <item>
+      <title>Perception Rover: A small robot that avoids walls, follows a target by sight and measures camera dropout.</title>
+      <link>https://alfar1zi.github.io/work/epuck-perception</link>
+      <guid>https://alfar1zi.github.io/work/epuck-perception</guid>
+      <description>A mobile robot has to steer from noisy sensors. When its camera drops out mid-turn, a controller can keep acting on an estimate that is already stale. This project measures which parts of the perception loop hold up and which do not.</description>
+    </item>
+    <item>
       <title>GH Bootcamp: A one-page academy site built together across three branches.</title>
       <link>https://alfar1zi.github.io/work/gh-bootcamp</link>
       <guid>https://alfar1zi.github.io/work/gh-bootcamp</guid>
@@ -56,11 +62,5 @@
       <link>https://alfar1zi.github.io/work/adstweaker</link>
       <guid>https://alfar1zi.github.io/work/adstweaker</guid>
       <description>A single product brief often has to cover copy, visuals and video. AdsTweaker puts the three workflows in one Studio so the brief does not have to be rewritten for each format.</description>
-    </item>
-    <item>
-      <title>Aman Merantau: A clear first answer for people moving abroad.</title>
-      <link>https://alfar1zi.github.io/work/amanmerantau</link>
-      <guid>https://alfar1zi.github.io/work/amanmerantau</guid>
-      <description>A competition brief around migration support. The prototype answered questions in plain language, but stopped at a chat box instead of becoming a tool someone could actually use.</description>
     </item>
 </channel></rss>

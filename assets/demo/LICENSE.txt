@@ -1,9 +1,12 @@
 ASSET LICENSES
 
-All 3D assets in this directory are released under CC0 1.0 Universal
+The legacy third-party assets listed below are released under CC0 1.0 Universal
 (public domain dedication): https://creativecommons.org/publicdomain/zero/1.0/
-No attribution is required. The credits below record provenance.
-All data displayed by the demo is synthetic. No client names appear in these assets.
+The credits below record their provenance.
+
+The remake/ directory contains newly authored Sculta models, not those third-party
+assets. See scripts/scada-models/ in the source repository for visual references
+and reconstruction notes. No manufacturer photographs or logos are embedded.
 
 GRAB3D COZY INDUSTRIAL KIT
 Author: Grab3D (grab3d.com, Germany)
