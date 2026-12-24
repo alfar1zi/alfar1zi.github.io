@@ -444,7 +444,10 @@ em, .serif { font-family: "Libre Baskerville", Georgia, serif; font-style: itali
 .d-equations { display: flex; flex-direction: column; gap: 12px; margin-top: 14px; }
 .d-equation { padding: 16px 18px; border-radius: 10px; background: #151515; box-shadow: var(--ring); }
 .d-eq-label { font-size: 11px; line-height: 1.4; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
-.d-eq-expression { margin-top: 6px; font-family: "Berkeley Mono", ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 14px; line-height: 1.65; color: var(--fg); overflow-wrap: anywhere; white-space: pre-wrap; }
+.d-eq-expression { margin-top: 10px; overflow-x: auto; padding: 4px 0; color: var(--fg); }
+.d-eq-expression math { font-family: "STIX Two Math", "Cambria Math", "Latin Modern Math", math, "DejaVu Serif", "Liberation Serif", Georgia, serif; font-style: normal; font-size: 18px; line-height: 1.6; color: var(--fg); text-align: left; display: block; width: fit-content; }
+.d-eq-expression .m-case-val { text-align: left; padding-right: 1.4em; padding-block: 2px; }
+.d-eq-expression .m-case-cond { text-align: left; padding-block: 2px; }
 .d-eq-note { margin-top: 8px; font-size: 14px; line-height: 1.55; color: var(--muted-2); }
 .d-actions { display: flex; flex-wrap: wrap; gap: 20px; margin-top: 40px; }
 .d-action {
@@ -505,19 +508,19 @@ em, .serif { font-family: "Libre Baskerville", Georgia, serif; font-style: itali
       <p>The firmware is a three-state priority classifier with a fixed scan period. The load calculation comes from the branch currents tabulated in the report.</p>
       <div class="d-equations"><div class="d-equation">
         <div class="d-eq-label">Temperature reading</div>
-        <div class="d-eq-expression">T = (ADC / 1024) * 5 V / (10 mV/°C) = ADC * 0.488°C</div>
-        <div class="d-eq-note">For the LM35 input. The code threshold tempVal &gt; 61 therefore corresponds to about 29.8°C.</div>
+        <div class="d-eq-expression"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>T</mi><mo>=</mo><mfrac><mrow><mi mathvariant="normal">ADC</mi></mrow><mrow><mn>1024</mn></mrow></mfrac><mo>×</mo><mfrac><mrow><mn>5</mn><mspace width="0.26em"/><mtext>V</mtext></mrow><mrow><mn>10</mn><mspace width="0.26em"/><mtext>mV/°C</mtext></mrow></mfrac><mo>=</mo><mn>0.488</mn><mo>·</mo><mi mathvariant="normal">ADC</mi><mspace width="0.26em"/><mtext>°C</mtext></mrow></math></div>
+        <div class="d-eq-note">For the LM35 input. The code threshold tempVal &gt; 61 therefore corresponds to about 29.8 °C.</div>
       </div><div class="d-equation">
         <div class="d-eq-label">State decision</div>
-        <div class="d-eq-expression">S = EMERGENCY if sound = HIGH; WARNING if temp &gt; 61 or light &lt; 300; NORMAL otherwise</div>
+        <div class="d-eq-expression"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>S</mi><mo>=</mo><mrow><mo stretchy="true" symmetric="true" lspace="0" rspace="0.3em">{</mo><mtable class="m-cases"><mtr><mtd class="m-case-val"><mtext>EMERGENCY</mtext></mtd><mtd class="m-case-cond"><mtext>if</mtext><mspace width="0.26em"/><mi mathvariant="normal">sound</mi><mo>=</mo><mtext>HIGH</mtext></mtd></mtr><mtr><mtd class="m-case-val"><mtext>WARNING</mtext></mtd><mtd class="m-case-cond"><mtext>if</mtext><mspace width="0.26em"/><mi mathvariant="normal">temp</mi><mo>&gt;</mo><mn>61</mn><mo>∨</mo><mi mathvariant="normal">light</mi><mo>&lt;</mo><mn>300</mn></mtd></mtr><mtr><mtd class="m-case-val"><mtext>NORMAL</mtext></mtd><mtd class="m-case-cond"><mtext>otherwise</mtext></mtd></mtr></mtable></mrow></mrow></math></div>
         <div class="d-eq-note">This is the exact if / else if / else order in code.ino. Sound has the highest priority.</div>
       </div><div class="d-equation">
         <div class="d-eq-label">Load per state</div>
-        <div class="d-eq-expression">P = V * I_total; R_eq = V / I_total</div>
-        <div class="d-eq-note">At 5 V: NORMAL 14 mA, 0.07 W; WARNING 279 mA, 1.40 W; EMERGENCY 44 mA, 0.22 W. Equivalent loads are 357 ohm, 17.9 ohm and 113.6 ohm.</div>
+        <div class="d-eq-expression"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>P</mi><mo>=</mo><mi>V</mi><mo>·</mo><msub><mi>I</mi><mrow><mi mathvariant="normal">total</mi></mrow></msub><mo>,</mo><mspace width="1.2em"/><msub><mi>R</mi><mrow><mi mathvariant="normal">eq</mi></mrow></msub><mo>=</mo><mfrac><mrow><mi>V</mi></mrow><mrow><msub><mi>I</mi><mrow><mi mathvariant="normal">total</mi></mrow></msub></mrow></mfrac></mrow></math></div>
+        <div class="d-eq-note">At 5 V: NORMAL 14 mA (0.07 W, 357 Ω); WARNING 279 mA (1.40 W, 17.9 Ω); EMERGENCY 44 mA (0.22 W, 113.6 Ω).</div>
       </div><div class="d-equation">
         <div class="d-eq-label">Service bound</div>
-        <div class="d-eq-expression">T_loop &gt;= delay(200 ms) =&gt; f_loop &lt;= 5 Hz</div>
+        <div class="d-eq-expression"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>T</mi><mrow><mi mathvariant="normal">loop</mi></mrow></msub><mo>≥</mo><mn>200</mn><mspace width="0.26em"/><mtext>ms</mtext><mspace width="1.2em"/><mo>⇒</mo><mspace width="1.2em"/><msub><mi>f</mi><mrow><mi mathvariant="normal">loop</mi></mrow></msub><mo>≤</mo><mn>5</mn><mspace width="0.26em"/><mtext>Hz</mtext></mrow></math></div>
         <div class="d-eq-note">The loop reads all inputs, clears outputs, drives the state and waits 200 ms before the next sample. This is a lower bound on response period, not a measured latency.</div>
       </div></div>
     </section>

@@ -392,7 +392,10 @@ em, .serif { font-family: "Libre Baskerville", Georgia, serif; font-style: itali
 .p-figure figcaption { margin-top: 10px; font-size: 14px; line-height: 1.55; color: var(--muted-2); }
 .p-equation { margin-top: 18px; padding: 16px 18px; border-radius: 10px; background: #151515; box-shadow: var(--ring); }
 .p-eq-label { font-size: 11px; line-height: 1.4; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
-.p-eq-expression { margin-top: 6px; font-family: "Berkeley Mono", ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 14px; line-height: 1.65; color: var(--fg); overflow-wrap: anywhere; white-space: pre-wrap; }
+.p-eq-expression { margin-top: 10px; overflow-x: auto; padding: 4px 0; color: var(--fg); }
+.p-eq-expression math { font-family: "STIX Two Math", "Cambria Math", "Latin Modern Math", math, "DejaVu Serif", "Liberation Serif", Georgia, serif; font-style: normal; font-size: 18px; line-height: 1.6; color: var(--fg); text-align: left; display: block; width: fit-content; }
+.p-eq-expression .m-case-val { text-align: left; padding-right: 1.4em; padding-block: 2px; }
+.p-eq-expression .m-case-cond { text-align: left; padding-block: 2px; }
 .p-eq-note { margin-top: 8px; font-size: 14px; line-height: 1.55; color: var(--muted-2); }
 .p-table-block { margin-top: 28px; }
 .p-table-caption { margin: 0 0 10px; font-size: 14px; line-height: 1.55; color: var(--muted-2); }
@@ -487,7 +490,7 @@ em, .serif { font-family: "Libre Baskerville", Georgia, serif; font-style: itali
       </div><p>The project&#39;s definition of done was designed, coded, inspected and promoted. That gave management a verifiable measure. A 100-feature project with 25 promoted features is 25 percent complete; it is not a milestone reported as 80 percent complete for months.</p>
       <div class="p-equation">
         <div class="p-eq-label">Promoted-feature completion</div>
-        <div class="p-eq-expression">P(t) = |{f ∈ F : status(f, t) = promoted}| / |F|</div>
+        <div class="p-eq-expression"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mrow><mo stretchy="false">|</mo><mo stretchy="false">{</mo><mi>f</mi><mo>∈</mo><mi>F</mi><mo>:</mo><mtext>status</mtext><mo stretchy="false">(</mo><mi>f</mi><mo>,</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><mtext>promoted</mtext><mo stretchy="false">}</mo><mo stretchy="false">|</mo></mrow><mrow><mo stretchy="false">|</mo><mi>F</mi><mo stretchy="false">|</mo></mrow></mfrac></mrow></math></div>
         <div class="p-eq-note">For a 100-feature list with 25 promoted features, P = 25 / 100 = 0.25. This counts delivered features, not effort spent or subjective percentage complete.</div>
       </div>
     </section>

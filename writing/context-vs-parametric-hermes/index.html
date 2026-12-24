@@ -392,7 +392,10 @@ em, .serif { font-family: "Libre Baskerville", Georgia, serif; font-style: itali
 .p-figure figcaption { margin-top: 10px; font-size: 14px; line-height: 1.55; color: var(--muted-2); }
 .p-equation { margin-top: 18px; padding: 16px 18px; border-radius: 10px; background: #151515; box-shadow: var(--ring); }
 .p-eq-label { font-size: 11px; line-height: 1.4; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
-.p-eq-expression { margin-top: 6px; font-family: "Berkeley Mono", ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 14px; line-height: 1.65; color: var(--fg); overflow-wrap: anywhere; white-space: pre-wrap; }
+.p-eq-expression { margin-top: 10px; overflow-x: auto; padding: 4px 0; color: var(--fg); }
+.p-eq-expression math { font-family: "STIX Two Math", "Cambria Math", "Latin Modern Math", math, "DejaVu Serif", "Liberation Serif", Georgia, serif; font-style: normal; font-size: 18px; line-height: 1.6; color: var(--fg); text-align: left; display: block; width: fit-content; }
+.p-eq-expression .m-case-val { text-align: left; padding-right: 1.4em; padding-block: 2px; }
+.p-eq-expression .m-case-cond { text-align: left; padding-block: 2px; }
 .p-eq-note { margin-top: 8px; font-size: 14px; line-height: 1.55; color: var(--muted-2); }
 .p-table-block { margin-top: 28px; }
 .p-table-caption { margin: 0 0 10px; font-size: 14px; line-height: 1.55; color: var(--muted-2); }
@@ -452,7 +455,7 @@ em, .serif { font-family: "Libre Baskerville", Georgia, serif; font-style: itali
       <p>Path A is parametric learning. A training step computes a loss, backpropagates gradients and nudges the weights inside the model file. The capability persists after the original notes are gone, and it can generalize from examples to a rule it has never seen. Path B is context or memory engineering. The model weights stay frozen. The system writes an outcome to a file, database or prompt, and retrieves it later. The capability disappears if the external record is unavailable.</p>
       <div class="p-equation">
         <div class="p-eq-label">Parametric update</div>
-        <div class="p-eq-expression">θ_{t+1} = θ_t - η ∇_θ L(θ_t)</div>
+        <div class="p-eq-expression"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>θ</mi><mrow><mi>t</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><msub><mi>θ</mi><mrow><mi>t</mi></mrow></msub><mo>−</mo><mi>η</mi><msub><mo>∇</mo><mrow><mi>θ</mi></mrow></msub><mi>ℒ</mi><mo stretchy="false">(</mo><msub><mi>θ</mi><mrow><mi>t</mi></mrow></msub><mo stretchy="false">)</mo></mrow></math></div>
         <div class="p-eq-note">One training step changes the stored weights θ. The prompt or context C is not part of this file.</div>
       </div>
       <figure class="p-figure">
@@ -467,7 +470,7 @@ em, .serif { font-family: "Libre Baskerville", Georgia, serif; font-style: itali
       <p>The audit breaks Hermes Agent&#39;s memory system into four documented components. Core Memory is a bounded markdown file read back at the start of a session. Skills and the Curator create, edit, merge, archive and restore markdown procedure files. FTS5 is SQLite&#39;s full-text index over past sessions; a model call summarizes matches before they enter the prompt. Honcho generates a text representation of the user and the conversation and inserts it into the next system prompt.</p>
       <div class="p-equation">
         <div class="p-eq-label">Frozen-parameter generation</div>
-        <div class="p-eq-expression">y_t ~ p_θ(· | x_t, C_t);  C_{t+1} = update(C_t, x_t, y_t)</div>
+        <div class="p-eq-expression"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>y</mi><mrow><mi>t</mi></mrow></msub><mo>∼</mo><msub><mi>p</mi><mrow><mi>θ</mi></mrow></msub><mo stretchy="false">(</mo><mo>·</mo><mo stretchy="false">∣</mo><msub><mi>x</mi><mrow><mi>t</mi></mrow></msub><mo>,</mo><msub><mi>C</mi><mrow><mi>t</mi></mrow></msub><mo stretchy="false">)</mo><mo>,</mo><mspace width="1.2em"/><msub><mi>C</mi><mrow><mi>t</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><mtext>update</mtext><mo stretchy="false">(</mo><msub><mi>C</mi><mrow><mi>t</mi></mrow></msub><mo>,</mo><msub><mi>x</mi><mrow><mi>t</mi></mrow></msub><mo>,</mo><msub><mi>y</mi><mrow><mi>t</mi></mrow></msub><mo stretchy="false">)</mo></mrow></math></div>
         <div class="p-eq-note">All four Hermes Agent memory components modify the external record C or read it back. None computes a gradient update to θ.</div>
       </div>
       <figure class="p-figure">
@@ -503,8 +506,8 @@ em, .serif { font-family: "Libre Baskerville", Georgia, serif; font-style: itali
       </figure><p>Third, context has a recurring cost. Parametric knowledge is paid for during training and reused at inference. Stored context must be re-read every turn. Honcho assembles text for every prompt, and FTS5 recall adds a language-model call to summarise search results. Both costs grow as the stored memory grows.</p>
       <div class="p-equation">
         <div class="p-eq-label">Cost model (conceptual)</div>
-        <div class="p-eq-expression">C(N) = C_train + Σ_{t=1}^{N} c_ctx(M_t)</div>
-        <div class="p-eq-note">Parametric learning pays C_train once and reuses θ. Context memory pays c_ctx on every turn while the stored record M_t grows.</div>
+        <div class="p-eq-expression"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>C</mi><mo stretchy="false">(</mo><mi>N</mi><mo stretchy="false">)</mo><mo>=</mo><msub><mi>C</mi><mrow><mi mathvariant="normal">train</mi></mrow></msub><mo>+</mo><munderover><mo>∑</mo><mrow><mi>t</mi><mo>=</mo><mn>1</mn></mrow><mrow><mi>N</mi></mrow></munderover><msub><mi>c</mi><mrow><mi mathvariant="normal">ctx</mi></mrow></msub><mo stretchy="false">(</mo><msub><mi>M</mi><mrow><mi>t</mi></mrow></msub><mo stretchy="false">)</mo></mrow></math></div>
+        <div class="p-eq-note">Parametric learning pays training cost once and reuses θ. Context memory pays per-turn recall cost while the stored record Mₜ grows.</div>
       </div>
     </section>
     <section class="p-section">
@@ -512,7 +515,7 @@ em, .serif { font-family: "Libre Baskerville", Georgia, serif; font-style: itali
       <p>To move from path B to path A, an agent would need a self-distillation stage. It could collect recurring, well-verified patterns from its skill library, reformat them as training pairs and run a parameter-efficient fine-tuning pass such as LoRA. The useful knowledge would then live in a new checkpoint and the original notes could be pruned. That requires periodic training cost and a data-curation pipeline, which is why products tend to default to the cheaper context pathway.</p>
       <div class="p-equation">
         <div class="p-eq-label">Parameter-efficient self-distillation</div>
-        <div class="p-eq-expression">W&#39; = W + (α / r) B A,  rank(B A) = r &lt;&lt; d</div>
+        <div class="p-eq-expression"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>W′</mi><mo>=</mo><mi>W</mi><mo>+</mo><mfrac><mrow><mi>α</mi></mrow><mrow><mi>r</mi></mrow></mfrac><mi>B</mi><mi>A</mi><mo>,</mo><mspace width="1.2em"/><mtext>rank</mtext><mo stretchy="false">(</mo><mi>B</mi><mi>A</mi><mo stretchy="false">)</mo><mo>=</mo><mi>r</mi><mo>≪</mo><mi>d</mi></mrow></math></div>
         <div class="p-eq-note">A bridge to path A would train small matrices A and B on curated skill and session pairs while leaving the base weights W frozen. Hermes Agent does not currently include this step.</div>
       </div><p>The audit also has a boundary. It tests public documentation, published benchmarks and a reproducible manual system, not the private weights or internal evaluation data of Hermes Agent. It establishes where the capability is stored, not the product&#39;s end-to-end accuracy. A stronger test would freeze two identical agent checkpoints, remove the external memory folder from one and compare both on a held-out task set.</p>
     </section>

@@ -444,7 +444,10 @@ em, .serif { font-family: "Libre Baskerville", Georgia, serif; font-style: itali
 .d-equations { display: flex; flex-direction: column; gap: 12px; margin-top: 14px; }
 .d-equation { padding: 16px 18px; border-radius: 10px; background: #151515; box-shadow: var(--ring); }
 .d-eq-label { font-size: 11px; line-height: 1.4; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
-.d-eq-expression { margin-top: 6px; font-family: "Berkeley Mono", ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 14px; line-height: 1.65; color: var(--fg); overflow-wrap: anywhere; white-space: pre-wrap; }
+.d-eq-expression { margin-top: 10px; overflow-x: auto; padding: 4px 0; color: var(--fg); }
+.d-eq-expression math { font-family: "STIX Two Math", "Cambria Math", "Latin Modern Math", math, "DejaVu Serif", "Liberation Serif", Georgia, serif; font-style: normal; font-size: 18px; line-height: 1.6; color: var(--fg); text-align: left; display: block; width: fit-content; }
+.d-eq-expression .m-case-val { text-align: left; padding-right: 1.4em; padding-block: 2px; }
+.d-eq-expression .m-case-cond { text-align: left; padding-block: 2px; }
 .d-eq-note { margin-top: 8px; font-size: 14px; line-height: 1.55; color: var(--muted-2); }
 .d-actions { display: flex; flex-wrap: wrap; gap: 20px; margin-top: 40px; }
 .d-action {
@@ -494,7 +497,7 @@ em, .serif { font-family: "Libre Baskerville", Georgia, serif; font-style: itali
     </section>
     <section class="d-block">
       <h2>What it does</h2>
-      <ul class="d-list"><li><span>Enrollment uses five photos per student. MTCNN detects and aligns each face to 160 by 160 pixels, and InceptionResnetV1 pretrained on VGGFace2 turns it into a 512-number embedding.</span></li><li><span>The five vectors are averaged and L2-normalised into one class template in face_embeddings.json, so one identity has one comparable prototype.</span></li><li><span>The camera loop processes every fifth frame. A live embedding is compared by cosine similarity with every class template; the match is accepted when the best score is 0.70 or above.</span></li><li><span>The Python edge process posts only student_id and status to /api/attendance. CodeIgniter 4 checks the student exists, rejects a same-day duplicate, and writes date, time and HADIR into MySQL.</span></li><li><span>Four web pages cover the workflow: dashboard totals, student CRUD, attendance by date and permission requests. Approving a permission creates or updates that day&#39;s attendance row to IZIN.</span></li></ul>
+      <ul class="d-list"><li><span>Enrollment uses five photos per student. MTCNN detects and aligns each face to 160 by 160 pixels, and InceptionResnetV1 pretrained on VGGFace2 turns it into a 512-number embedding.</span></li><li><span>The five vectors are averaged and L₂-normalised into one class template in face_embeddings.json, so one identity has one comparable prototype.</span></li><li><span>The camera loop processes every fifth frame. A live embedding is compared by cosine similarity with every class template; the match is accepted when the best score is 0.70 or above.</span></li><li><span>The Python edge process posts only student_id and status to /api/attendance. CodeIgniter 4 checks the student exists, rejects a same-day duplicate, and writes date, time and HADIR into MySQL.</span></li><li><span>Four web pages cover the workflow: dashboard totals, student CRUD, attendance by date and permission requests. Approving a permission creates or updates that day&#39;s attendance row to IZIN.</span></li></ul>
     </section>
     <section class="d-block">
       <h2>Role</h2>
@@ -505,19 +508,19 @@ em, .serif { font-family: "Libre Baskerville", Georgia, serif; font-style: itali
       <p>The implementation is a nearest-template cosine classifier with a fixed threshold. These equations follow the code in train_faces.py and app_absensi.py.</p>
       <div class="d-equations"><div class="d-equation">
         <div class="d-eq-label">Embedding</div>
-        <div class="d-eq-expression">e_i = f(x_i) in R^512</div>
+        <div class="d-eq-expression"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>e</mi><mrow><mi>i</mi></mrow></msub><mo>=</mo><mi>f</mi><mo stretchy="false">(</mo><msub><mi>x</mi><mrow><mi>i</mi></mrow></msub><mo stretchy="false">)</mo><mo>∈</mo><msup><mi>ℝ</mi><mrow><mn>512</mn></mrow></msup></mrow></math></div>
         <div class="d-eq-note">MTCNN aligns the face; InceptionResnetV1 produces one 512-dimensional vector per detected face.</div>
       </div><div class="d-equation">
         <div class="d-eq-label">Class template</div>
-        <div class="d-eq-expression">g_s = (sum_{i=1}^{5} e_i) / ||sum_{i=1}^{5} e_i||_2</div>
-        <div class="d-eq-note">The five enrollment embeddings are averaged and L2-normalised once, then stored in face_embeddings.json.</div>
+        <div class="d-eq-expression"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>g</mi><mrow><mi>s</mi></mrow></msub><mo>=</mo><mfrac><mrow><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mrow><mn>5</mn></mrow></munderover><msub><mi>e</mi><mrow><mi>i</mi></mrow></msub></mrow><mrow><mo stretchy="false">‖</mo><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mrow><mn>5</mn></mrow></munderover><msub><mi>e</mi><mrow><mi>i</mi></mrow></msub><msub><mo stretchy="false">‖</mo><mrow><mn>2</mn></mrow></msub></mrow></mfrac></mrow></math></div>
+        <div class="d-eq-note">The five enrollment embeddings are averaged and L₂-normalised once, then stored in face_embeddings.json.</div>
       </div><div class="d-equation">
         <div class="d-eq-label">Decision</div>
-        <div class="d-eq-expression">s(e, g_s) = (e . g_s) / (||e||_2 ||g_s||_2); accept if max_s s(e, g_s) &gt;= 0.70</div>
+        <div class="d-eq-expression"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>s</mi><mo stretchy="false">(</mo><mi>e</mi><mo>,</mo><msub><mi>g</mi><mrow><mi>s</mi></mrow></msub><mo stretchy="false">)</mo><mo>=</mo><mfrac><mrow><mi>e</mi><mo>·</mo><msub><mi>g</mi><mrow><mi>s</mi></mrow></msub></mrow><mrow><mo stretchy="false">‖</mo><mi>e</mi><msub><mo stretchy="false">‖</mo><mrow><mn>2</mn></mrow></msub><mo>·</mo><mo stretchy="false">‖</mo><msub><mi>g</mi><mrow><mi>s</mi></mrow></msub><msub><mo stretchy="false">‖</mo><mrow><mn>2</mn></mrow></msub></mrow></mfrac><mo>,</mo><mspace width="1.2em"/><mtext>accept if</mtext><mspace width="0.26em"/><munder><mo>max</mo><mrow><mi>s</mi></mrow></munder><mi>s</mi><mo stretchy="false">(</mo><mi>e</mi><mo>,</mo><msub><mi>g</mi><mrow><mi>s</mi></mrow></msub><mo stretchy="false">)</mo><mo>≥</mo><mn>0.70</mn></mrow></math></div>
         <div class="d-eq-note">app_absensi.py normalises each live embedding and picks the highest cosine similarity. The highest cross-identity cosine among the three stored templates is 0.538.</div>
       </div><div class="d-equation">
         <div class="d-eq-label">Frame stride</div>
-        <div class="d-eq-expression">infer on frame n when n mod 5 = 0</div>
+        <div class="d-eq-expression"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>n</mi><mo>≡</mo><mn>0</mn><mspace width="1.2em"/><mo stretchy="false">(</mo><mtext>mod</mtext><mspace width="0.26em"/><mn>5</mn><mo stretchy="false">)</mo></mrow></math></div>
         <div class="d-eq-note">Detection and embedding run on every fifth camera frame; the loop still reads and displays every frame.</div>
       </div></div>
     </section>
