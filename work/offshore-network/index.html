@@ -12,16 +12,16 @@
 <meta property="og:title" content="Offshore Network: An IoT network for an offshore platform, designed and simulated end to end." />
 <meta property="og:description" content="Offshore Network: An IoT network for an offshore platform, designed and simulated end to end." />
 <meta property="og:url" content="https://alfar1zi.github.io/work/offshore-network/" />
-<meta property="og:image" content="https://alfar1zi.github.io/assets/work/offshore-topology.webp" />
+<meta property="og:image" content="https://alfar1zi.github.io/assets/work/offshore-architecture.webp" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Offshore Network: An IoT network for an offshore platform, designed and simulated end to end." />
 <meta name="twitter:description" content="Offshore Network: An IoT network for an offshore platform, designed and simulated end to end." />
-<meta name="twitter:image" content="https://alfar1zi.github.io/assets/work/offshore-topology.webp" />
+<meta name="twitter:image" content="https://alfar1zi.github.io/assets/work/offshore-architecture.webp" />
 <meta name="google-site-verification" content="WsX_jc4Hv5jsyyKtZRNQ62b48Eq3gFLLp37L3-DXGfw" />
 <meta name="theme-color" content="#101010" />
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📓</text></svg>" />
 <link rel="alternate" type="application/rss+xml" href="/rss.xml" title="Alfarizi projects" />
-<script type="application/ld+json">[{"@context":"https://schema.org","@type":"CreativeWork","name":"Offshore Network","headline":"Offshore Network: An IoT network for an offshore platform, designed and simulated end to end.","description":"An offshore platform has one uplink and many devices spread across control, drilling, living and helipad zones. A flat network makes an operator phone indistinguishable from a smoke detector. Offshore Network separates each zone, routes between them and controls what reaches the central IoT server.","dateCreated":"2026","url":"https://alfar1zi.github.io/work/offshore-network/","image":"https://alfar1zi.github.io/assets/work/offshore-topology.webp","author":{"@type":"Person","name":"Alfarizi","url":"https://alfar1zi.github.io"},"keywords":"Cisco Packet Tracer, VLAN, DHCP, RSTP, ASA"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://alfar1zi.github.io"},{"@type":"ListItem","position":2,"name":"Projects","item":"https://alfar1zi.github.io/#projects"},{"@type":"ListItem","position":3,"name":"Offshore Network","item":"https://alfar1zi.github.io/work/offshore-network/"}]}]</script>
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"CreativeWork","name":"Offshore Network","headline":"Offshore Network: An IoT network for an offshore platform, designed and simulated end to end.","description":"An offshore platform combines control gear, drilling hazards, living areas and a helipad behind one uplink. A flat network lets an operator phone or sensor reach every device. The design must separate zones, route between them, and restrict the cellular perimeter to the services that an operator actually needs.","dateCreated":"2026","url":"https://alfar1zi.github.io/work/offshore-network/","image":"https://alfar1zi.github.io/assets/work/offshore-architecture.webp","author":{"@type":"Person","name":"Alfarizi","url":"https://alfar1zi.github.io"},"keywords":"Cisco Packet Tracer, Router 2911, ASA 5505, VLAN, DHCP, RSTP"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://alfar1zi.github.io"},{"@type":"ListItem","position":2,"name":"Projects","item":"https://alfar1zi.github.io/#projects"},{"@type":"ListItem","position":3,"name":"Offshore Network","item":"https://alfar1zi.github.io/work/offshore-network/"}]}]</script>
 <style>
 
 @font-face {
@@ -441,6 +441,11 @@ em, .serif { font-family: "Libre Baskerville", Georgia, serif; font-style: itali
 .d-list li { display: flex; gap: 12px; align-items: flex-start; line-height: 1.55; }
 .d-list li::before { content: ""; flex: 0 0 6px; width: 6px; height: 6px; margin-top: 9px; border-radius: 50%; background: var(--muted); }
 .d-list li > span { min-width: 0; overflow-wrap: break-word; }
+.d-equations { display: flex; flex-direction: column; gap: 12px; margin-top: 14px; }
+.d-equation { padding: 16px 18px; border-radius: 10px; background: #151515; box-shadow: var(--ring); }
+.d-eq-label { font-size: 11px; line-height: 1.4; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.d-eq-expression { margin-top: 6px; font-family: "Berkeley Mono", ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 14px; line-height: 1.65; color: var(--fg); overflow-wrap: anywhere; white-space: pre-wrap; }
+.d-eq-note { margin-top: 8px; font-size: 14px; line-height: 1.55; color: var(--muted-2); }
 .d-actions { display: flex; flex-wrap: wrap; gap: 20px; margin-top: 40px; }
 .d-action {
   display: inline-flex; align-items: center; gap: 6px;
@@ -474,46 +479,83 @@ em, .serif { font-family: "Libre Baskerville", Georgia, serif; font-style: itali
   
   <article class="d-page" data-project="offshore-network">
     <h1>Offshore Network: An IoT network for an offshore platform, designed and simulated end to end.</h1>
-    <p class="d-meta"><span>2026</span><span class="d-dot">·</span><span>2 min read</span><span class="d-dot">·</span><span>Cisco Packet Tracer, VLAN, DHCP, RSTP, ASA</span></p>
-    <ul class="d-stats"><li><strong>4</strong><span>zone VLANs</span></li><li><strong>31</strong><span>IoT devices registered</span></li><li><strong>2</strong><span>switches in RSTP</span></li></ul>
+    <p class="d-meta"><span>2026</span><span class="d-dot">·</span><span>3 min read</span><span class="d-dot">·</span><span>Cisco Packet Tracer, Router 2911, ASA 5505, VLAN, DHCP, RSTP</span></p>
+    <ul class="d-stats"><li><strong>4</strong><span>zone VLANs</span></li><li><strong>31</strong><span>registered IoT devices</span></li><li><strong>2</strong><span>switches in RSTP</span></li></ul>
     
       <figure class="d-shot">
-        <a class="d-shot-link" href="/assets/work/offshore-topology.webp" target="_blank" rel="noopener noreferrer">
-          <img src="/assets/work/offshore-topology.webp" alt="Offshore Network Packet Tracer topology with router, firewall, switches, home gateways and IoT zones" loading="eager" decoding="async" />
+        <a class="d-shot-link" href="/assets/work/offshore-architecture.webp" target="_blank" rel="noopener noreferrer">
+          <img src="/assets/work/offshore-architecture.webp" alt="Offshore Network end-to-end diagram with cellular operator path, ASA 5505, Router0, server fabric, redundant switches and four zone VLANs" loading="eager" decoding="async" />
         </a>
-        <figcaption>Topology: router, ASA firewall, redundant gateway switches, four zone gateways and 31 IoT devices. <a class="d-shot-open" href="/assets/work/offshore-topology.webp" target="_blank" rel="noopener noreferrer">Open full size</a></figcaption>
+        <figcaption>End-to-end topology: cellular operator path, default-deny ASA, Router0, 31-device IoT server and four zone gateways. <a class="d-shot-open" href="/assets/work/offshore-architecture.webp" target="_blank" rel="noopener noreferrer">Open full size</a></figcaption>
       </figure>
     <section class="d-block">
       <h2>The problem</h2>
-      <p>An offshore platform has one uplink and many devices spread across control, drilling, living and helipad zones. A flat network makes an operator phone indistinguishable from a smoke detector. Offshore Network separates each zone, routes between them and controls what reaches the central IoT server.</p>
+      <p>An offshore platform combines control gear, drilling hazards, living areas and a helipad behind one uplink. A flat network lets an operator phone or sensor reach every device. The design must separate zones, route between them, and restrict the cellular perimeter to the services that an operator actually needs.</p>
     </section>
     <section class="d-block">
       <h2>What it does</h2>
-      <ul class="d-list"><li><span>Four zone VLANs are carried over a trunk to a Cisco 2911 router using Router-on-a-Stick sub-interfaces.</span></li><li><span>A primary and backup Cisco 2960 switch run Rapid Spanning Tree Protocol, with the primary switch set as root bridge.</span></li><li><span>Four DLC-100 home gateways publish separate SSIDs and connect 31 IoT devices to the central IoT server at 10.0.0.253.</span></li><li><span>An ASA firewall applies a default-deny outside policy that permits only HTTP to the IoT server and DNS to the DNS server.</span></li></ul>
+      <ul class="d-list"><li><span>Four zone VLANs (10, 20, 30 and 40) ride a trunk to a Cisco 2911 router using Router-on-a-Stick subinterfaces. Each zone gets a 172.20.x.0/24 uplink subnet and a DLC-100 home gateway with its own SSID and 192.168.x.0/24 LAN.</span></li><li><span>SW-Primary is the Cisco 2960 root bridge with priority 4096; SW-Backup runs RSTP with priority 8192 and a four-VLAN trunk, so a loop-free backup bridge exists without changing the root.</span></li><li><span>Switch-Server holds the DNS server at 10.0.0.254 (mapping www.iot.com to 10.0.0.253) and the central IoT server, which registers 31 devices and exposes one operator monitor.</span></li><li><span>A Cisco ASA 5505 sits between the cellular CO server and the router. PERIMETER_IN on the outside interface defaults to deny and permits only HTTP to the IoT server and DNS to the DNS server.</span></li><li><span>The operator path uses a smartphone over the ptcellular 3G/4G cell tower and CO server. In the demo, an unpermitted ping to the firewall inside address times out.</span></li></ul>
     </section>
     <section class="d-block">
       <h2>Role</h2>
-      <p>Group 3 coursework: VLAN plan, Cisco Packet Tracer topology, firewall policy and device monitoring</p>
+      <p>Group 3 coursework: VLAN plan, Packet Tracer topology, routing, ASA firewall policy and device monitoring</p>
+    </section>
+    <section class="d-block">
+      <h2>Address and policy model</h2>
+      <p>The design is a small routed network with four isolated access VLANs and one filtered service edge. These expressions come from the addressing table and ACL description in the report.</p>
+      <div class="d-equations"><div class="d-equation">
+        <div class="d-eq-label">Usable hosts</div>
+        <div class="d-eq-expression">H(prefix) = 2^(32 - prefix) - 2</div>
+        <div class="d-eq-note">The firewall transit link is 172.16.0.0/30, leaving exactly two usable addresses: 172.16.0.1 and 172.16.0.2. Each zone uplink is /24 with 254 usable addresses.</div>
+      </div><div class="d-equation">
+        <div class="d-eq-label">Zone mapping</div>
+        <div class="d-eq-expression">VLAN v in {10,20,30,40} -&gt; 172.20.v.0/24, gateway 172.20.v.1</div>
+        <div class="d-eq-note">Each v maps to one home-gateway SSID and a 192.168.v.0/24 LAN behind it. ControlRoom=10, DrillingDeck=20, LivingQuarters=30, Helipad=40.</div>
+      </div><div class="d-equation">
+        <div class="d-eq-label">Default-deny policy</div>
+        <div class="d-eq-expression">permit if (tcp -&gt; 10.0.0.253:80) or (udp -&gt; 10.0.0.254:53); else deny</div>
+        <div class="d-eq-note">This is the PERIMETER_IN predicate applied to the ASA outside interface. All other inbound traffic is dropped.</div>
+      </div><div class="d-equation">
+        <div class="d-eq-label">RSTP root choice</div>
+        <div class="d-eq-expression">root = argmin_i priority_i; 4096 &lt; 8192</div>
+        <div class="d-eq-note">SW-Primary has priority 4096 and SW-Backup 8192, so SW-Primary is the root bridge while carrying the four VLANs on the trunk.</div>
+      </div></div>
     </section>
     <section class="d-block">
       <h2>How it holds up</h2>
-      <ul class="d-proof"><li><div><strong>The zones are isolated at Layer 2 and routed at Layer 3</strong><span>Control Room, Drilling Deck, Living Quarters and Helipad use separate /24 subnets and SSIDs; the router has four directly connected VLAN sub-interfaces.</span></div></li><li><div><strong>The perimeter defaults to deny</strong><span>The ASA access list PERIMETER_IN permits only HTTP to 10.0.0.253 and DNS to 10.0.0.254; a ping from the operator phone to an internal address times out.</span></div></li><li><div><strong>The topology keeps a backup path for the gateway</strong><span>SW-Primary has bridge priority 4096 and SW-Backup 8192, both running RSTP, so the Layer 2 topology stays loop-free if the root bridge changes.</span></div></li></ul>
+      <ul class="d-proof"><li><div><strong>The zones are isolated at Layer 2 and routed at Layer 3</strong><span>ControlRoom, DrillingDeck, LivingQuarters and Helipad use separate /24 uplinks and SSIDs. Router0 has four VLAN sub-interfaces and show ip route lists four directly connected 172.20.x.0/24 networks.</span></div></li><li><div><strong>The perimeter defaults to deny</strong><span>PERIMETER_IN on the ASA outside interface permits only TCP HTTP to 10.0.0.253 and UDP DNS to 10.0.0.254. A ping from the operator phone to the ASA inside address 172.16.0.2 returns Request timed out.</span></div></li><li><div><strong>The monitoring layer sees the whole platform from one place</strong><span>The IoT server at 10.0.0.253 lists 31 registered devices and their online status; the operator monitor is reachable through the cellular path at http://10.0.0.253.</span></div></li><li><div><strong>Redundancy exists at the switch layer, with one honest gap</strong><span>SW-Primary and SW-Backup run RSTP with distinct priorities and a VLAN trunk. The report notes that the four home gateways connect only to SW-Primary in this version, so SW-Backup is not yet a full access-layer failover path.</span></div></li></ul>
     </section>
     
       <figure class="d-shot">
-        <a class="d-shot-link" href="/assets/work/offshore-zone.webp" target="_blank" rel="noopener noreferrer">
-          <img src="/assets/work/offshore-zone.webp" alt="Living Quarters zone in Offshore Network with HG-LivingQuarters gateway, air conditioners, lights, doors, fans and smoke detector" loading="lazy" decoding="async" />
+        <a class="d-shot-link" href="/assets/work/offshore-vlan-plan.webp" target="_blank" rel="noopener noreferrer">
+          <img src="/assets/work/offshore-vlan-plan.webp" alt="Offshore Network VLAN plan with subnets, SSIDs, gateways and device classes for ControlRoom, DrillingDeck, LivingQuarters and Helipad" loading="lazy" decoding="async" />
         </a>
-        <figcaption>Living Quarters zone: one HG-LivingQuarters gateway connects the wireless lights, air conditioners, doors, fans and smoke detector on its own subnet. <a class="d-shot-open" href="/assets/work/offshore-zone.webp" target="_blank" rel="noopener noreferrer">Open full size</a></figcaption>
+        <figcaption>Zone plan: VLAN 10 to 40 map to separate uplink subnets, SSIDs and home-gateway LANs. <a class="d-shot-open" href="/assets/work/offshore-vlan-plan.webp" target="_blank" rel="noopener noreferrer">Open full size</a></figcaption>
+      </figure>
+      <figure class="d-shot">
+        <a class="d-shot-link" href="/assets/work/offshore-firewall-policy.webp" target="_blank" rel="noopener noreferrer">
+          <img src="/assets/work/offshore-firewall-policy.webp" alt="Offshore Network firewall policy showing default deny, allowed HTTP and DNS services, and a blocked ping test" loading="lazy" decoding="async" />
+        </a>
+        <figcaption>Perimeter policy: the ASA outside interface permits only IoT HTTP and DNS, then drops the rest by default. <a class="d-shot-open" href="/assets/work/offshore-firewall-policy.webp" target="_blank" rel="noopener noreferrer">Open full size</a></figcaption>
+      </figure>
+      <figure class="d-shot">
+        <a class="d-shot-link" href="/assets/work/offshore-topology.webp" target="_blank" rel="noopener noreferrer">
+          <img src="/assets/work/offshore-topology.webp" alt="Cisco Packet Tracer topology for the Offshore Network project" loading="lazy" decoding="async" />
+        </a>
+        <figcaption>Original Packet Tracer topology: the four coloured zones connect through the switch pair to the router, ASA, CO server and cell tower. <a class="d-shot-open" href="/assets/work/offshore-topology.webp" target="_blank" rel="noopener noreferrer">Open full size</a></figcaption>
       </figure>
       <figure class="d-shot">
         <a class="d-shot-link" href="/assets/work/offshore-monitor.webp" target="_blank" rel="noopener noreferrer">
-          <img src="/assets/work/offshore-monitor.webp" alt="Offshore Network IoT server monitoring registered devices" loading="lazy" decoding="async" />
+          <img src="/assets/work/offshore-monitor.webp" alt="IoT server device list showing registered devices in Cisco Packet Tracer" loading="lazy" decoding="async" />
         </a>
-        <figcaption>The operator monitor lists registered devices and their status from the central IoT server. <a class="d-shot-open" href="/assets/work/offshore-monitor.webp" target="_blank" rel="noopener noreferrer">Open full size</a></figcaption>
+        <figcaption>IoT Monitor output: the server lists the registered devices across the four platform zones. <a class="d-shot-open" href="/assets/work/offshore-monitor.webp" target="_blank" rel="noopener noreferrer">Open full size</a></figcaption>
       </figure>
+    <section class="d-block">
+      <h2>Limits and open questions</h2>
+      <ul class="d-list"><li><span>The four home gateways connect only to SW-Primary in this version. SW-Backup protects the Layer 2 topology against a loop, but it does not give the access layer a second active path until each gateway is dual-homed, which the report lists as future work.</span></li><li><span>The ASA permits HTTP rather than HTTPS, and the Packet Tracer monitor uses a simple admin login. The topology demonstrates policy direction and default deny; it is not a production-hardened industrial control network.</span></li><li><span>The service segment uses 10.0.0.0/8 with only DNS and IoT servers visible in the table, which leaves a very large broadcast domain. A production plan would shrink and route the server segment rather than reuse the classroom address plan.</span></li><li><span>Everything was built in Cisco Packet Tracer. No physical failover time, throughput, latency, IDS or device-hardening test was measured.</span></li></ul>
+    </section>
     <div class="d-actions"><a class="d-action" href="/assets/reports/offshore-network.pdf" target="_blank" rel="noopener noreferrer">Read the full report<span class="d-arrow" aria-hidden="true">↗</span></a></div>
   </article>
-  <nav class="d-next"><a href="/work/ecluna">Next: Ecluna →</a></nav>
+  <nav class="d-next"><a href="/work/adstweaker">Next: AdsTweaker →</a></nav>
 </main><script>sessionStorage.setItem("porto:returning", "1");</script><script type="module" src="/assets/ascii-bg.js"></script></body>
 </html>

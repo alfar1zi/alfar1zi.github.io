@@ -441,6 +441,11 @@ em, .serif { font-family: "Libre Baskerville", Georgia, serif; font-style: itali
 .d-list li { display: flex; gap: 12px; align-items: flex-start; line-height: 1.55; }
 .d-list li::before { content: ""; flex: 0 0 6px; width: 6px; height: 6px; margin-top: 9px; border-radius: 50%; background: var(--muted); }
 .d-list li > span { min-width: 0; overflow-wrap: break-word; }
+.d-equations { display: flex; flex-direction: column; gap: 12px; margin-top: 14px; }
+.d-equation { padding: 16px 18px; border-radius: 10px; background: #151515; box-shadow: var(--ring); }
+.d-eq-label { font-size: 11px; line-height: 1.4; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.d-eq-expression { margin-top: 6px; font-family: "Berkeley Mono", ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 14px; line-height: 1.65; color: var(--fg); overflow-wrap: anywhere; white-space: pre-wrap; }
+.d-eq-note { margin-top: 8px; font-size: 14px; line-height: 1.55; color: var(--muted-2); }
 .d-actions { display: flex; flex-wrap: wrap; gap: 20px; margin-top: 40px; }
 .d-action {
   display: inline-flex; align-items: center; gap: 6px;
@@ -495,6 +500,7 @@ em, .serif { font-family: "Libre Baskerville", Georgia, serif; font-style: itali
       <h2>Role</h2>
       <p>Sole engineer: simulation setup, controllers, experiment harness and analysis</p>
     </section>
+    
     <section class="d-block">
       <h2>How it holds up</h2>
       <ul class="d-proof"><li><div><strong>The corner strategy is measured, not assumed</strong><span>A committed 50-step pivot cleared the corner grid with 0 of 10 stuck runs, against 4 of 10 for stateless turning over 60 second episodes.</span></div></li><li><div><strong>Vision holds at close range and across the frame</strong><span>The colour detector found the target in every case from 0.15 to 0.90 m and -20 to +20 degrees, with 0 false positives in 40 target-absent frames.</span></div></li><li><div><strong>The dropout result is honest</strong><span>Holding the last bearing kept 0.84 to 9.90 degrees RMSE, while the gyro filter gave 4.79 to 15.49 degrees. A 96 run phase sweep shows the filter helps near reversals and hurts at peak target speed.</span></div></li></ul>
@@ -524,6 +530,7 @@ em, .serif { font-family: "Libre Baskerville", Georgia, serif; font-style: itali
         </a>
         <figcaption>Dropout ablation: the gyro filter was worse in all six primary cells, from 1.5x to 7.9x. <a class="d-shot-open" href="/assets/work/epuck-dropout-ablation.webp" target="_blank" rel="noopener noreferrer">Open full size</a></figcaption>
       </figure>
+    
     <div class="d-actions"><a class="d-action" href="https://github.com/alfar1zi/epuck-perception/releases/download/v1.2/demo.mp4" target="_blank" rel="noopener noreferrer">Watch the demo<span class="d-arrow" aria-hidden="true">↗</span></a><a class="d-action d-action-quiet" href="https://github.com/alfar1zi/epuck-perception" target="_blank" rel="noopener noreferrer">View source<span class="d-arrow" aria-hidden="true">↗</span></a></div>
   </article>
   <nav class="d-next"><a href="/work/attendease">Next: AttendEase →</a></nav>

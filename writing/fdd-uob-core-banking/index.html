@@ -388,8 +388,12 @@ em, .serif { font-family: "Libre Baskerville", Georgia, serif; font-style: itali
 .p-list li > span { min-width: 0; overflow-wrap: break-word; }
 .p-figure { margin: 28px 0 0; }
 .p-figure-link { display: block; }
-.p-figure img { display: block; width: 100%; height: auto; max-width: 100%; border-radius: 8px; background: #f4f4f4; box-shadow: var(--ring); }
+.p-figure img { display: block; width: 100%; height: auto; max-width: 100%; border-radius: 8px; background: var(--thumb-bg); box-shadow: var(--ring); }
 .p-figure figcaption { margin-top: 10px; font-size: 14px; line-height: 1.55; color: var(--muted-2); }
+.p-equation { margin-top: 18px; padding: 16px 18px; border-radius: 10px; background: #151515; box-shadow: var(--ring); }
+.p-eq-label { font-size: 11px; line-height: 1.4; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.p-eq-expression { margin-top: 6px; font-family: "Berkeley Mono", ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 14px; line-height: 1.65; color: var(--fg); overflow-wrap: anywhere; white-space: pre-wrap; }
+.p-eq-note { margin-top: 8px; font-size: 14px; line-height: 1.55; color: var(--muted-2); }
 .p-table-block { margin-top: 28px; }
 .p-table-caption { margin: 0 0 10px; font-size: 14px; line-height: 1.55; color: var(--muted-2); }
 .p-table-scroll { overflow-x: auto; max-width: 100%; border-radius: 10px; background: #141414; box-shadow: var(--ring); }
@@ -452,6 +456,12 @@ em, .serif { font-family: "Libre Baskerville", Georgia, serif; font-style: itali
         </a>
         <figcaption><span class="p-label">Figure 2.2.</span> The five core processes of FDD. Design by feature and build by feature repeat for each small feature group.</figcaption>
       </figure><p>FDD assigns roles explicitly. The Project Manager controls schedule and scope; the Chief Architect owns the domain model; the Development Manager coordinates day-to-day technical work; Chief Programmers lead small feature teams and drive design; Class Owners implement and maintain specific classes; Domain Experts validate that the model reflects the business. A feature moves through six statuses from not started to promoted to the main build.</p>
+      <figure class="p-figure">
+        <a class="p-figure-link" href="/assets/writing/fdd-lifecycle.webp" target="_blank" rel="noopener noreferrer">
+          <img src="/assets/writing/fdd-lifecycle.webp" alt="Six FDD feature statuses from not started to promoted with design review and code inspection gates" loading="lazy" decoding="async" />
+        </a>
+        <figcaption><span class="p-label">Figure 2.3.</span> Feature lifecycle: six explicit statuses and two mandatory gates. Design review happens before coding; code inspection happens before promotion.</figcaption>
+      </figure>
     </section>
     <section class="p-section">
       <h2>3. Feature decomposition</h2>
@@ -460,7 +470,7 @@ em, .serif { font-family: "Libre Baskerville", Georgia, serif; font-style: itali
         <a class="p-figure-link" href="/assets/writing/fdd-hierarchy.webp" target="_blank" rel="noopener noreferrer">
           <img src="/assets/writing/fdd-hierarchy.webp" alt="Hierarchy diagram showing a subject area splitting into business activities and then into small features" loading="lazy" decoding="async" />
         </a>
-        <figcaption><span class="p-label">Figure 2.3.</span> FDD feature decomposition hierarchy: subject area, business activity and feature.</figcaption>
+        <figcaption><span class="p-label">Figure 2.4.</span> FDD feature decomposition hierarchy: subject area, business activity and feature.</figcaption>
       </figure>
     </section>
     <section class="p-section">
@@ -475,6 +485,11 @@ em, .serif { font-family: "Libre Baskerville", Georgia, serif; font-style: itali
           </table>
         </div>
       </div><p>The project&#39;s definition of done was designed, coded, inspected and promoted. That gave management a verifiable measure. A 100-feature project with 25 promoted features is 25 percent complete; it is not a milestone reported as 80 percent complete for months.</p>
+      <div class="p-equation">
+        <div class="p-eq-label">Promoted-feature completion</div>
+        <div class="p-eq-expression">P(t) = |{f ∈ F : status(f, t) = promoted}| / |F|</div>
+        <div class="p-eq-note">For a 100-feature list with 25 promoted features, P = 25 / 100 = 0.25. This counts delivered features, not effort spent or subjective percentage complete.</div>
+      </div>
     </section>
     <section class="p-section">
       <h2>5. Trade-offs and limits</h2>
@@ -487,7 +502,7 @@ em, .serif { font-family: "Libre Baskerville", Georgia, serif; font-style: itali
             <tbody><tr><td>Team size</td><td>Large (10-200+)</td><td>Small to medium (&lt;=15)</td><td>Any</td></tr><tr><td>Progress tracking</td><td>Per feature</td><td>Per sprint velocity</td><td>Per milestone</td></tr><tr><td>Documentation</td><td>Domain model and design records</td><td>Minimal</td><td>Heavy</td></tr><tr><td>Quality control</td><td>Per-feature inspection</td><td>Sprint review</td><td>Phase gate</td></tr><tr><td>Flexibility</td><td>Moderate</td><td>High</td><td>Low</td></tr><tr><td>Best domain</td><td>Complex enterprise systems</td><td>General products</td><td>Stable requirements</td></tr></tbody>
           </table>
         </div>
-      </div><p>FDD also has real limits. It depends on capable Chief Programmers who can both design and lead. The initial feature decomposition is expensive and requires available domain experts. For a small team or a domain whose requirements change rapidly, FDD&#39;s structure can add more overhead than coordination benefit. Those costs are why the methodology fits large regulated programs better than small product teams.</p>
+      </div><p>FDD also has real limits. It depends on capable Chief Programmers who can both design and lead. The initial feature decomposition is expensive and requires available domain experts. For a small team or a domain whose requirements change rapidly, FDD&#39;s structure can add more overhead than coordination benefit. Those costs are why the methodology fits large regulated programs better than small product teams.</p><p>The evidence has a limit too. The 1997 project is reported as delivered on time within a 15-month window, but the source supplies no defect-rate, cycle-time or effort dataset. The feature status model is the concrete mechanism; the business outcome should be read as one historical case study, not a controlled comparison against Scrum or Waterfall.</p>
     </section>
     <section class="p-section">
       <h2>6. Conclusion</h2>

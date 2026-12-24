@@ -28,12 +28,6 @@
       <description>A concept piece: how restrained a luxury rental site can be before it stops feeling expensive, and how far type and motion alone can carry it without stock-photo gloss.</description>
     </item>
     <item>
-      <title>Design Extractor: Turn any website into an offline brief an agent can build from.</title>
-      <link>https://alfar1zi.github.io/work/design-extractor</link>
-      <guid>https://alfar1zi.github.io/work/design-extractor</guid>
-      <description>An agent asked to rebuild a page works from a screenshot and a guess. It cannot see the real spacing, the design tokens, the motion, or what the network was doing, so the result drifts.</description>
-    </item>
-    <item>
       <title>Honcho Pi: Give your coding agent a memory that survives every session.</title>
       <link>https://alfar1zi.github.io/work/honcho-pi</link>
       <guid>https://alfar1zi.github.io/work/honcho-pi</guid>
@@ -49,18 +43,24 @@
       <title>AttendEase: A face-recognition attendance system with a CodeIgniter 4 web app.</title>
       <link>https://alfar1zi.github.io/work/attendease</link>
       <guid>https://alfar1zi.github.io/work/attendease</guid>
-      <description>A class attendance check is slow when a lecturer calls names, and a shared spreadsheet does not prove who was present. AttendEase connects a live camera to a web dashboard so attendance is recorded when a face matches a student&#39;s stored embedding.</description>
+      <description>Calling names or passing a sign-in sheet is slow, easy to forge and leaves the lecturer to re-enter the same data. AttendEase connects a webcam to a web record: it has to recognise a face in a live frame, decide whether the match is strong enough, and still keep the attendance log auditable.</description>
     </item>
     <item>
       <title>Indoor Safety: A state-based Arduino alert system for heat, darkness and noise.</title>
       <link>https://alfar1zi.github.io/work/indoor-safety</link>
       <guid>https://alfar1zi.github.io/work/indoor-safety</guid>
-      <description>A single-sensor alarm cannot tell a warm room from an emergency. If temperature, light and sound are read separately, the system cannot decide which danger takes priority. Indoor Safety turns three sensors into three explicit states and one coherent response.</description>
+      <description>A room can heat up, go dark and produce a loud impact signal at the same time. Wiring each sensor to its own alarm gives contradictory outputs, such as a fan and a buzzer running together. The controller needs one priority state and one coherent response.</description>
     </item>
     <item>
       <title>Offshore Network: An IoT network for an offshore platform, designed and simulated end to end.</title>
       <link>https://alfar1zi.github.io/work/offshore-network</link>
       <guid>https://alfar1zi.github.io/work/offshore-network</guid>
-      <description>An offshore platform has one uplink and many devices spread across control, drilling, living and helipad zones. A flat network makes an operator phone indistinguishable from a smoke detector. Offshore Network separates each zone, routes between them and controls what reaches the central IoT server.</description>
+      <description>An offshore platform combines control gear, drilling hazards, living areas and a helipad behind one uplink. A flat network lets an operator phone or sensor reach every device. The design must separate zones, route between them, and restrict the cellular perimeter to the services that an operator actually needs.</description>
+    </item>
+    <item>
+      <title>AdsTweaker: Start an ad campaign from one product brief.</title>
+      <link>https://alfar1zi.github.io/work/adstweaker</link>
+      <guid>https://alfar1zi.github.io/work/adstweaker</guid>
+      <description>A single product brief often has to cover copy, visuals and video. AdsTweaker puts the three workflows in one Studio so the brief does not have to be rewritten for each format.</description>
     </item>
 </channel></rss>

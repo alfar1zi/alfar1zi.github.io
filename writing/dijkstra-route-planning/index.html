@@ -388,8 +388,12 @@ em, .serif { font-family: "Libre Baskerville", Georgia, serif; font-style: itali
 .p-list li > span { min-width: 0; overflow-wrap: break-word; }
 .p-figure { margin: 28px 0 0; }
 .p-figure-link { display: block; }
-.p-figure img { display: block; width: 100%; height: auto; max-width: 100%; border-radius: 8px; background: #f4f4f4; box-shadow: var(--ring); }
+.p-figure img { display: block; width: 100%; height: auto; max-width: 100%; border-radius: 8px; background: var(--thumb-bg); box-shadow: var(--ring); }
 .p-figure figcaption { margin-top: 10px; font-size: 14px; line-height: 1.55; color: var(--muted-2); }
+.p-equation { margin-top: 18px; padding: 16px 18px; border-radius: 10px; background: #151515; box-shadow: var(--ring); }
+.p-eq-label { font-size: 11px; line-height: 1.4; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.p-eq-expression { margin-top: 6px; font-family: "Berkeley Mono", ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 14px; line-height: 1.65; color: var(--fg); overflow-wrap: anywhere; white-space: pre-wrap; }
+.p-eq-note { margin-top: 8px; font-size: 14px; line-height: 1.55; color: var(--muted-2); }
 .p-table-block { margin-top: 28px; }
 .p-table-caption { margin: 0 0 10px; font-size: 14px; line-height: 1.55; color: var(--muted-2); }
 .p-table-scroll { overflow-x: auto; max-width: 100%; border-radius: 10px; background: #141414; box-shadow: var(--ring); }
@@ -442,23 +446,42 @@ em, .serif { font-family: "Libre Baskerville", Georgia, serif; font-style: itali
     <section class="p-section">
       <h2>1. Route planning as a graph problem</h2>
       <p>A road map can be simplified into a weighted graph. Each node represents a location, each edge represents a road segment and each weight represents the cost of traversing that segment, such as distance in kilometres or travel time in minutes. The goal is to find a path from a start node to a destination with the smallest total weight. Fewer edges does not guarantee a cheaper route: a direct road may cost more than several shorter roads combined.</p>
+      <div class="p-equation">
+        <div class="p-eq-label">Path cost</div>
+        <div class="p-eq-expression">cost(P) = Σ_{e ∈ P} w(e),  with w(e) ≥ 0</div>
+        <div class="p-eq-note">The objective is the sum of edge weights along the selected route. The number of edges is not part of the objective.</div>
+      </div>
       <figure class="p-figure">
         <a class="p-figure-link" href="/assets/writing/dijkstra-graph.webp" target="_blank" rel="noopener noreferrer">
           <img src="/assets/writing/dijkstra-graph.webp" alt="Weighted graph with six nodes labelled A to F and edges marked with travel costs" loading="lazy" decoding="async" />
         </a>
-        <figcaption><span class="p-label">Figure 3.1.</span> Graph A to F used in the worked example. Nodes are locations and edge labels are travel costs.</figcaption>
+        <figcaption><span class="p-label">Figure 3.1.</span> Six-node worked graph. Nodes are locations and edge labels are travel costs; the highlighted route A -&gt; C -&gt; B -&gt; D -&gt; E -&gt; F costs 13.</figcaption>
       </figure><p>For Dijkstra&#39;s algorithm the critical condition is not whether weights represent distance, time or generalized cost, but that every weight is non-negative. When weights can be negative, a node whose distance was already considered final can later be improved through another route, which breaks the algorithm&#39;s correctness argument. Real road distance and travel time naturally satisfy the non-negative assumption.</p>
     </section>
     <section class="p-section">
       <h2>2. The algorithm loop</h2>
-      <p>Dijkstra&#39;s algorithm keeps three arrays: dist[] stores the best known distance from the start to each node, visited[] records whether a node is finalised and prev[] stores the predecessor that produced the best known distance. Initialization sets dist[start] = 0 and every other distance to infinity. Each iteration selects the unvisited node with the smallest dist value, marks it visited and relaxes its neighbours by testing dist[current] + weight(current, neighbour).</p><ul class="p-list"><li><span>Select the closest unvisited node and lock its distance.</span></li><li><span>For each neighbour, compute a candidate distance through the selected node.</span></li><li><span>If the candidate is smaller, update dist[neighbour] and prev[neighbour].</span></li><li><span>Stop when the destination is finalised or no reachable unvisited node remains.</span></li></ul><p>Once a node is the smallest unvisited node under non-negative weights, its distance cannot be improved later. That property is what allows the algorithm to lock nodes one by one and still return an optimal path. Reconstructing the route starts at the destination and follows prev[] backward to the start, then reverses the sequence.</p>
+      <p>Dijkstra&#39;s algorithm keeps three arrays: dist[] stores the best known distance from the start to each node, visited[] records whether a node is finalised and prev[] stores the predecessor that produced the best known distance. Initialization sets dist[start] = 0 and every other distance to infinity. Each iteration selects the unvisited node with the smallest dist value, marks it visited and relaxes its neighbours by testing dist[current] + weight(current, neighbour).</p><ul class="p-list"><li><span>Select the closest unvisited node and lock its distance.</span></li><li><span>For each neighbour, compute a candidate distance through the selected node.</span></li><li><span>If the candidate is smaller, update dist[neighbour] and prev[neighbour].</span></li><li><span>Stop when the destination is finalised or no reachable unvisited node remains.</span></li></ul>
+      <div class="p-equation">
+        <div class="p-eq-label">Relaxation</div>
+        <div class="p-eq-expression">d[v] ← min(d[v], d[u] + w(u, v))</div>
+        <div class="p-eq-note">Initialise d[start] = 0 and every other d value to infinity. If the candidate improves d[v], set prev[v] = u.</div>
+      </div><p>Once a node is the smallest unvisited node under non-negative weights, its distance cannot be improved later. That property is what allows the algorithm to lock nodes one by one and still return an optimal path. Reconstructing the route starts at the destination and follows prev[] backward to the start, then reverses the sequence.</p>
     </section>
     <section class="p-section">
       <h2>3. Worked result and complexity</h2>
       <p>The iteration log for the six-node graph shows the algorithm selecting nodes in increasing distance order. Node D is first discovered at cost 10 through C and later improved to 8 through B. After F is reached, tracing the predecessor chain yields A -&gt; C -&gt; B -&gt; D -&gt; E -&gt; F with total cost 13.</p>
       <div class="p-table-block">
-        <p class="p-table-caption"><span class="p-label">Table 1.</span> Implementation choices and their time complexity (summary of Section 2.4).</p>
-        <div class="p-table-scroll" tabindex="0" role="region" aria-label="Table 1 Implementation choices and their time complexity (summary of Section 2.4).">
+        <p class="p-table-caption"><span class="p-label">Table 3.1.</span> Dijkstra iteration log for the six-node worked graph, reconstructed from the submitted report. Parentheses mark a relaxation that improved an earlier distance.</p>
+        <div class="p-table-scroll" tabindex="0" role="region" aria-label="Table 3.1 Dijkstra iteration log for the six-node worked graph, reconstructed from the submitted report. Parentheses mark a relaxation that improved an earlier distance.">
+          <table class="p-table">
+            <thead><tr><th scope="col">Iter</th><th scope="col">Selected</th><th scope="col">Relaxations</th><th scope="col">A</th><th scope="col">B</th><th scope="col">C</th><th scope="col">D</th><th scope="col">E</th><th scope="col">F</th></tr></thead>
+            <tbody><tr><td>0</td><td>-</td><td>d(A)=0; others = infinity</td><td>0</td><td>inf</td><td>inf</td><td>inf</td><td>inf</td><td>inf</td></tr><tr><td>1</td><td>A</td><td>B: 0+4=4; C: 0+2=2</td><td>0</td><td>4</td><td>2</td><td>inf</td><td>inf</td><td>inf</td></tr><tr><td>2</td><td>C</td><td>B: 2+1=3; D: 2+8=10; E: 2+10=12</td><td>0</td><td>3</td><td>2</td><td>10</td><td>12</td><td>inf</td></tr><tr><td>3</td><td>B</td><td>D: 3+5=8 (improve from 10)</td><td>0</td><td>3</td><td>2</td><td>8</td><td>10</td><td>inf</td></tr><tr><td>4</td><td>D</td><td>E: 8+2=10 (improve from 12); F: 8+6=14</td><td>0</td><td>3</td><td>2</td><td>8</td><td>10</td><td>14</td></tr><tr><td>5</td><td>E</td><td>F: 10+3=13 (improve from 14)</td><td>0</td><td>3</td><td>2</td><td>8</td><td>10</td><td>13</td></tr><tr><td>6</td><td>F</td><td>Destination reached; stop</td><td>0</td><td>3</td><td>2</td><td>8</td><td>10</td><td>13</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="p-table-block">
+        <p class="p-table-caption"><span class="p-label">Table 3.2.</span> Implementation choices and their time complexity. The heap version changes the cost of selecting the next node, not the relaxation rule.</p>
+        <div class="p-table-scroll" tabindex="0" role="region" aria-label="Table 3.2 Implementation choices and their time complexity. The heap version changes the cost of selecting the next node, not the relaxation rule.">
           <table class="p-table">
             <thead><tr><th scope="col">Graph representation</th><th scope="col">Selection method</th><th scope="col">Typical time</th><th scope="col">Best fit</th></tr></thead>
             <tbody><tr><td>Adjacency matrix</td><td>Scan all V nodes for the minimum</td><td>O(V^2)</td><td>Small graphs and step-by-step explanation</td></tr><tr><td>Adjacency list + min-heap</td><td>Extract minimum from a priority queue</td><td>O((V + E) log V)</td><td>Large sparse road networks</td></tr></tbody>
@@ -469,6 +492,11 @@ em, .serif { font-family: "Libre Baskerville", Georgia, serif; font-style: itali
     <section class="p-section">
       <h2>4. Correctness conditions and limits</h2>
       <p>Dijkstra&#39;s optimality guarantee depends on non-negative edge weights. If negative weights are possible, Bellman-Ford is the safer choice. If the goal is faster search on a large map, a heuristic algorithm such as A* may explore fewer nodes. The model in this paper also assumes static weights; real traffic changes over time and would require re-running the search or using dynamic edge costs.</p>
+      <div class="p-equation">
+        <div class="p-eq-label">Finalisation invariant</div>
+        <div class="p-eq-expression">w(e) ≥ 0 for all e  ⇒  when u is extracted, d[u] = δ(start, u)</div>
+        <div class="p-eq-note">Any later route through an unvisited node v costs at least d[u] + dist(u, v), which cannot improve the finalised value when all weights are non-negative.</div>
+      </div><p>The six-node graph is a deterministic worked example, not an empirical benchmark. It verifies the mechanics on one hand-checkable case; it does not measure runtime on a real road network. The complexity table states the asymptotic difference between data structures, and the limits above state when the model stops applying.</p>
     </section>
     <section class="p-section">
       <h2>5. Conclusion</h2>

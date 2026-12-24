@@ -441,6 +441,11 @@ em, .serif { font-family: "Libre Baskerville", Georgia, serif; font-style: itali
 .d-list li { display: flex; gap: 12px; align-items: flex-start; line-height: 1.55; }
 .d-list li::before { content: ""; flex: 0 0 6px; width: 6px; height: 6px; margin-top: 9px; border-radius: 50%; background: var(--muted); }
 .d-list li > span { min-width: 0; overflow-wrap: break-word; }
+.d-equations { display: flex; flex-direction: column; gap: 12px; margin-top: 14px; }
+.d-equation { padding: 16px 18px; border-radius: 10px; background: #151515; box-shadow: var(--ring); }
+.d-eq-label { font-size: 11px; line-height: 1.4; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.d-eq-expression { margin-top: 6px; font-family: "Berkeley Mono", ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 14px; line-height: 1.65; color: var(--fg); overflow-wrap: anywhere; white-space: pre-wrap; }
+.d-eq-note { margin-top: 8px; font-size: 14px; line-height: 1.55; color: var(--muted-2); }
 .d-actions { display: flex; flex-wrap: wrap; gap: 20px; margin-top: 40px; }
 .d-action {
   display: inline-flex; align-items: center; gap: 6px;
@@ -495,6 +500,7 @@ em, .serif { font-family: "Libre Baskerville", Georgia, serif; font-style: itali
       <h2>Role</h2>
       <p>Team submission: backend, model integration and deployment</p>
     </section>
+    
     <section class="d-block">
       <h2>How it holds up</h2>
       <ul class="d-proof"><li><div><strong>Preview the workflow before committing to a format</strong><span>Caption, image and video are separate views within the same Studio.</span></div></li><li><div><strong>A usable output in demo mode</strong><span>Caption drafts are generated locally and can be copied. Image and video generation require a model connection.</span></div></li></ul>
@@ -518,6 +524,7 @@ em, .serif { font-family: "Libre Baskerville", Georgia, serif; font-style: itali
         </a>
         <figcaption>Caption Studio <a class="d-shot-open" href="/assets/work/tweaker-mobile-detail.webp" target="_blank" rel="noopener noreferrer">Open full size</a></figcaption>
       </figure></div>
+    
     <div class="d-actions"><a class="d-action" href="https://demo.adstweaker.103-175-219-115.sslip.io/" target="_blank" rel="noopener noreferrer">Open the live site<span class="d-arrow" aria-hidden="true">↗</span></a></div>
   </article>
   <nav class="d-next"><a href="/work/amanmerantau">Next: Aman Merantau →</a></nav>
